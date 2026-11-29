@@ -20,6 +20,7 @@ A running collection of ideas, UX patterns, and content features pulled from pee
 12. **Low-Friction "Latest & Greatest" Bulletin + Medalists / Merch / Volunteer Shortcuts** *(Shaker Crew)* — A scannable 4–5 item homepage bulletin list (driven by a Sheet tab so any volunteer can post an update in 15 seconds), a **Medalists / Race Highlights** pride section, and direct links to **Team Merch** and **Volunteer Sign-Up**.
 13. **Collegiate Athletics Polish: Next-Regatta Countdown + Upcoming/Results Toggle** *(Union College Athletics)* — A lightweight countdown to the next regatta on the schedule and a compact tabbed **Upcoming / Results** widget powered directly by our `Regattas` Sheet tab, bringing Division-level athletic energy to BHROW's maroon & gold brand.
 14. **CrewLAB Official Partner & Member Portal Integration** *(CrewLAB)* — Use exact **`CrewLAB`** branding throughout: a subtle **"Member Login"** header button, **"Powered by CrewLAB"** trust badge on registration flows & footer, featured **Official Technology Partner** card in Sponsors, and clear Parent Hub onboarding explaining CrewLAB handles registration, dues, SafeSport messaging, and lineups.
+15. **"By the Numbers" Legacy Stat Bar + Horizontal Regatta Scoreboard Strip** *(Princeton Rowing)* — A bold 4-metric club impact bar (`Est. 1993` | `100+ Rowers` | `12 Miles of Mohawk River` | `4,500 sq ft Indoor Facility`) and an editorial race-recap story grid with alumni/tradition highlights.
 
 ---
 
@@ -114,3 +115,16 @@ A running collection of ideas, UX patterns, and content features pulled from pee
     - Clear program CTAs: **`Register on CrewLAB →`** so parents know why they're leaving `bhrow.com` for registration & payment.
     - Update FAQs & Parent Hub to explain CrewLAB replaces legacy TeamSnap & WordPress blog for dues, schedules, attendance, and coach messaging.
   - **Design Inspiration:** Crisp modern card layout, generous whitespace, clean testimonial callouts, and high-trust visual hierarchy.
+
+---
+
+## 8. Princeton University Athletics — Heavyweight Rowing
+- **URL:** `https://goprincetontigers.com/sports/mens-rowing`
+- **Platform:** Sidearm Sports (Ivy League / Division I Athletics)
+- **What Works Well:**
+  - **"Facts / By the Numbers" Stat Band:** Big, proud typographic stat bar near the bottom of the page (`38 Sports`, `231 National Titles`, `153 Olympians`). Easy win for BHROW: **`Est. 1993`** | **`100+ Active Rowers`** | **`12 Miles of Water`** | **`4,500 sq ft Indoor Gym`**.
+  - **Horizontal Regatta Scoreboard Strip:** Compact top bar showing `Upcoming Events` & `Recent Results` cards (Date, Regatta Name, Location, Results link).
+  - **Editorial Race-Recap Cards ("Latest Stories"):** Photo + date + crisp headline + 1-sentence recap — makes regatta weekends and alumni achievements feel celebrated (maps straight to BHROW's `News` Sheet tab).
+  - **Tradition & Alumni Elevation:** Highlights Olympians, championship history, and "Why [Club]?" storytelling right alongside recruiting/joining info.
+  - **"This Is [Club] Rowing" Video Feature:** Optional embedded YouTube/Drive highlight reel on the About or Home page.
+- **What to Skip:** Heavy ad slots (`Skip Ad`), multi-sport mega-navs, and podcast embeds.
