@@ -18,6 +18,7 @@ A running collection of ideas, UX patterns, and content features pulled from pee
 10. **3-Audience Regatta Hub Layout** *(Saratoga Rowing)* — Structure BHROW's **Mohawk Fall Classic (`/regatta`)** into 3 clear sections: **Competitors & Coaches** (Course Map, Trailer Parking, Rules, Schedule/Rowtown Results), **Spectators & Families** (Directions to Freedom Park / Jumpin' Jacks, Parking, Food Tents), and **Volunteers**.
 11. **Minimalist Editorial Hero + Social/Photo Feed** *(Saratoga Rowing)* — Clean 4–5 item top nav, high-impact full-bleed hero photography with a single primary CTA (*Get Started*), and a visual photo strip / `@ROWBHRA` Instagram showcase.
 12. **Low-Friction "Latest & Greatest" Bulletin + Medalists / Merch / Volunteer Shortcuts** *(Shaker Crew)* — A scannable 4–5 item homepage bulletin list (driven by a Sheet tab so any volunteer can post an update in 15 seconds), a **Medalists / Race Highlights** pride section, and direct links to **Team Merch** and **Volunteer Sign-Up**.
+13. **Collegiate Athletics Polish: Next-Regatta Countdown + Upcoming/Results Toggle** *(Union College Athletics)* — A lightweight countdown to the next regatta on the schedule and a compact tabbed **Upcoming / Results** widget powered directly by our `Regattas` Sheet tab, bringing Division-level athletic energy to BHROW's maroon & gold brand.
 
 ---
 
@@ -84,3 +85,15 @@ A running collection of ideas, UX patterns, and content features pulled from pee
   - **First-class Volunteer, Merch, & Fundraisers links:** Puts family volunteering, team spirit wear (`Merch!`), and active fundraisers (`Sponsors & Fundraisers`) front and center in the menu.
   - **Community Moment Spotlight:** Highlights fun team stories/photos right on the homepage (e.g., greeting the *USS Marinette* during Sail 250).
 - **What to Skip:** Overcrowded 10+ item top nav bar and basic WordPress blog styling — better to group Volunteer/Merch/FAQs/Links cleanly under a **Parents & Resources** dropdown + homepage quick-action strip.
+
+---
+
+## 6. Union College Athletics — Women's Rowing
+- **URL:** `https://unionathletics.com/sports/womens-crew`
+- **Platform:** Sidearm Sports (Collegiate Athletics)
+- **What Works Well:**
+  - **Next-Event Countdown Strip:** Builds excitement right at the top of the page (e.g., *"Next Regatta: Mohawk Fall Classic — 14 Days"*) — trivial to auto-compute from the next future date in BHROW's `Regattas` Sheet tab.
+  - **Tabbed `Upcoming` / `Results` Schedule Widget:** Keeps the homepage clean and compact while letting families switch between upcoming regattas and recent race outcomes in one click.
+  - **Dedicated Media Band:** Clean `Headlines` + `Gallery` + `Videos` + `Social Media` cadence gives the program a serious, high-energy collegiate athletic feel.
+  - **Maroon / Garnet Athletic Identity:** Great tonal reference for pairing BHRA's Spartan Maroon (`#551825`) and Gold (`#FFC72C`) with crisp white surfaces and bold athletic typography.
+- **What to Skip:** Heavy multi-sport Sidearm mega-menus, cookie/ad-blocker overlays, and third-party ad scripts — keep BHROW blazing fast, zero-tracker, and focused on rowing.
