@@ -6,12 +6,14 @@ import {
   getRegattasAndResults,
   getSponsorsAndSupport,
   getNextUpcomingRegatta,
+  getSyncedMedia,
 } from '../lib/cms';
 
 const { siteConfig, news } = getSiteAndNews();
 const { programs } = getProgramsAndCoaches();
 const { regattas } = getRegattasAndResults();
 const { sponsors } = getSponsorsAndSupport();
+const syncedMedia = getSyncedMedia();
 
 const nextRegatta = getNextUpcomingRegatta();
 const upcomingRegattas = regattas.filter((r) => r.active && r.status === 'Upcoming').slice(0, 3);
@@ -23,7 +25,7 @@ const featuredPrograms = programs
   .filter((p) => p.active && ['spring', 'fall', 'winter', 'learn-to-row'].includes(p.slug))
   .sort((a, b) => a.order - b.order);
 
-const heroSlides = [
+const fallbackHeroSlides = [
   {
     src: '/images/hero-mohawk-sunrise.jpg',
     alt: 'Rowing shell gliding across golden sunrise water',
@@ -37,6 +39,21 @@ const heroSlides = [
     alt: 'Burnt Hills Crew athletes carrying a racing shell out of the BHRA boathouse',
   },
 ];
+
+const heroSlides =
+  syncedMedia.hero.length > 0
+    ? syncedMedia.hero.map((src, idx) => ({ src, alt: `Burnt Hills Rowing Association hero photo ${idx + 1}` }))
+    : fallbackHeroSlides;
+
+const highlightPhotos =
+  syncedMedia.highlights.length >= 4
+    ? syncedMedia.highlights.slice(0, 4).map((src, idx) => ({ src, alt: `BHROW highlight ${idx + 1}` }))
+    : [
+        { src: '/images/boathouse-crew.jpg', alt: 'BHRA crew carrying a shell at the boathouse' },
+        { src: '/images/highlight-sunrise-eights.jpg', alt: 'Sunrise practice on the misty river' },
+        { src: '/images/hero-misty-sculler.jpg', alt: 'Single sculler gliding across morning mist' },
+        { src: '/images/hero-mohawk-sunrise.jpg', alt: 'Crew rowing on golden water' },
+      ];
 
 const statusStyle = (status: string) => {
   if (status === 'Open') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
@@ -443,20 +460,25 @@ const statusStyle = (status: string) => {
               Daily launches, regatta finishes, Senior Spotlights, and life on the Mohawk River.
             </p>
 
-            <div class="mt-5 grid grid-cols-2 gap-3">
-              <div class="overflow-hidden rounded-lg border border-border bg-white aspect-square">
-                <img src="/images/boathouse-crew.jpg" alt="BHRA crew carrying a shell at the boathouse" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" loading="lazy" />
+            {siteConfig.behold_feed_id ? (
+              <div class="mt-5">
+                <behold-widget feed-id={siteConfig.behold_feed_id}></behold-widget>
+                <script is:inline type="module" src="https://w.behold.so/widget.js"></script>
               </div>
-              <div class="overflow-hidden rounded-lg border border-border bg-white aspect-square">
-                <img src="/images/highlight-sunrise-eights.jpg" alt="Sunrise practice on the misty river" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" loading="lazy" />
+            ) : (
+              <div class="mt-5 grid grid-cols-2 gap-3">
+                {highlightPhotos.map((photo) => (
+                  <div class="overflow-hidden rounded-lg border border-border bg-white aspect-square">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      class="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                ))}
               </div>
-              <div class="overflow-hidden rounded-lg border border-border bg-white aspect-square">
-                <img src="/images/hero-misty-sculler.jpg" alt="Single sculler gliding across morning mist" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" loading="lazy" />
-              </div>
-              <div class="overflow-hidden rounded-lg border border-border bg-white aspect-square">
-                <img src="/images/hero-mohawk-sunrise.jpg" alt="Crew rowing on golden water" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" loading="lazy" />
-              </div>
-            </div>
+            )}
 
             <div class="mt-6">
               <a

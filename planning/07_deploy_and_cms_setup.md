@@ -29,13 +29,13 @@ This guide gets a **live shareable preview URL (`bhrow-website.pages.dev`)** onl
    - Go to **IAM & Admin → Service Accounts → Create Service Account** (e.g., `bhrow-website-reader`).
    - Open the service account → **Keys → Add Key → Create new key (JSON)** and download the JSON file.
 2. In **Google Drive**, share the **`bhrow-website/`** root folder (`1F014CynN-cYZ4fclginnTho1ZzTgUczp`, or its new location once moved to the club Drive) with the service account email (`bhrow-website-reader@...iam.gserviceaccount.com`) as **Viewer (Read-Only)**.
-3. In **Cloudflare Pages → Settings → Environment variables** (Production + Preview), add:
+3. In **Cloudflare Pages / Workers → Settings → Environment variables** (Production + Preview), add:
    - `GOOGLE_SERVICE_ACCOUNT_JSON` *(paste the JSON key, mark as Secret)*
-   - `SHEET_ID_SITE_AND_NEWS`
-   - `SHEET_ID_PROGRAMS_AND_COACHES`
-   - `SHEET_ID_REGATTAS_AND_RESULTS`
-   - `SHEET_ID_SPONSORS_AND_SUPPORT`
-   - `DRIVE_ROOT_FOLDER_ID`
+   - `SHEET_ID_SITE_AND_NEWS` = `1VrPJOeqIaQxPi9PrBVgfH2tlOICx94PCBEmG-LgNaX4` ([Open Sheet](https://docs.google.com/spreadsheets/d/1VrPJOeqIaQxPi9PrBVgfH2tlOICx94PCBEmG-LgNaX4))
+   - `SHEET_ID_PROGRAMS_AND_COACHES` = `1fWekhYG7udR6gDC9dQze0bWa4V_bATM-gfArVEsn6oY` ([Open Sheet](https://docs.google.com/spreadsheets/d/1fWekhYG7udR6gDC9dQze0bWa4V_bATM-gfArVEsn6oY))
+   - `SHEET_ID_REGATTAS_AND_RESULTS` = `1NFXv6TxT17oQ-P5oxwsGs5Go_kskhv1aZ4BCQXU2R2E` ([Open Sheet](https://docs.google.com/spreadsheets/d/1NFXv6TxT17oQ-P5oxwsGs5Go_kskhv1aZ4BCQXU2R2E))
+   - `SHEET_ID_SPONSORS_AND_SUPPORT` = `1lOrOLFXDaYC9veb6246lOQxL9OXmhVo-vLRUFxgrrGU` ([Open Sheet](https://docs.google.com/spreadsheets/d/1lOrOLFXDaYC9veb6246lOQxL9OXmhVo-vLRUFxgrrGU))
+   - `DRIVE_ROOT_FOLDER_ID` = `1F014CynN-cYZ4fclginnTho1ZzTgUczp` ([Open Drive Folder](https://drive.google.com/drive/folders/1F014CynN-cYZ4fclginnTho1ZzTgUczp))
 
 ---
 
