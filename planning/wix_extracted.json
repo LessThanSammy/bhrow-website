@@ -1,0 +1,1394 @@
+{
+  "pages": [
+    {
+      "slug": "home",
+      "url": "https://lessthansammy.wixsite.com/bh-rowing",
+      "title": "Home | Bh Rowing",
+      "nav_links": [
+        {
+          "tag": "li",
+          "text": "Home",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing"
+        },
+        {
+          "tag": "li",
+          "text": "About the ClubBoathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "Boathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "ProgramsFall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        },
+        {
+          "tag": "li",
+          "text": "Fall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        }
+      ],
+      "main_blocks": [
+        {
+          "tag": "a",
+          "text": "Built on",
+          "href": "https://wixharmony.com"
+        },
+        {
+          "tag": "h1",
+          "text": "Welcome to Burnt Hills Rowing Association"
+        },
+        {
+          "tag": "a",
+          "text": "Explore Programs",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/programs"
+        },
+        {
+          "tag": "button",
+          "text": "Parent & Regatta Hub"
+        },
+        {
+          "tag": "p",
+          "text": "Competitive high school and community rowing programs dedicated to excellence on the historic Mohawk River."
+        },
+        {
+          "tag": "h5",
+          "text": "Powered by Crew Lab",
+          "href": "https://crewlab.io/"
+        },
+        {
+          "tag": "h2",
+          "text": "Core Programs"
+        },
+        {
+          "tag": "p",
+          "text": "Fall Club & Head Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        },
+        {
+          "tag": "p",
+          "text": "Focuses on foundational technique, endurance, and traditional distance racing on the water as the season changes. Designed for high school athletes looking to build speed and water IQ."
+        },
+        {
+          "tag": "p",
+          "text": "Spring Competitive Sprint Season"
+        },
+        {
+          "tag": "p",
+          "text": "Our primary competitive season featuring rigorous training, team synergy, and regional sprint regattas. Built for dedicated high school rowers chasing peak performance."
+        },
+        {
+          "tag": "p",
+          "text": "Adult & Masters Program"
+        },
+        {
+          "tag": "p",
+          "text": "A welcoming community for adult rowers of all experience levels. Emphasizes fitness, water technique, and team camaraderie on the local waterways."
+        },
+        {
+          "tag": "p",
+          "text": "Indoor Erg, Strength, & Conditioning"
+        },
+        {
+          "tag": "p",
+          "text": "Keeping the team sharp during the off-season through intensive Concept2 ergometer workouts, strength training, and core conditioning in preparation for spring."
+        },
+        {
+          "tag": "h2",
+          "text": "The Premier Boathouse on the Mohawk River"
+        },
+        {
+          "tag": "p",
+          "text": "Proudly building champions and community on the water since 1993, the Burnt Hills Rowing Association (BHROW) operates out of a premier training facility located on Maritime Drive in Burnt Hills, NY."
+        },
+        {
+          "tag": "p",
+          "text": "\u200b"
+        },
+        {
+          "tag": "li",
+          "text": "Elite Water Access: Positioned on ideal stretches of the Mohawk River for both sprint and distance head racing."
+        },
+        {
+          "tag": "li",
+          "text": "Extensive Fleet & Facilities: Fully equipped bays housing a comprehensive fleet of competitive racing shells and launches."
+        },
+        {
+          "tag": "li",
+          "text": "Dedicated Strength & Conditioning: A robust year-round training hub featuring modern indoor ergometers and strength-conditioning setups to keep athletes sharp across every season."
+        },
+        {
+          "tag": "p",
+          "text": "Ready to see where the work happens?"
+        },
+        {
+          "tag": "a",
+          "text": "Take The Tour",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club"
+        },
+        {
+          "tag": "h6",
+          "text": "Mohawk River Safety Update"
+        },
+        {
+          "tag": "p",
+          "text": "Important water level and safety protocol updates for the coming week."
+        },
+        {
+          "tag": "h6",
+          "text": "Fall Season Gear Ordering"
+        },
+        {
+          "tag": "p",
+          "text": "Order window for competitive unisuits and team jackets closes this Friday."
+        },
+        {
+          "tag": "h6",
+          "text": "Coach's Corner: Stroke Precision"
+        },
+        {
+          "tag": "p",
+          "text": "Head Coach insights on maintaining rate efficiency during head races."
+        },
+        {
+          "tag": "h6",
+          "text": "Junior Team Captains Announced"
+        },
+        {
+          "tag": "p",
+          "text": "Meet the rowers leading our competitive squads this fall season."
+        },
+        {
+          "tag": "h3",
+          "text": "Latest Team News"
+        },
+        {
+          "tag": "h4",
+          "text": "Upcoming Regattas"
+        },
+        {
+          "tag": "p",
+          "text": "Head of the Mohawk"
+        },
+        {
+          "tag": "p",
+          "text": "October 12, 2024"
+        },
+        {
+          "tag": "p",
+          "text": "Home regatta. Parent volunteers needed."
+        },
+        {
+          "tag": "p",
+          "text": "Head of the Charles"
+        },
+        {
+          "tag": "p",
+          "text": "October 18-20, 2024"
+        },
+        {
+          "tag": "p",
+          "text": "Select Varsity squads only. Travel details in team handbook."
+        },
+        {
+          "tag": "p",
+          "text": "Head of the Fish"
+        },
+        {
+          "tag": "p",
+          "text": "October 26, 2024"
+        },
+        {
+          "tag": "p",
+          "text": "Full team participation. Saratoga Springs, NY."
+        },
+        {
+          "tag": "p",
+          "text": "Regatta Schedules \u2192"
+        },
+        {
+          "tag": "p",
+          "text": "USRowing Waivers \u2192"
+        },
+        {
+          "tag": "p",
+          "text": "Team Handbook \u2192"
+        },
+        {
+          "tag": "p",
+          "text": "Fees & Payments \u2192"
+        }
+      ],
+      "footer_blocks": [
+        {
+          "tag": "p",
+          "text": "Maritime Drive, Burnt Hills, NY"
+        },
+        {
+          "tag": "p",
+          "text": "Programs"
+        },
+        {
+          "tag": "p",
+          "text": "Members"
+        },
+        {
+          "tag": "p",
+          "text": "Events"
+        },
+        {
+          "tag": "p",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "\u00a9 BH Rowing. All rowers, one Mohawk River."
+        }
+      ],
+      "images": []
+    },
+    {
+      "slug": "programs",
+      "url": "https://lessthansammy.wixsite.com/bh-rowing/programs",
+      "title": "Programs | Bh Rowing",
+      "nav_links": [
+        {
+          "tag": "li",
+          "text": "Home",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing"
+        },
+        {
+          "tag": "li",
+          "text": "About the ClubBoathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "Boathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "ProgramsFall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        },
+        {
+          "tag": "li",
+          "text": "Fall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        }
+      ],
+      "main_blocks": [
+        {
+          "tag": "a",
+          "text": "Built on",
+          "href": "https://wixharmony.com"
+        },
+        {
+          "tag": "p",
+          "text": "Our Training Programs"
+        },
+        {
+          "tag": "p",
+          "text": "Competitive high school and community rowing programs dedicated to excellence on the historic Mohawk River."
+        },
+        {
+          "tag": "p",
+          "text": "Late August/early September to early November. Coaches focus on technique and endurance. Races are timed and longer distance than Spring. Athletes participate in a Marathon Row fundraiser. BHRA hosts a regatta the first weekend in October.Focuses on foundational technique, endurance, and traditional distance racing on the water as the season changes. Designed for high school athletes looking to build speed and water IQ."
+        },
+        {
+          "tag": "p",
+          "text": "Fall Club & Head Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        },
+        {
+          "tag": "p",
+          "text": "December through February in various capacities. The boathouse has a heated indoor facility where the athletes train on rowing machines, weights, and other exercise equipment. Focus is on continuing to build on technique and strength developed in the Summer and Fall and prepare for the Spring. Opportunity for indoor racing.Keeping the team sharp during the off-season through intensive Concept2 ergometer workouts, strength training, and core conditioning in preparation for spring."
+        },
+        {
+          "tag": "p",
+          "text": "Indoor Erg, Strength, & Conditioning"
+        },
+        {
+          "tag": "p",
+          "text": "Early March to early June. BHRA is affiliated with the Burnt Hills-Ballston Lake School District as a scholastic sport for 7th-12th graders. Coaches continue on the momentum from the previous seasons to prepare athletes for championship racing. Races are side by side and just under a mile long. Opportunity to travel for spring training over April break for high school athletes.Our primary competitive season featuring rigorous training, team synergy, and regional sprint regattas. Built for dedicated high school rowers chasing peak performance."
+        },
+        {
+          "tag": "p",
+          "text": "Spring Competitive Sprint Season"
+        },
+        {
+          "tag": "p",
+          "text": "Late June to late August in various capacities. Coaches prepare athletes for the Fall whether they are just learning or fine tuning. 2-week Learn to Row camps are offered. Opportunities to race for the high school athletes. Summer training begins the cycle to prepare our athletes for Spring championships."
+        },
+        {
+          "tag": "p",
+          "text": "Summer Learning and Skill Tuning"
+        },
+        {
+          "tag": "p",
+          "text": "Adult & Masters Program"
+        },
+        {
+          "tag": "p",
+          "text": "A welcoming community for adult rowers of all experience levels. Emphasizes fitness, water technique, and team camaraderie on the local waterways."
+        },
+        {
+          "tag": "h2",
+          "text": "Ready to Learn More About Our Programs?"
+        },
+        {
+          "tag": "p",
+          "text": "We invite prospective rowers and parents to reach out with any questions or review our official registration guidelines to prepare for the upcoming season."
+        },
+        {
+          "tag": "button",
+          "text": "Contact Us"
+        },
+        {
+          "tag": "button",
+          "text": "View Registration Info"
+        }
+      ],
+      "footer_blocks": [
+        {
+          "tag": "p",
+          "text": "Maritime Drive, Burnt Hills, NY"
+        },
+        {
+          "tag": "p",
+          "text": "Programs"
+        },
+        {
+          "tag": "p",
+          "text": "Members"
+        },
+        {
+          "tag": "p",
+          "text": "Events"
+        },
+        {
+          "tag": "p",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "\u00a9 BH Rowing. All rowers, one Mohawk River."
+        }
+      ],
+      "images": []
+    },
+    {
+      "slug": "youth-club-racing",
+      "url": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing",
+      "title": "Fall Youth Racing | Bh Rowing",
+      "nav_links": [
+        {
+          "tag": "li",
+          "text": "Home",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing"
+        },
+        {
+          "tag": "li",
+          "text": "About the ClubBoathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "Boathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "ProgramsFall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        },
+        {
+          "tag": "li",
+          "text": "Fall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        }
+      ],
+      "main_blocks": [
+        {
+          "tag": "a",
+          "text": "Built on",
+          "href": "https://wixharmony.com"
+        },
+        {
+          "tag": "h2",
+          "text": "Fall Season Club Racing for Youth"
+        },
+        {
+          "tag": "p",
+          "text": "Late August/early September to early November. Coaches focus on technique and endurance. Races are timed and longer distance than Spring. Athletes participate in a Marathon Row fundraiser. BHRA hosts a regatta the first weekend in October."
+        },
+        {
+          "tag": "p",
+          "text": "Open to high school and middle school students in grades 7\u201312. Students are not required to attend BHBL to participate in the fall season. During the fall we row as a combined club team with athletes from Burnt Hills, Shen, Schenectady and Scotia."
+        },
+        {
+          "tag": "p",
+          "text": "Grades 9\u201312"
+        },
+        {
+          "tag": "h3",
+          "text": "High School Program"
+        },
+        {
+          "tag": "li",
+          "text": "9/1 to 10/31, 3:30\u20136pm M\u2013F (Sat TBD)"
+        },
+        {
+          "tag": "li",
+          "text": "Varsity (10\u201312) \u2013 $765, 6 days per week"
+        },
+        {
+          "tag": "li",
+          "text": "Freshman (9) \u2013 $715, 5 days per week (no Sat)"
+        },
+        {
+          "tag": "button",
+          "text": "High School Registration"
+        },
+        {
+          "tag": "p",
+          "text": "Grades 7\u20138"
+        },
+        {
+          "tag": "h3",
+          "text": "Middle School Program"
+        },
+        {
+          "tag": "li",
+          "text": "9/8 to 11/1, 3:30\u20136pm"
+        },
+        {
+          "tag": "li",
+          "text": "7th & 8th Grade \u2013 $625, 5 days per week (M\u2013F)"
+        },
+        {
+          "tag": "button",
+          "text": "Middle School Registration"
+        },
+        {
+          "tag": "p",
+          "text": "Fall 2026 Registration is Open \u2014 for High School and Middle School students. Students are not required to attend BHBL to participate in the fall season. During the fall we row as a combined club team with athletes from Burnt Hills, Shen, Schenectady and Scotia."
+        },
+        {
+          "tag": "h4",
+          "text": "Logistics"
+        },
+        {
+          "tag": "li",
+          "text": "Location: 801 Maritime Drive, Alplaus, NY 12008"
+        },
+        {
+          "tag": "li",
+          "text": "Payments: All payments must be received prior to participation. Credit card/ACH is accepted through the CrewLab registration process."
+        },
+        {
+          "tag": "li",
+          "text": "Volunteering: ECAC is a member-run organization; therefore, each family will be required to provide volunteer time during the Fall and Spring seasons. Contact the Volunteer Coordinator with any questions."
+        },
+        {
+          "tag": "li",
+          "text": "New members of grades 7\u201312 are always welcome! Let\u2019s go, BHRA!"
+        },
+        {
+          "tag": "h4",
+          "text": "Requirements"
+        },
+        {
+          "tag": "li",
+          "text": "Online Registration: Please register through CrewLab (links above)."
+        },
+        {
+          "tag": "li",
+          "text": "Online USRowing Waiver: BHRA athletes must join USRowing Basic Membership each year and complete an online waiver. As of 2016, there is an administrative fee payable to USRowing for the basic membership. Our club code for USRowing is XA7BH."
+        },
+        {
+          "tag": "li",
+          "text": "Paper Authorization for Medical Treatment of Minors Form [PDF]: Please hand to coach on first day with original parent/guardian signature."
+        },
+        {
+          "tag": "p",
+          "text": "Fall 2026 Registration is Open"
+        },
+        {
+          "tag": "h2",
+          "text": "Finish Your Registration"
+        },
+        {
+          "tag": "p",
+          "text": "Step 1 \u00b7 Registration"
+        },
+        {
+          "tag": "h3",
+          "text": "High School + Middle School Registration"
+        },
+        {
+          "tag": "p",
+          "text": "Registration on CrewLab for both High School and Middle School athletes."
+        },
+        {
+          "tag": "button",
+          "text": "High School Registration"
+        },
+        {
+          "tag": "p",
+          "text": "Step 2 \u00b7 US Rowing Membership"
+        },
+        {
+          "tag": "h3",
+          "text": "Join US Rowing"
+        },
+        {
+          "tag": "p",
+          "text": "Joining US Rowing provides you with the membership needed to compete in offical regattas."
+        },
+        {
+          "tag": "button",
+          "text": "Middle School Registration"
+        },
+        {
+          "tag": "p",
+          "text": "Step 3 \u00b7 Medical Authorization"
+        },
+        {
+          "tag": "h3",
+          "text": "Fill Out Our Medical Treatment Form"
+        },
+        {
+          "tag": "p",
+          "text": "Paper Authorization for Medical Treatment of Minors Form: please hand to coach on first day with original parent/guardian signature."
+        },
+        {
+          "tag": "a",
+          "text": "Download Medical Form (PDF)",
+          "href": "https://63634d71-ae6f-48de-b5d6-ff996be770de.filesusr.com/ugd/5688f3_12f53f9e711f463aafef84ff8a64ce8f.pdf"
+        }
+      ],
+      "footer_blocks": [
+        {
+          "tag": "p",
+          "text": "Maritime Drive, Burnt Hills, NY"
+        },
+        {
+          "tag": "p",
+          "text": "Programs"
+        },
+        {
+          "tag": "p",
+          "text": "Members"
+        },
+        {
+          "tag": "p",
+          "text": "Events"
+        },
+        {
+          "tag": "p",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "\u00a9 BH Rowing. All rowers, one Mohawk River."
+        }
+      ],
+      "images": []
+    },
+    {
+      "slug": "about-the-club",
+      "url": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club",
+      "title": "About the Club | Bh Rowing",
+      "nav_links": [
+        {
+          "tag": "li",
+          "text": "Home",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing"
+        },
+        {
+          "tag": "li",
+          "text": "About the ClubBoathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "Boathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "ProgramsFall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        },
+        {
+          "tag": "li",
+          "text": "Fall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        }
+      ],
+      "main_blocks": [
+        {
+          "tag": "a",
+          "text": "Built on",
+          "href": "https://wixharmony.com"
+        },
+        {
+          "tag": "p",
+          "text": "EST. 1993"
+        },
+        {
+          "tag": "h1",
+          "text": "About Burnt Hills Rowing Club"
+        },
+        {
+          "tag": "p",
+          "text": "Deeply rooted in the community, our club fosters teamwork and resilience through the art of rowing. From our historic boathouse to the serene Mohawk River, we unite athletes of all levels in a shared pursuit of excellence."
+        },
+        {
+          "tag": "h5",
+          "text": "Boathouse"
+        },
+        {
+          "tag": "p",
+          "text": "Explore our state-of-the-art facility housing our elite fleet right on the water."
+        },
+        {
+          "tag": "a",
+          "text": "View Boathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "h5",
+          "text": "Coaches"
+        },
+        {
+          "tag": "p",
+          "text": "Meet the dedicated team guiding our athletes to championship performance levels."
+        },
+        {
+          "tag": "a",
+          "text": "View Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "p",
+          "text": "Discover our roots from 1974 and the legacy we build on the Mohawk River every day."
+        },
+        {
+          "tag": "h5",
+          "text": "History"
+        },
+        {
+          "tag": "a",
+          "text": "View History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "h2",
+          "text": "Community Highlights"
+        },
+        {
+          "tag": "h6",
+          "text": "A Traditon of Excellence"
+        },
+        {
+          "tag": "p",
+          "text": "From our first launch in 1974 to today, BH Rowing continues to set the standard for competitive spirit on the Mohawk River."
+        },
+        {
+          "tag": "h6",
+          "text": "Mohawk Invitational Success"
+        },
+        {
+          "tag": "p",
+          "text": "Celebrating our recent podium finishes and the incredible team effort shown by all our varsity and junior boats."
+        },
+        {
+          "tag": "h6",
+          "text": "Member Story: The Power of Eight"
+        },
+        {
+          "tag": "p",
+          "text": "Discover how the bond formed in a rowing shell transcends the water, creating lifelong friendships and community support."
+        }
+      ],
+      "footer_blocks": [
+        {
+          "tag": "p",
+          "text": "Maritime Drive, Burnt Hills, NY"
+        },
+        {
+          "tag": "p",
+          "text": "Programs"
+        },
+        {
+          "tag": "p",
+          "text": "Members"
+        },
+        {
+          "tag": "p",
+          "text": "Events"
+        },
+        {
+          "tag": "p",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "\u00a9 BH Rowing. All rowers, one Mohawk River."
+        }
+      ],
+      "images": []
+    },
+    {
+      "slug": "boathouse",
+      "url": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse",
+      "title": "Boathouse | Bh Rowing",
+      "nav_links": [
+        {
+          "tag": "li",
+          "text": "Home",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing"
+        },
+        {
+          "tag": "li",
+          "text": "About the ClubBoathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "Boathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "ProgramsFall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        },
+        {
+          "tag": "li",
+          "text": "Fall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        }
+      ],
+      "main_blocks": [
+        {
+          "tag": "a",
+          "text": "Built on",
+          "href": "https://wixharmony.com"
+        },
+        {
+          "tag": "h2",
+          "text": "The Boathouse - Our Home"
+        },
+        {
+          "tag": "p",
+          "text": "Welcome to the home of BH Rowing. Our boathouse is designed to support the highest levels of competitive rowing and community engagement on the historic Mohawk River."
+        },
+        {
+          "tag": "h3",
+          "text": "Location on the Mohawk River"
+        },
+        {
+          "tag": "p",
+          "text": "Nestled along the scenic banks of the Mohawk River, our prime location offers rowers unique access to pristine water conditions and breathtaking natural surroundings. This strategic positioning provides long, straight stretches of water ideal for endurance training and technical skill development throughout the season."
+        },
+        {
+          "tag": "button",
+          "text": "Previous"
+        },
+        {
+          "tag": "button",
+          "text": "Next"
+        },
+        {
+          "tag": "button",
+          "text": "Close"
+        },
+        {
+          "tag": "button",
+          "text": "Previous"
+        },
+        {
+          "tag": "button",
+          "text": "Next"
+        },
+        {
+          "tag": "h3",
+          "text": "Boathouse Features and Layout"
+        },
+        {
+          "tag": "p",
+          "text": "Our state-of-the-art facility boasts an expansive footprint designed for efficiency and community. With multiple bays and high-clearance ceilings, the layout facilitates smooth transitions from land to water. Dedicated zones for athletes, coaches, and visitors ensure a professional environment for all members of the BH Rowing family."
+        },
+        {
+          "tag": "button",
+          "text": "Previous"
+        },
+        {
+          "tag": "button",
+          "text": "Next"
+        },
+        {
+          "tag": "button",
+          "text": "Close"
+        },
+        {
+          "tag": "button",
+          "text": "Previous"
+        },
+        {
+          "tag": "button",
+          "text": "Next"
+        },
+        {
+          "tag": "h3",
+          "text": "Training Facility & Storage Areas"
+        },
+        {
+          "tag": "p",
+          "text": "Equipped with a comprehensive ergometer room and strength training area, our facility supports year-round athletic excellence. The specialized boat storage bays feature custom racking systems to carefully house our fleet of shells, protecting our high-performance equipment from the elements while maintaining easy access for daily training."
+        },
+        {
+          "tag": "button",
+          "text": "Previous"
+        },
+        {
+          "tag": "button",
+          "text": "Next"
+        },
+        {
+          "tag": "button",
+          "text": "Close"
+        },
+        {
+          "tag": "button",
+          "text": "Previous"
+        },
+        {
+          "tag": "button",
+          "text": "Next"
+        }
+      ],
+      "footer_blocks": [
+        {
+          "tag": "p",
+          "text": "Maritime Drive, Burnt Hills, NY"
+        },
+        {
+          "tag": "p",
+          "text": "Programs"
+        },
+        {
+          "tag": "p",
+          "text": "Members"
+        },
+        {
+          "tag": "p",
+          "text": "Events"
+        },
+        {
+          "tag": "p",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "\u00a9 BH Rowing. All rowers, one Mohawk River."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://static.wixstatic.com/media/5688f3_643b6a4ced364b4098181b13909595ae~mv2.jpg/v1/fill/w_147,h_196,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Mohawk%20River%20View.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://static.wixstatic.com/media/5688f3_def18a9c547f4b8eba8573f5dbaa08ce~mv2.jpg/v1/fill/w_147,h_196,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Early%20Morning%20Session.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://static.wixstatic.com/media/5688f3_a59fa3bde26e4371a169b12ba92409f9~mv2.jpg/v1/fill/w_147,h_196,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Facility%20Docks.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://static.wixstatic.com/media/5688f3_cf39de6789df4ecb8390b0a4f7db79fa~mv2.jpg/v1/fill/w_147,h_196,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Spacious%20Interiors.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://static.wixstatic.com/media/5688f3_b787176eb86546f6948e3b3fc8f24e77~mv2.jpg/v1/fill/w_147,h_196,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Modern%20Design.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://static.wixstatic.com/media/5688f3_4edb72da444f46c8b07adb7781e2b413~mv2.jpg/v1/fill/w_147,h_196,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Exterior%20Scale.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://static.wixstatic.com/media/5688f3_c1d1afd5356d4e8a845096ef3f229c01~mv2.jpg/v1/fill/w_147,h_196,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Ergometer%20Suite.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://static.wixstatic.com/media/5688f3_305e712016174e8cbc903918a8f5b84f~mv2.jpg/v1/fill/w_147,h_196,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Shell%20Storage.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://static.wixstatic.com/media/5688f3_9e25bb83f98d4346bfdab7e2dc80ee0f~mv2.jpg/v1/fill/w_147,h_196,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Strength%20Zone.jpg",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "coaches",
+      "url": "https://lessthansammy.wixsite.com/bh-rowing/coaches",
+      "title": "Coaches | Bh Rowing",
+      "nav_links": [
+        {
+          "tag": "li",
+          "text": "Home",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing"
+        },
+        {
+          "tag": "li",
+          "text": "About the ClubBoathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "Boathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "ProgramsFall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        },
+        {
+          "tag": "li",
+          "text": "Fall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        }
+      ],
+      "main_blocks": [
+        {
+          "tag": "a",
+          "text": "Built on",
+          "href": "https://wixharmony.com"
+        },
+        {
+          "tag": "h2",
+          "text": "Meet the Coaches"
+        },
+        {
+          "tag": "p",
+          "text": "Sean Jackson",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches#Section%2010"
+        },
+        {
+          "tag": "p",
+          "text": "Matteo Rossini",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches#Section%209"
+        },
+        {
+          "tag": "p",
+          "text": "John Short"
+        },
+        {
+          "tag": "p",
+          "text": "Nathan Friedman"
+        },
+        {
+          "tag": "p",
+          "text": "Emma Maturo"
+        },
+        {
+          "tag": "h3",
+          "text": "Mark Randall \u2013 Head Coach"
+        },
+        {
+          "tag": "p",
+          "text": "With over 30 years of experience on the Mohawk River, Coach Randall leads our varsity program with a focus on technical precision and psychological resilience. He has guided dozens of rowers to collegiate success."
+        },
+        {
+          "tag": "h3",
+          "text": "Sarah Jenkins \u2013 Senior Coach"
+        },
+        {
+          "tag": "p",
+          "text": "Coach Jenkins specializes in sculling technique and physiological assessment. Her background in sports science ensures our training plans are evidence-based and tailored to each athlete's growth."
+        },
+        {
+          "tag": "h3",
+          "text": "David Miller \u2013 Junior Head Coach"
+        },
+        {
+          "tag": "p",
+          "text": "David brings a youthful energy to the Junior program. His focus is on long-form endurance and fostering a tight-knit team culture that encourages peer mentorship and competitive spirit."
+        },
+        {
+          "tag": "h3",
+          "text": "Elena Rossi \u2013 Developmental Coach"
+        },
+        {
+          "tag": "p",
+          "text": "Elena manages our learn-to-row camps. Her patient approach and emphasis on fundamental mechanics help new rowers transition safely and effectively into competitive squads."
+        },
+        {
+          "tag": "h3",
+          "text": "Tom Henderson \u2013 Strength & Conditioning"
+        },
+        {
+          "tag": "p",
+          "text": "Tom bridges the gap between the gym and the water. He designs specific dry-land programs that build the explosive power and core stability required for elite rowing performance."
+        },
+        {
+          "tag": "h2",
+          "text": "Coaching Philosophy"
+        },
+        {
+          "tag": "p",
+          "text": "At BH Rowing, our coaches focus on building strong, confident athletes on and off the water. We believe in teaching solid technique, smart training habits, and respect for teammates and competitors. Every rower is encouraged to set goals, work hard, and support the crew so we move forward together."
+        }
+      ],
+      "footer_blocks": [
+        {
+          "tag": "p",
+          "text": "Maritime Drive, Burnt Hills, NY"
+        },
+        {
+          "tag": "p",
+          "text": "Programs"
+        },
+        {
+          "tag": "p",
+          "text": "Members"
+        },
+        {
+          "tag": "p",
+          "text": "Events"
+        },
+        {
+          "tag": "p",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "\u00a9 BH Rowing. All rowers, one Mohawk River."
+        }
+      ],
+      "images": []
+    },
+    {
+      "slug": "history",
+      "url": "https://lessthansammy.wixsite.com/bh-rowing/history",
+      "title": "History | Bh Rowing",
+      "nav_links": [
+        {
+          "tag": "li",
+          "text": "Home",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing"
+        },
+        {
+          "tag": "li",
+          "text": "About the ClubBoathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "Boathouse",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/about-the-club/boathouse"
+        },
+        {
+          "tag": "li",
+          "text": "Coaches",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/coaches"
+        },
+        {
+          "tag": "li",
+          "text": "History",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/history"
+        },
+        {
+          "tag": "li",
+          "text": "ProgramsFall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        },
+        {
+          "tag": "li",
+          "text": "Fall Youth Racing",
+          "href": "https://lessthansammy.wixsite.com/bh-rowing/youth-club-racing"
+        }
+      ],
+      "main_blocks": [
+        {
+          "tag": "a",
+          "text": "Built on",
+          "href": "https://wixharmony.com"
+        },
+        {
+          "tag": "h2",
+          "text": "Our Origins: A Legacy on the Mohawk"
+        },
+        {
+          "tag": "h5",
+          "text": "By Harry Darling"
+        },
+        {
+          "tag": "p",
+          "text": "The Capital District used to be a mecca for rowing. Colleges such as Union, RPI, Yale, and Harvard, among many others, used to engage in enormous races on Saratoga Lake. You probably don\u2019t remember as this occurred prior to 1875! At that time, most rowing shells seated six people and did not have sliding seats. Rowers realized that the shells could go faster if they used their legs. This was facilitated by wearing special pants and greasing their bottoms so as to slide on a board. Upon the rapid conclusion that if one puts wheels on a special seat, not only will the boat go faster, but the problem of getting grease on the seats of the horse drawn college crew bus would be resolved. Rumor has it that after an un-named college president\u2019s wife messed up her white dress sitting where a \u201crower\u201d had been, initiated the challenge to the engineering students to solve this messy problem. The rest is history. Rowing shells were upgraded to sliding seats, but Union College did not follow suit. Rowing in this area diminished."
+        },
+        {
+          "tag": "p",
+          "text": "Rowing, in general, fell into bad times. It became a professional sport and the object of gambling. It didn\u2019t recover until the 1930\u2019s, but was found mainly at Ivy League and elite prep schools. It wasn\u2019t until 1973, that rowing was resurrected in this area by Ned Bigelow of Aqueduct Rowing Club. By 1984, Aqueduct had out grown their small boathouse and Union College had just restarted their program after a brief 100 year rest! Aqueduct built a larger boathouse in 1985 to house these two programs. Two years later, Niskayuna started a youth program and eventually constructed the third bay. Since then, Skidmore, SUNY at Albany, RPI, Saratoga Springs, SCCC, and the Albany Rowing Center all started adult and collegiate programs. Youth programs expanded to include Niskayuna, Shenendehowa, Emma Willard, Albany Shaker, Saratoga, Columbia, Burnt Hills, Scotia Glenville, Schenectady, Brown School, Guilderland, and Queensbury Crew."
+        },
+        {
+          "tag": "p",
+          "text": "Rowing, in general, fell into bad times. It became a professional sport and the object of gambling. It didn\u2019t recover until the 1930\u2019s, but was found mainly at Ivy League and elite prep schools. It wasn\u2019t until 1973, that rowing was resurrected in this area by Ned Bigelow of Aqueduct Rowing Club. By 1984, Aqueduct had out grown their small boathouse and Union College had just restarted their program after a brief 100 year rest! Aqueduct built a larger boathouse in 1985 to house these two programs. Two years later, Niskayuna started a youth program and eventually constructed the third bay. Since then, Skidmore, SUNY at Albany, RPI, Saratoga Springs, SCCC, and the Albany Rowing Center all started adult and collegiate programs. Youth programs expanded to include Niskayuna, Shenendehowa, Emma Willard, Albany Shaker, Saratoga, Columbia, Burnt Hills, Scotia Glenville, Schenectady, Brown School, Guilderland, and Queensbury Crew. In the fall of 1993, 14 rowers from Burnt Hills including one from South Colonie and one from Mohonasen rowed in a club called ECAC (Erie Canal Athletic Club) under the supervision of Union College. This grew to 30 active (45 enrolled) the following spring, at which time it became obvious that Burnt Hills needed their own club. The Burnt Hills Rowing Association became incorporated in August of 1994, and has grown to over a 100 rower, four season program, that not only includes programs for youth, but also adult learn-to-row and collegiate programs in the summer. Burnt Hills has come a long way. Construction of the long awaited new boathouse was completed in 1999, and our docks have grown to over 160 feet to accommodate three eights at one time. In the fall of 2007, we dedicated a beautiful addition to our boathouse, the Patrick C. Breslin Strength Training Facility \u2013 a year round, 4,500 square foot heated gym facility specifically designed and programmed for training rowers. We host the Spartan Sweepstake race each fall and have established a modified program which introduces the middle school students to sculling prior to sweep rowing in high school. Much credit goes to the parents and community that supports the many fund raisers the rowers conduct to purchase their equipment, and the rowers who continue to sell things. But, we would be amiss if we didn\u2019t acknowledge the fine coaches who spend far more hours than most are aware, working with the rowers to help them achieve their goals. Many of our rowers are realizing their dreams at college due to their connection to the rowing community."
+        }
+      ],
+      "footer_blocks": [
+        {
+          "tag": "p",
+          "text": "Maritime Drive, Burnt Hills, NY"
+        },
+        {
+          "tag": "p",
+          "text": "Programs"
+        },
+        {
+          "tag": "p",
+          "text": "Members"
+        },
+        {
+          "tag": "p",
+          "text": "Events"
+        },
+        {
+          "tag": "p",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "\u00a9 BH Rowing. All rowers, one Mohawk River."
+        }
+      ],
+      "images": []
+    }
+  ],
+  "design_tokens": {
+    "colors": {
+      "0": "255,255,255",
+      "1": "255,255,255",
+      "2": "238,232,233",
+      "3": "204,186,190",
+      "4": "145,105,113",
+      "5": "85,24,37",
+      "6": "238,232,233",
+      "7": "204,186,190",
+      "8": "255,199,44",
+      "9": "145,105,113",
+      "10": "85,24,37",
+      "11": "255,255,255",
+      "12": "238,232,233",
+      "13": "204,186,190",
+      "14": "145,105,113",
+      "15": "85,24,37",
+      "16": "238,232,233",
+      "17": "204,186,190",
+      "18": "255,199,44",
+      "19": "145,105,113",
+      "20": "85,24,37",
+      "21": "238,232,233",
+      "22": "204,186,190",
+      "23": "34,34,34",
+      "24": "145,105,113",
+      "25": "85,24,37",
+      "26": "238,232,233",
+      "27": "204,186,190",
+      "28": "34,34,34",
+      "29": "145,105,113",
+      "30": "85,24,37",
+      "31": "238,232,233",
+      "32": "204,186,190",
+      "33": "34,34,34",
+      "34": "145,105,113",
+      "35": "85,24,37",
+      "36": "255,255,255",
+      "37": "85,24,37",
+      "38": "238,232,233",
+      "39": "204,186,190",
+      "40": "145,105,113",
+      "41": "255,199,44",
+      "42": "34,34,34",
+      "43": "248,249,250",
+      "44": "0,0,0",
+      "45": "85,24,37",
+      "46": "85,24,37",
+      "47": "85,24,37",
+      "48": "255,199,44",
+      "49": "85,24,37",
+      "50": "255,255,255",
+      "51": "255,199,44",
+      "52": "85,24,37",
+      "53": "255,255,255",
+      "54": "204,186,190",
+      "55": "204,186,190",
+      "56": "255,255,255",
+      "57": "255,255,255",
+      "58": "255,199,44",
+      "59": "255,199,44",
+      "60": "255,255,255",
+      "61": "255,199,44",
+      "62": "255,199,44",
+      "63": "204,186,190",
+      "64": "204,186,190",
+      "65": "255,199,44"
+    },
+    "fonts": {
+      "0": "normal normal normal calc(72 * var(--theme-spx-ratio))/1.2em madefor-display-bold,helveticaneuew01-65medi,helveticaneuew02-65medi,helveticaneuew10-65medi,sans-serif",
+      "1": "normal normal normal 16px/1.4em din-next-w01-light,sans-serif",
+      "2": "normal normal normal calc(42 * var(--theme-spx-ratio))/1.3em madefor-display-bold,helveticaneuew01-65medi,helveticaneuew02-65medi,helveticaneuew10-65medi,sans-serif",
+      "3": "normal normal normal calc(38 * var(--theme-spx-ratio))/1.3em madefor-display-bold,helveticaneuew01-65medi,helveticaneuew02-65medi,helveticaneuew10-65medi,sans-serif",
+      "4": "normal normal normal calc(34 * var(--theme-spx-ratio))/1.3em madefor-display-bold,helveticaneuew01-65medi,helveticaneuew02-65medi,helveticaneuew10-65medi,sans-serif",
+      "5": "normal normal normal calc(28 * var(--theme-spx-ratio))/1.3em madefor-display-bold,helveticaneuew01-65medi,helveticaneuew02-65medi,helveticaneuew10-65medi,sans-serif",
+      "6": "normal normal normal calc(22 * var(--theme-spx-ratio))/1.4em madefor-display-bold,helveticaneuew01-65medi,helveticaneuew02-65medi,helveticaneuew10-65medi,sans-serif",
+      "7": "normal normal normal calc(18 * var(--theme-spx-ratio))/1.6em madefor-text,helveticaneuew01-45ligh,helveticaneuew02-45ligh,helveticaneuew10-45ligh,sans-serif",
+      "8": "normal normal normal calc(16 * var(--theme-spx-ratio))/1.6em madefor-text,helveticaneuew01-45ligh,helveticaneuew02-45ligh,helveticaneuew10-45ligh,sans-serif",
+      "9": "normal normal normal calc(14 * var(--theme-spx-ratio))/1.6em madefor-text,helveticaneuew01-45ligh,helveticaneuew02-45ligh,helveticaneuew10-45ligh,sans-serif",
+      "10": "normal normal normal 12px/1.4em din-next-w01-light,sans-serif"
+    },
+    "google_fonts": []
+  }
+}
