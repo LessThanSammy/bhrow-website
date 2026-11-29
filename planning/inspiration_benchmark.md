@@ -14,6 +14,9 @@ A running collection of ideas, UX patterns, and content features pulled from pee
 6. **Alumni & College Recruiting Showcase** *(Niskayuna Rowing)* — Highlight BHRA's collegiate rowers and Olympic alumni (e.g., Matt Kochem) to inspire prospective high school families.
 7. **Live Registration Status & Special Event Spotlight** *(Aqueduct + Albany Rowing Center)* — Sheet-driven open/closed badges for each season/LTR session plus a homepage spotlight card for flagship events (Mohawk Fall Classic, Marathon Row, Winter Erg Challenge).
 8. **Homepage Quick-Action Strip** *(Niskayuna + Albany Rowing Center)* — 4 crisp utility buttons right below the hero: **Register (CrewLAB)**, **Team Calendar**, **Team Gear / Uniforms**, **Donate / Regatta Hub**.
+9. **Top Announcement Ticker / Priority Bar** *(Saratoga Rowing)* — Sheet-driven rotating or stacked alerts right at the top for time-sensitive items (*Fall Registration Open*, *Donate to Marathon Row*, *Regatta Livestream / Results*).
+10. **3-Audience Regatta Hub Layout** *(Saratoga Rowing)* — Structure BHROW's **Mohawk Fall Classic (`/regatta`)** into 3 clear sections: **Competitors & Coaches** (Course Map, Trailer Parking, Rules, Schedule/Rowtown Results), **Spectators & Families** (Directions to Freedom Park / Jumpin' Jacks, Parking, Food Tents), and **Volunteers**.
+11. **Minimalist Editorial Hero + Social/Photo Feed** *(Saratoga Rowing)* — Clean 4–5 item top nav, high-impact full-bleed hero photography with a single primary CTA (*Get Started*), and a visual photo strip / `@ROWBHRA` Instagram showcase.
 
 ---
 
@@ -52,3 +55,19 @@ A running collection of ideas, UX patterns, and content features pulled from pee
   - **Story-Driven Sponsors Carousel:** Shows each sponsor's logo *plus* what their grant/support funded (e.g., dock upgrades, youth summer camps, regatta support) — much more compelling than a bare logo wall.
   - **Community Engagement Touches:** Live **Concept2 Holiday Challenge** leaderboard table, photo galleries of recent regattas, **Info & Safety** top-level nav item, and **Guest Rowing** info.
 - **What to Skip:** None — ARC is a strong modern reference for layout pacing, clarity, and community warmth.
+
+---
+
+## 4. Saratoga Rowing Association (SRA)
+- **URL:** `https://www.saratogarowing.com/` (plus `regatta.saratogarowing.com`)
+- **Platform:** Wix / Multi-subdomain hub
+- **What Works Well:**
+  - **Ultra-clean top-level IA & editorial rhythm:** Just 4 top-level pillars (`SRA Club`, `SRA Regattas`, `ARION`, `Boat Storage`) paired with bold full-bleed photography, concise mission storytelling, and a single crisp `GET STARTED` CTA.
+  - **High-urgency top announcement ticker:** Immediately surfaces active priorities (*Fall Registration is Open!*, *Register for Learn-to-Row TODAY!*, *Donate to Rowathon*, *Regatta Livestreams*, *Nationals Sponsors*) — great fit for BHROW's `Site_Config` / `Announcements` Google Sheet tab.
+  - **Gold-standard Regatta Hub (`regatta.saratogarowing.com`):** Organizes race-day info cleanly by audience:
+    - *Competitors & Coaches:* Course Maps, Trailer Parking, Rules of the Regatta, Awards, Live Schedule & Results.
+    - *Spectators & Families:* Directions, Car & Bus Parking, Food Tents, Vendors, Livestream.
+    - *Volunteers:* Dedicated volunteer info & sign-up.
+    *(Directly applicable to BHROW's **Mohawk Fall Classic Regatta** page!)*
+  - **Visual social proof ("This is Saratoga Rowing."):** Embedded Instagram photo feed keeps the homepage feeling alive and current without manual web edits.
+- **What to Skip:** Splitting into 3 separate subdomains (`club.`, `regatta.`, `arion.`) — BHROW is better served by one unified, fast site with clean sub-routes (`/programs`, `/regatta`, `/resources`).
