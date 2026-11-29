@@ -18,11 +18,11 @@
    - Youth Summer — Returning & Competitive (`/programs/summer`)
    - Adult / Masters (`/programs/adult`)
 2. **Regatta** (`/regatta` — Mohawk Fall Classic Regatta Hub)
-3. **Families** *(dropdown)*
-   - Parent & Athlete Hub (`/families` — Quick Actions: Calendar, Uniform/Merch Store, Forms, Volunteering, CrewLAB)
-   - Regatta Schedule & Results (`/families/schedule`)
-   - FAQs (`/families/faqs`)
-   - College Recruiting & Upperclassmen (`/families/recruiting`)
+3. **Rowers & Families** *(dropdown — athlete-first label that welcomes parents handling logistics)*
+   - Rowers & Families Hub (`/rowers` — Quick Actions: Calendar, Uniform/Merch Store, Forms, Volunteering, CrewLAB)
+   - Regatta Schedule & Results (`/rowers/schedule`)
+   - FAQs (`/rowers/faqs`)
+   - College Recruiting & Upperclassmen (`/rowers/recruiting`)
 4. **About** *(dropdown)*
    - About & Boathouse (`/about` — includes Live Mohawk River Conditions links)
    - Coaches & Board (`/about/coaches`)
@@ -35,7 +35,7 @@
 ### Footer
 - Club mission statement + Boathouse address (`801 Maritime Center Dr, Alplaus, NY 12008`) & Mailing (`PO Box 248, Burnt Hills, NY 12027`)
 - Role emails (`info@`, `president@`, `treasurer@`, `masters@bhrow.com`)
-- Quick links (Programs, Mohawk Fall Classic, Families Hub, Donate, Uniform/Merch Store)
+- Quick links (Programs, Mohawk Fall Classic, Rowers & Families Hub, Donate, Uniform/Merch Store)
 - Social links (`@ROWBHRA` Instagram, Facebook `BHRowing` & `BHRA Alumni`, X `@ROWBHRA`)
 - Subtle **"Powered by CrewLAB"** partner badge
 
@@ -43,7 +43,7 @@
 
 ## 2. Homepage Blueprint (7-Band Editorial Flow)
 
-> **Design Note:** No cluttered quick-action utility bar on the homepage — utility links (Uniform Store, Forms, Volunteering, CrewLAB) live cleanly inside `/families` and each `/programs/*` page.
+> **Design Note:** No cluttered quick-action utility bar on the homepage — utility links (Uniform Store, Forms, Volunteering, CrewLAB) live cleanly inside `/rowers` and each `/programs/*` page.
 
 1. **Top Announcement Ribbon** *(Sheet-driven)* — Toggleable high-visibility strip for urgent/seasonal alerts (e.g., *"Fall Registration Open"*, *"Mohawk Fall Classic Results Posted"*).
 2. **Full-Bleed Hero** — Dramatic Mohawk River rowing photography, recruiting-first headline (*"Excellence in Motion on the Mohawk River"*), concise mission subhead, and two clean CTAs (**Explore Programs** + **Learn to Row**).
@@ -57,7 +57,7 @@
 
 ---
 
-## 3. Full Page Inventory (17 Pages)
+## 3. Full Page Inventory (19 Pages)
 
 | Route | Page | Primary Audience | Content Source |
 | :--- | :--- | :--- | :--- |
@@ -70,10 +70,10 @@
 | `/programs/summer` | Youth Summer (Returning & Competitive) | Returning Youth | Sheets (`Programs`, `Program_Tiers`) |
 | `/programs/adult` | Adult / Masters Rowing | Adults 18+ | Sheets (`Programs`, `Program_Tiers`) |
 | `/regatta` | **Mohawk Fall Classic Regatta Hub** | Visiting Teams, Spectators, Volunteers | Sheets (`Regatta_Config`, `Resources`) + Static |
-| `/families` | Parent & Athlete Hub | Current Families | Sheets (`Resources`, `Site_Config`) |
-| `/families/schedule` | Regatta Calendar & Results | Current Families & Athletes | Sheets (`Regattas`) + Google Calendar |
-| `/families/faqs` | Frequently Asked Questions | Prospective & Current Families | Sheets (`FAQs`) |
-| `/families/recruiting` | College Recruiting & Upperclassmen (Jr/Sr) | HS Rowers & Parents | Sheets (`College_Commitments` / `Upperclassmen`) |
+| `/rowers` | Rowers & Families Hub | Current Athletes & Parents | Sheets (`Resources`, `Site_Config`) |
+| `/rowers/schedule` | Regatta Calendar & Results | Current Athletes & Parents | Sheets (`Regattas`) + Google Calendar |
+| `/rowers/faqs` | Frequently Asked Questions | Prospective & Current Families | Sheets (`FAQs`) |
+| `/rowers/recruiting` | College Recruiting & Upperclassmen (Jr/Sr) | HS Rowers & Parents | Sheets (`College_Commitments` / `Upperclassmen`) |
 | `/about` | About BHROW & Boathouse | All | Static + Live Mohawk River Gauge Links |
 | `/about/coaches` | Coaches & Board of Directors | All | Sheets (`Coaches_Board`) |
 | `/about/history` | Club History & 30th Anniversary Archive | All / Alumni | Static (Harry Darling essay + 30th PDFs) |
@@ -99,7 +99,7 @@ When `bhrow.com` DNS cuts over to the new static host (e.g., Cloudflare Pages `_
 | `/adult/` | `/programs/adult` |
 | `/learn-to-row/` | `/programs/learn-to-row` |
 | `/regatta/` | `/regatta` |
-| `/faqs/` | `/families/faqs` |
+| `/faqs/` | `/rowers/faqs` |
 | `/our-team/` | `/about/coaches` |
 | `/people/` | `/about/coaches` |
 | `/history/` | `/about/history` |
