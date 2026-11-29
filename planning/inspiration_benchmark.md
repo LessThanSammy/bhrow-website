@@ -1,0 +1,54 @@
+# Peer Rowing Club Benchmark & Inspiration Log
+
+A running collection of ideas, UX patterns, and content features pulled from peer rowing clubs to inform the BHROW website redesign.
+
+---
+
+## Top Ideas to Steal for BHROW (Synthesis)
+
+1. **"New to Rowing?" vs. "Experienced Rowers" Funnel** *(Albany Rowing Center)* — Split the homepage entry point by experience level so a brand-new 7th-grade parent isn't overwhelmed by varsity/masters jargon.
+2. **Practical Parent & Regatta Resources Hub** *(Niskayuna Rowing)* — Include dedicated, scannable guides for **BH-BL School District Registration**, **What to Wear**, **Rowing Glossary**, **Regatta Venues & Parking** (Saratoga/Fish Creek, Mechanicville, Freedom Park), and **Uniform / Team Gear Store**.
+3. **Live Mohawk River Conditions Widget / Links** *(Aqueduct Rowing)* — Link directly to USGS/NOAA Mohawk River gauges (Rexford / Freemans Bridge / Lock 7–8) on the Boathouse & Safety pages.
+4. **Impact-Driven Sponsor Cards** *(Albany Rowing Center)* — Pair sponsor logos with a 1-sentence impact note (*"Funded dock upgrades"*, *"Supports Youth Learn-to-Row"*) to encourage local business sponsorship.
+5. **Zero-Fee Nonprofit Donations (Zeffy)** *(Niskayuna Rowing)* — Consider **Zeffy** alongside/instead of PayPal for 501(c)(3) donations, Marathon Row pledges, and the Judson Lee Rudgers Scholarship (0% platform/card fees for nonprofits).
+6. **Alumni & College Recruiting Showcase** *(Niskayuna Rowing)* — Highlight BHRA's collegiate rowers and Olympic alumni (e.g., Matt Kochem) to inspire prospective high school families.
+7. **Live Registration Status & Special Event Spotlight** *(Aqueduct + Albany Rowing Center)* — Sheet-driven open/closed badges for each season/LTR session plus a homepage spotlight card for flagship events (Mohawk Fall Classic, Marathon Row, Winter Erg Challenge).
+8. **Homepage Quick-Action Strip** *(Niskayuna + Albany Rowing Center)* — 4 crisp utility buttons right below the hero: **Register (CrewLAB)**, **Team Calendar**, **Team Gear / Uniforms**, **Donate / Regatta Hub**.
+
+---
+
+## 1. Niskayuna Rowing Club
+- **URL:** `https://www.gomotionapp.com/team/reczznrc/page/home`
+- **Platform:** GoMotion / SportsEngine
+- **What Works Well:**
+  - **Audience-based "Join Us" menu:** High School, Middle School, Summer Learn-To-Row, Register Here — immediately clear for parents.
+  - **Deep Parent Resources hub:** NCSD Documents & Links, Club Documents, Club Policies, Glossary of Terms, What to Wear, Regatta Venues.
+  - **High-school aspiration pages:** Dedicated **College Recruiting**, **Race Results**, **Alumni**, and **US National Teams** pages.
+  - **4 Quick-Action Homepage Links:** Registration, Calendar & Events, **Uniform Store** (external gear store), and **Donations** (via **Zeffy** — zero-fee nonprofit platform).
+  - **Clear Nondiscrimination & Visit Us / Boathouse Info** in footer.
+- **What to Skip:** Heavy SportsEngine/GoMotion portal chrome and clunky login-first layout.
+
+---
+
+## 2. Aqueduct Rowing Club
+- **URL:** `https://www.aqueductrowingclub.com/`
+- **Platform:** WordPress (lightweight)
+- **What Works Well:**
+  - **Live Mohawk River Conditions right on the homepage:** Direct links to **Mohawk River at Rexford** and **Mohawk River at Freemans Bridge** so rowers can check flow/conditions before heading to the boathouse (same river stretch as BHRA!).
+  - **Crystal-clear Registration Status Callouts:** Bold, unmistakable status lines at the top of the page (*"2026 registration is open"* / *"2026 Learn-to-Row is FULL and CLOSED"*). Easy to power from a `Site_Config` Sheet toggle.
+  - **Erg Workouts page:** Useful value-add for winter/off-season conditioning.
+  - **Focused navigation:** About, Facilities & Programs, Erg Workouts, Calendar, Gallery, Learn to Row, Member Programs, Membership & Waiver.
+- **What to Skip:** Dated basic WordPress template styling and sparse visual hierarchy.
+
+---
+
+## 3. Albany Rowing Center (ARC)
+- **URL:** `https://www.albanyrowingcenter.org/`
+- **Platform:** Custom/Modern static-style site
+- **What Works Well:**
+  - **Best-in-class "Come Row With Us" Split Funnel:** Explicitly separates *"New to rowing? Join our Adult Learn-to-row / Youth Summer Camps"* from *"Experienced rowers join our Masters / Youth Program"*.
+  - **Quick-Action Utility Pills under Hero:** `2026 Calendar`, `ARC Gear`, `Coaches Wanted`, `Directions`.
+  - **Special Event Spotlight Card:** Dedicated homepage feature box for the next big club event (e.g., *Holiday Hustle* erg race — great pattern for BHRA's *Mohawk Fall Classic* or *Marathon Row*).
+  - **Story-Driven Sponsors Carousel:** Shows each sponsor's logo *plus* what their grant/support funded (e.g., dock upgrades, youth summer camps, regatta support) — much more compelling than a bare logo wall.
+  - **Community Engagement Touches:** Live **Concept2 Holiday Challenge** leaderboard table, photo galleries of recent regattas, **Info & Safety** top-level nav item, and **Guest Rowing** info.
+- **What to Skip:** None — ARC is a strong modern reference for layout pacing, clarity, and community warmth.
