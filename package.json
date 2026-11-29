@@ -20,6 +20,8 @@
   },
   "homepage": "https://github.com/LessThanSammy/bhrow-website#readme",
   "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "sharp": "^0.35.6",

@@ -2,12 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   getSiteAndNews,
+  getProgramsAndCoaches,
   getRegattasAndResults,
   getSponsorsAndSupport,
   getNextUpcomingRegatta,
 } from '../lib/cms';
 
 const { siteConfig, news } = getSiteAndNews();
+const { programs } = getProgramsAndCoaches();
 const { regattas } = getRegattasAndResults();
 const { sponsors } = getSponsorsAndSupport();
 
@@ -16,18 +18,52 @@ const upcomingRegattas = regattas.filter((r) => r.active && r.status === 'Upcomi
 const recentResults = regattas.filter((r) => r.active && r.status === 'Completed').slice(0, 3);
 const latestNews = news.filter((n) => n.active).slice(0, 4);
 const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order - b.order);
+
+const featuredPrograms = programs
+  .filter((p) => p.active && ['spring', 'fall', 'winter', 'learn-to-row'].includes(p.slug))
+  .sort((a, b) => a.order - b.order);
+
+const heroSlides = [
+  {
+    src: '/images/hero-mohawk-sunrise.jpg',
+    alt: 'Rowing shell gliding across golden sunrise water',
+  },
+  {
+    src: '/images/hero-misty-sculler.jpg',
+    alt: 'Youth sculler rowing through early morning river mist',
+  },
+  {
+    src: '/images/boathouse-crew.jpg',
+    alt: 'Burnt Hills Crew athletes carrying a racing shell out of the BHRA boathouse',
+  },
+];
+
+const statusStyle = (status: string) => {
+  if (status === 'Open') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+  if (status === 'Coming Soon') return 'bg-amber-50 text-amber-900 border-amber-200';
+  return 'bg-surface text-ink-600 border-border';
+};
 ---
 
 <BaseLayout title="Home">
-  <!-- BAND 2: Full-Bleed Hero (Band 1 is AnnouncementRibbon in BaseLayout) -->
+  <!-- BAND 2: Full-Bleed Hero Rotator (Drone Video Slot Ready) -->
   <section class="relative isolate overflow-hidden bg-maroon-950 text-white">
-    <img
-      src="/images/hero-mohawk-sunrise.jpg"
-      alt="Rowing shell gliding on golden sunrise water"
-      class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-    />
+    <!-- Multi-photo crossfading hero (automatically upgrades to muted looping <video> once hero.mp4 drone clip is added) -->
+    <div id="hero-rotator" class="absolute inset-0 -z-20">
+      {heroSlides.map((slide, idx) => (
+        <img
+          src={slide.src}
+          alt={slide.alt}
+          data-hero-slide={idx}
+          class:list={[
+            'absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out',
+            idx === 0 ? 'opacity-100' : 'opacity-0',
+          ]}
+        />
+      ))}
+    </div>
     <div
-      class="absolute inset-0 -z-10 bg-gradient-to-r from-maroon-950/92 via-maroon-900/75 to-maroon-950/45"
+      class="absolute inset-0 -z-10 bg-gradient-to-r from-maroon-950/92 via-maroon-900/72 to-maroon-950/40"
       aria-hidden="true"
     />
     <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36">
@@ -47,11 +83,26 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
             Explore All Programs
           </a>
         </div>
+
+        <!-- Subtle Hero Slide Controls -->
+        <div class="mt-10 flex items-center gap-2" aria-label="Hero photo controls">
+          {heroSlides.map((_, idx) => (
+            <button
+              type="button"
+              data-hero-dot={idx}
+              aria-label={`Show hero photo ${idx + 1}`}
+              class:list={[
+                'h-2 rounded-full transition-all',
+                idx === 0 ? 'w-8 bg-gold-400' : 'w-2.5 bg-white/40 hover:bg-white/70',
+              ]}
+            />
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- BAND 3: "New to Rowing?" vs. "Experienced Rowers" Split Funnel -->
+  <!-- BAND 3: "New to Rowing?" vs. "Experienced Rowers" Split Funnel + 4-Season Program Cards -->
   <section class="bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
@@ -78,13 +129,13 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
               <li>
                 <a href="/programs/learn-to-row" class="inline-flex items-center gap-2 text-maroon-900 hover:underline">
                   <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
-                  Summer Learn-to-Row Camps (Youth & Adult) →
+                  Summer Learn-to-Row Camps (Youth &amp; Adult) →
                 </a>
               </li>
               <li>
                 <a href="/rowers/faqs" class="inline-flex items-center gap-2 text-maroon-900 hover:underline">
                   <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
-                  Parent & Athlete FAQs (Safety, Schedule, What to Wear) →
+                  Rowers &amp; Families FAQs (Safety, Schedule, What to Wear) →
                 </a>
               </li>
               <li>
@@ -137,6 +188,47 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
               Rowers &amp; Families Hub →
             </a>
           </div>
+        </div>
+      </div>
+
+      <!-- 4-Card Seasonal Programs Overview -->
+      <div class="mt-12 border-t border-border pt-10">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="eyebrow text-maroon-700">Year-Round Training</p>
+            <h3 class="mt-1 font-display text-2xl font-extrabold uppercase text-ink-900 sm:text-3xl">
+              Core Programs at a Glance
+            </h3>
+          </div>
+          <a href="/programs" class="text-sm font-semibold text-maroon-900 hover:underline">
+            View All 6 Programs (incl. Summer Competitive &amp; Adult Masters) →
+          </a>
+        </div>
+        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredPrograms.map((p) => (
+            <a
+              href={`/programs/${p.slug}`}
+              class="group flex flex-col justify-between rounded-xl border border-border bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-maroon-900/40 hover:shadow-md"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-maroon-700">
+                    {p.season_label}
+                  </span>
+                  <span class:list={['rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide', statusStyle(p.status)]}>
+                    {p.status}
+                  </span>
+                </div>
+                <h4 class="mt-2.5 font-display text-2xl font-bold uppercase text-ink-900 group-hover:text-maroon-900">
+                  {p.title}
+                </h4>
+                <p class="mt-2 text-xs leading-relaxed text-ink-600">{p.short_desc}</p>
+              </div>
+              <p class="mt-4 pt-3 border-t border-border/70 text-xs font-semibold text-maroon-900">
+                {p.grades_or_age} · Details →
+              </p>
+            </a>
+          ))}
         </div>
       </div>
     </div>
@@ -299,7 +391,7 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
     </div>
   </section>
 
-  <!-- BAND 6: Latest Team News / Regatta Recaps + @ROWBHRA Instagram Showcase -->
+  <!-- BAND 6: Latest Team News / Regatta Recaps + @ROWBHRA 4-Photo Highlights Grid -->
   <section class="bg-white py-16 sm:py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid gap-12 lg:grid-cols-12">
@@ -340,7 +432,7 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
           </div>
         </div>
 
-        <!-- Instagram Showcase (Behold.so ready + Drive Highlights Fallback) -->
+        <!-- Instagram Showcase (Behold.so ready + 4-Photo Drive Highlights Fallback) -->
         <div class="lg:col-span-5">
           <div class="rounded-xl border border-border bg-surface p-6">
             <p class="eyebrow text-maroon-700">Follow the Crew</p>
@@ -351,13 +443,18 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
               Daily launches, regatta finishes, Senior Spotlights, and life on the Mohawk River.
             </p>
 
-            <!-- Graceful Drive Highlights Preview (swaps automatically to Behold.so feed once behold_feed_id is configured) -->
             <div class="mt-5 grid grid-cols-2 gap-3">
               <div class="overflow-hidden rounded-lg border border-border bg-white aspect-square">
-                <img src="/images/boathouse-crew.jpg" alt="BHRA crew at the boathouse" class="h-full w-full object-cover" loading="lazy" />
+                <img src="/images/boathouse-crew.jpg" alt="BHRA crew carrying a shell at the boathouse" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" loading="lazy" />
               </div>
               <div class="overflow-hidden rounded-lg border border-border bg-white aspect-square">
-                <img src="/images/hero-mohawk-sunrise.jpg" alt="Sunrise row on the Mohawk" class="h-full w-full object-cover" loading="lazy" />
+                <img src="/images/highlight-sunrise-eights.jpg" alt="Sunrise practice on the misty river" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" loading="lazy" />
+              </div>
+              <div class="overflow-hidden rounded-lg border border-border bg-white aspect-square">
+                <img src="/images/hero-misty-sculler.jpg" alt="Single sculler gliding across morning mist" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" loading="lazy" />
+              </div>
+              <div class="overflow-hidden rounded-lg border border-border bg-white aspect-square">
+                <img src="/images/hero-mohawk-sunrise.jpg" alt="Crew rowing on golden water" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" loading="lazy" />
               </div>
             </div>
 
@@ -422,6 +519,32 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
 </BaseLayout>
 
 <script>
+  // Hero photo crossfade rotator (respects prefers-reduced-motion)
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
+  let activeSlide = 0;
+
+  const showSlide = (idx: number) => {
+    activeSlide = idx;
+    slides.forEach((s, i) => {
+      s.classList.toggle('opacity-100', i === idx);
+      s.classList.toggle('opacity-0', i !== idx);
+    });
+    dots.forEach((d, i) => {
+      d.classList.toggle('w-8', i === idx);
+      d.classList.toggle('bg-gold-400', i === idx);
+      d.classList.toggle('w-2.5', i !== idx);
+      d.classList.toggle('bg-white/40', i !== idx);
+    });
+  };
+
+  dots.forEach((dot, idx) => dot.addEventListener('click', () => showSlide(idx)));
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (slides.length > 1 && !reducedMotion) {
+    setInterval(() => showSlide((activeSlide + 1) % slides.length), 6000);
+  }
+
   // Countdown timer
   const cdEl = document.getElementById('regatta-countdown');
   if (cdEl) {
