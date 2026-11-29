@@ -28,14 +28,14 @@ This guide gets a **live shareable preview URL (`bhrow-website.pages.dev`)** onl
    - Enable **Google Sheets API** and **Google Drive API**.
    - Go to **IAM & Admin → Service Accounts → Create Service Account** (e.g., `bhrow-website-reader`).
    - Open the service account → **Keys → Add Key → Create new key (JSON)** and download the JSON file.
-2. In **Google Drive**, share the **`bhrow-website/`** root folder (`1F014CynN-cYZ4fclginnTho1ZzTgUczp`, or its new location once moved to the club Drive) with the service account email (`bhrow-website-reader@...iam.gserviceaccount.com`) as **Viewer (Read-Only)**.
+2. In **Google Drive** (as `webmaster@bhrow.com`), share the **`BHROW Website`** root folder (`1_WJdeO-3aAWmgR3ZWaaz5l06aLOj2hIU`) with the service account email (`bhrow-website-reader@...iam.gserviceaccount.com`) as **Viewer (Read-Only)**.
 3. In **Cloudflare Pages / Workers → Settings → Environment variables** (Production + Preview), add:
    - `GOOGLE_SERVICE_ACCOUNT_JSON` *(paste the JSON key, mark as Secret)*
-   - `SHEET_ID_SITE_AND_NEWS` = `1VrPJOeqIaQxPi9PrBVgfH2tlOICx94PCBEmG-LgNaX4` ([Open Sheet](https://docs.google.com/spreadsheets/d/1VrPJOeqIaQxPi9PrBVgfH2tlOICx94PCBEmG-LgNaX4))
-   - `SHEET_ID_PROGRAMS_AND_COACHES` = `1fWekhYG7udR6gDC9dQze0bWa4V_bATM-gfArVEsn6oY` ([Open Sheet](https://docs.google.com/spreadsheets/d/1fWekhYG7udR6gDC9dQze0bWa4V_bATM-gfArVEsn6oY))
-   - `SHEET_ID_REGATTAS_AND_RESULTS` = `1NFXv6TxT17oQ-P5oxwsGs5Go_kskhv1aZ4BCQXU2R2E` ([Open Sheet](https://docs.google.com/spreadsheets/d/1NFXv6TxT17oQ-P5oxwsGs5Go_kskhv1aZ4BCQXU2R2E))
-   - `SHEET_ID_SPONSORS_AND_SUPPORT` = `1lOrOLFXDaYC9veb6246lOQxL9OXmhVo-vLRUFxgrrGU` ([Open Sheet](https://docs.google.com/spreadsheets/d/1lOrOLFXDaYC9veb6246lOQxL9OXmhVo-vLRUFxgrrGU))
-   - `DRIVE_ROOT_FOLDER_ID` = `1F014CynN-cYZ4fclginnTho1ZzTgUczp` ([Open Drive Folder](https://drive.google.com/drive/folders/1F014CynN-cYZ4fclginnTho1ZzTgUczp))
+   - `SHEET_ID_SITE_AND_NEWS` = `18RHoWSOqUFuuwwjWkfftUXSuleQqbrfPUBYKIKvwxJs` ([Open Sheet](https://docs.google.com/spreadsheets/d/18RHoWSOqUFuuwwjWkfftUXSuleQqbrfPUBYKIKvwxJs))
+   - `SHEET_ID_PROGRAMS_AND_COACHES` = `1nhRwcMGF2GuEB4sf6Bt6BqvOLZOCsFy9eRTJdRTq2Gg` ([Open Sheet](https://docs.google.com/spreadsheets/d/1nhRwcMGF2GuEB4sf6Bt6BqvOLZOCsFy9eRTJdRTq2Gg))
+   - `SHEET_ID_REGATTAS_AND_RESULTS` = `1JIIHQ9eHGAHSrl-s7x5bFETArRKkEFbW_jYDBrfompo` ([Open Sheet](https://docs.google.com/spreadsheets/d/1JIIHQ9eHGAHSrl-s7x5bFETArRKkEFbW_jYDBrfompo))
+   - `SHEET_ID_SPONSORS_AND_SUPPORT` = `1TtnWBmA6XxkoI9plkz4I6y74Vjx81FLME_VbEhkUFOc` ([Open Sheet](https://docs.google.com/spreadsheets/d/1TtnWBmA6XxkoI9plkz4I6y74Vjx81FLME_VbEhkUFOc))
+   - `DRIVE_ROOT_FOLDER_ID` = `1_WJdeO-3aAWmgR3ZWaaz5l06aLOj2hIU` ([Open Club Drive Folder](https://drive.google.com/drive/folders/1_WJdeO-3aAWmgR3ZWaaz5l06aLOj2hIU))
 
 ---
 
