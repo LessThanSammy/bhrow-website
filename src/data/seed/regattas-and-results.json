@@ -1,0 +1,109 @@
+{
+  "regattas": [
+    {
+      "slug": "2027-saratoga-invitational",
+      "start_date": "2027-04-24",
+      "end_date": "2027-04-25",
+      "name": "Saratoga Invitational",
+      "location": "Fish Creek · Saratoga Springs, NY",
+      "season": "Spring 2027",
+      "status": "Upcoming",
+      "summary_or_results": "Major spring sprint regatta featuring over 1,000 Northeast entries.",
+      "regatta_central_url": "https://www.regattacentral.com/",
+      "results_url": "",
+      "photo_folder_slug": "2027-saratoga-invitational",
+      "google_photos_album_url": "",
+      "volunteers_needed": true,
+      "active": true
+    },
+    {
+      "slug": "2027-nys-scholastic-championships",
+      "start_date": "2027-05-08",
+      "end_date": "2027-05-09",
+      "name": "NYS Scholastic Rowing Championships",
+      "location": "Fish Creek · Saratoga Springs, NY",
+      "season": "Spring 2027",
+      "status": "Upcoming",
+      "summary_or_results": "New York State championship qualifier for SRAA Scholastic Nationals and USRowing Youth Nationals.",
+      "regatta_central_url": "https://www.regattacentral.com/",
+      "results_url": "",
+      "photo_folder_slug": "2027-nys-championships",
+      "google_photos_album_url": "",
+      "volunteers_needed": true,
+      "active": true
+    },
+    {
+      "slug": "2027-mohawk-fall-classic",
+      "start_date": "2027-09-26",
+      "end_date": "2027-09-26",
+      "name": "Mohawk Fall Classic Regatta (Home)",
+      "location": "Freedom Park / Jumpin' Jacks · Scotia, NY",
+      "season": "Fall 2027",
+      "status": "Upcoming",
+      "summary_or_results": "BHRA's signature hosted 3,700m head race for Junior, Collegiate, and Masters crews.",
+      "regatta_central_url": "https://www.regattacentral.com/",
+      "results_url": "https://rowtown.org/",
+      "photo_folder_slug": "2027-mohawk-fall-classic",
+      "google_photos_album_url": "",
+      "volunteers_needed": true,
+      "active": true
+    },
+    {
+      "slug": "2026-head-of-the-fish",
+      "start_date": "2026-10-25",
+      "end_date": "2026-10-25",
+      "name": "Head of the Fish",
+      "location": "Fish Creek · Saratoga Springs, NY",
+      "season": "Fall 2026",
+      "status": "Completed",
+      "summary_or_results": "Full team participation closing out the fall head-racing season with strong varsity and modified times.",
+      "regatta_central_url": "https://www.regattacentral.com/",
+      "results_url": "https://www.crewtimer.com/",
+      "photo_folder_slug": "2026-head-of-the-fish",
+      "google_photos_album_url": "",
+      "volunteers_needed": false,
+      "active": true
+    },
+    {
+      "slug": "2026-mohawk-fall-classic",
+      "start_date": "2026-09-27",
+      "end_date": "2026-09-27",
+      "name": "Mohawk Fall Classic Regatta (Home)",
+      "location": "Freedom Park / Jumpin' Jacks · Scotia, NY",
+      "season": "Fall 2026",
+      "status": "Completed",
+      "summary_or_results": "Thank you to all visiting teams, athletes, and BHRA volunteers! Official results posted on Rowtown.org.",
+      "regatta_central_url": "https://www.regattacentral.com/",
+      "results_url": "https://rowtown.org/",
+      "photo_folder_slug": "2026-mohawk-fall-classic",
+      "google_photos_album_url": "",
+      "volunteers_needed": false,
+      "active": true
+    }
+  ],
+  "mohawkFallClassic": {
+    "event_name": "Mohawk Fall Classic Regatta",
+    "former_name": "Formerly the Spartan Sweepstakes Regatta",
+    "next_date": "Sunday, September 26, 2027",
+    "venue": "Jumpin' Jacks Drive-In & Freedom Park, Scotia, NY",
+    "course_length": "3,700 Meter Head Race",
+    "spectator_note": "Less than 10 minutes off I-90. The final 500 meters finish directly in front of the Freedom Park stage with full shoreline viewing.",
+    "divisions": "Junior, Collegiate, and Masters Events",
+    "regatta_central_url": "https://www.regattacentral.com/",
+    "results_url": "https://rowtown.org/",
+    "course_map_pdf": "",
+    "site_map_pdf": "",
+    "volunteer_signup_url": "/contact",
+    "google_photos_album_url": ""
+  },
+  "medalists": [
+    {
+      "year": "2026",
+      "regatta_name": "Mohawk Fall Classic",
+      "event_boat": "Varsity & Modified Crews",
+      "medal": "Gold",
+      "notes": "Update with official 2026–2027 podium crews in BHROW_Regattas_and_Results.",
+      "active": true
+    }
+  ]
+}

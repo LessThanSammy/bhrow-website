@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Palette: Spartan Maroon & White + Restrained Gold Accent */
+  --color-maroon-950: #3A0E18;
+  --color-maroon-900: #551825;
+  --color-maroon-800: #681E2E;
+  --color-maroon-700: #7A2336;
+  --color-maroon-100: #F3E8EA;
+  --color-maroon-50: #FAF5F6;
+
+  --color-surface: #F7F5F5;
+  --color-border: #E5E0E1;
+  --color-ink-900: #1A1718;
+  --color-ink-700: #3F3A3C;
+  --color-ink-600: #57534E;
+
+  --color-gold-500: #EAB308;
+  --color-gold-400: #FFC72C;
+
+  /* Typography: Collegiate Rowing Prestige (Option B) */
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    background-color: #ffffff;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.015em;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-maroon-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-maroon-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-md border border-maroon-900 bg-white px-6 py-3 text-sm font-semibold text-maroon-900 transition-colors hover:bg-maroon-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+}
+
+.btn-on-dark {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-white px-6 py-3 text-sm font-semibold text-maroon-900 transition-colors hover:bg-maroon-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+}
+
+.btn-ghost-on-dark {
+  @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/60 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+}

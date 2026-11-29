@@ -1,0 +1,477 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  getSiteAndNews,
+  getRegattasAndResults,
+  getSponsorsAndSupport,
+  getNextUpcomingRegatta,
+} from '../lib/cms';
+
+const { siteConfig, news } = getSiteAndNews();
+const { regattas } = getRegattasAndResults();
+const { sponsors } = getSponsorsAndSupport();
+
+const nextRegatta = getNextUpcomingRegatta();
+const upcomingRegattas = regattas.filter((r) => r.active && r.status === 'Upcoming').slice(0, 3);
+const recentResults = regattas.filter((r) => r.active && r.status === 'Completed').slice(0, 3);
+const latestNews = news.filter((n) => n.active).slice(0, 4);
+const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order - b.order);
+---
+
+<BaseLayout title="Home">
+  <!-- BAND 2: Full-Bleed Hero (Band 1 is AnnouncementRibbon in BaseLayout) -->
+  <section class="relative isolate overflow-hidden bg-maroon-950 text-white">
+    <img
+      src="/images/hero-mohawk-sunrise.jpg"
+      alt="Rowing shell gliding on golden sunrise water"
+      class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+    />
+    <div
+      class="absolute inset-0 -z-10 bg-gradient-to-r from-maroon-950/92 via-maroon-900/75 to-maroon-950/45"
+      aria-hidden="true"
+    />
+    <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-gold-400">Burnt Hills Rowing Association · Est. {siteConfig.stat_founded}</p>
+        <h1 class="mt-3 font-display text-5xl font-extrabold uppercase leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          Excellence in Motion on the Mohawk River
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+          A strong, family-centered rowing club building confident student-athletes in grades 7–12 — from your very first stroke to collegiate rowing.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="/programs/learn-to-row" class="btn-on-dark">
+            New to Rowing? Start Here →
+          </a>
+          <a href="/programs" class="btn-ghost-on-dark">
+            Explore All Programs
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 3: "New to Rowing?" vs. "Experienced Rowers" Split Funnel -->
+  <section class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-maroon-700">Find Your Seat in the Boat</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          Whether It's Your First Stroke or Your Next Championship
+        </h2>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <!-- New to Rowing -->
+        <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-8 shadow-xs transition-shadow hover:shadow-md">
+          <div>
+            <span class="inline-flex items-center rounded-md bg-maroon-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-maroon-900">
+              No Experience Necessary
+            </span>
+            <h3 class="mt-4 font-display text-3xl font-bold uppercase text-maroon-900">
+              New to Rowing?
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+              Most Burnt Hills rowers had never touched an oar before joining in 7th–10th grade. We teach everything — boat handling, sculling mechanics, water safety, and teamwork — in a welcoming environment.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm font-medium text-ink-900">
+              <li>
+                <a href="/programs/learn-to-row" class="inline-flex items-center gap-2 text-maroon-900 hover:underline">
+                  <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+                  Summer Learn-to-Row Camps (Youth & Adult) →
+                </a>
+              </li>
+              <li>
+                <a href="/rowers/faqs" class="inline-flex items-center gap-2 text-maroon-900 hover:underline">
+                  <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+                  Parent & Athlete FAQs (Safety, Schedule, What to Wear) →
+                </a>
+              </li>
+              <li>
+                <a href="/programs/spring" class="inline-flex items-center gap-2 text-maroon-900 hover:underline">
+                  <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+                  Join Youth Scholastic Rowing (Grades 7–12) →
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-8 pt-4 border-t border-border">
+            <a href="/programs/learn-to-row" class="btn-primary w-full sm:w-auto">
+              Explore Learn to Row
+            </a>
+          </div>
+        </div>
+
+        <!-- Experienced / Returning -->
+        <div class="flex flex-col justify-between rounded-xl border border-maroon-900/20 bg-white p-8 shadow-xs transition-shadow hover:shadow-md">
+          <div>
+            <span class="inline-flex items-center rounded-md bg-maroon-900 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+              4-Season Competitive Path
+            </span>
+            <h3 class="mt-4 font-display text-3xl font-bold uppercase text-maroon-900">
+              Returning &amp; Experienced Rowers
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+              Train year-round on 12 miles of Mohawk River water and in our heated 4,500 sq ft indoor strength facility. Compete at NYS Championships, Head of the Fish, and Scholastic Nationals.
+            </p>
+            <div class="mt-6 grid grid-cols-2 gap-2.5 text-sm font-semibold">
+              <a href="/programs/spring" class="rounded-lg border border-border bg-surface px-3.5 py-2.5 text-ink-900 transition-colors hover:border-maroon-900 hover:text-maroon-900">
+                Spring Sprint →
+              </a>
+              <a href="/programs/fall" class="rounded-lg border border-border bg-surface px-3.5 py-2.5 text-ink-900 transition-colors hover:border-maroon-900 hover:text-maroon-900">
+                Fall Head Racing →
+              </a>
+              <a href="/programs/winter" class="rounded-lg border border-border bg-surface px-3.5 py-2.5 text-ink-900 transition-colors hover:border-maroon-900 hover:text-maroon-900">
+                Winter Indoor →
+              </a>
+              <a href="/programs/summer" class="rounded-lg border border-border bg-surface px-3.5 py-2.5 text-ink-900 transition-colors hover:border-maroon-900 hover:text-maroon-900">
+                Summer Competitive →
+              </a>
+            </div>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-3 pt-4 border-t border-border">
+            <a href="/programs" class="btn-secondary">
+              All Seasons &amp; Adult Masters
+            </a>
+            <a href="/rowers" class="text-sm font-semibold text-maroon-900 hover:underline">
+              Rowers &amp; Families Hub →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 4: Next-Regatta Countdown + Tabbed Upcoming / Recent Results Strip -->
+  <section class="bg-maroon-900 py-14 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-6 border-b border-white/15 pb-8 lg:flex-row lg:items-end">
+        <div>
+          <p class="eyebrow text-gold-400">Countdown to Next Regatta</p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-white sm:text-4xl">
+            {nextRegatta ? nextRegatta.name : 'Upcoming Regatta Schedule'}
+          </h2>
+          {nextRegatta && (
+            <p class="mt-1 text-sm text-white/80">
+              {nextRegatta.start_date} · {nextRegatta.location}
+            </p>
+          )}
+        </div>
+
+        {nextRegatta && (
+          <div
+            id="regatta-countdown"
+            data-target-date={nextRegatta.start_date}
+            class="flex items-center gap-3"
+          >
+            <div class="rounded-lg bg-maroon-950/70 px-4 py-2.5 text-center border border-white/10 min-w-[74px]">
+              <span id="cd-days" class="block font-display text-3xl font-extrabold text-gold-400">--</span>
+              <span class="block text-[10px] font-semibold uppercase tracking-widest text-white/70">Days</span>
+            </div>
+            <div class="rounded-lg bg-maroon-950/70 px-4 py-2.5 text-center border border-white/10 min-w-[74px]">
+              <span id="cd-hours" class="block font-display text-3xl font-extrabold text-white">--</span>
+              <span class="block text-[10px] font-semibold uppercase tracking-widest text-white/70">Hours</span>
+            </div>
+            <div class="rounded-lg bg-maroon-950/70 px-4 py-2.5 text-center border border-white/10 min-w-[74px]">
+              <span id="cd-mins" class="block font-display text-3xl font-extrabold text-white">--</span>
+              <span class="block text-[10px] font-semibold uppercase tracking-widest text-white/70">Mins</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <!-- Tabbed Upcoming / Recent Results -->
+      <div class="mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="inline-flex rounded-lg bg-maroon-950/60 p-1 border border-white/15" role="tablist">
+            <button
+              type="button"
+              id="tab-upcoming"
+              role="tab"
+              aria-selected="true"
+              class="rounded-md bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-maroon-900 transition-colors"
+            >
+              Upcoming Regattas
+            </button>
+            <button
+              type="button"
+              id="tab-results"
+              role="tab"
+              aria-selected="false"
+              class="rounded-md px-4 py-2 text-xs font-bold uppercase tracking-wider text-white/80 transition-colors hover:text-white"
+            >
+              Recent Results
+            </button>
+          </div>
+          <a href="/rowers/schedule" class="text-sm font-semibold text-gold-400 hover:underline">
+            Full Schedule, Calendar &amp; Photos →
+          </a>
+        </div>
+
+        <div id="panel-upcoming" class="mt-6 grid gap-4 md:grid-cols-3">
+          {upcomingRegattas.map((r) => (
+            <div class="rounded-lg border border-white/15 bg-maroon-950/50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-gold-400">{r.start_date} · {r.season}</p>
+              <h3 class="mt-1.5 font-display text-2xl font-bold uppercase text-white">{r.name}</h3>
+              <p class="mt-1 text-xs text-white/75">{r.location}</p>
+              <p class="mt-3 text-sm text-white/85">{r.summary_or_results}</p>
+            </div>
+          ))}
+        </div>
+
+        <div id="panel-results" class="mt-6 hidden grid gap-4 md:grid-cols-3">
+          {recentResults.map((r) => (
+            <div class="rounded-lg border border-white/15 bg-maroon-950/50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-gold-400">{r.start_date} · Final</p>
+              <h3 class="mt-1.5 font-display text-2xl font-bold uppercase text-white">{r.name}</h3>
+              <p class="mt-1 text-xs text-white/75">{r.location}</p>
+              <p class="mt-3 text-sm text-white/85">{r.summary_or_results}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 5: Boathouse & Mohawk River Feature + "By the Numbers" Stat Bar -->
+  <section class="bg-surface py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <p class="eyebrow text-maroon-700">Our Home on the Mohawk River</p>
+          <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            Premier Boathouse &amp; Year-Round Indoor Training Facility
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-700">
+            Located just five minutes from BH-BL High School at {siteConfig.boathouse_address}, our boathouse sits on a calm, 12-mile stretch of the Mohawk River between Lock 7 and Lock 8 — paired with our heated 4,500 sq ft Patrick C. Breslin Strength Training Facility.
+          </p>
+          <ul class="mt-6 space-y-3 text-sm text-ink-900">
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-maroon-900"></span>
+              <span><strong>160+ Feet of Docks:</strong> Room to launch three eights simultaneously onto prime head-race and sprint water.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-maroon-900"></span>
+              <span><strong>Heated 4,500 sq ft Gym:</strong> Concept2 ergometers, free weights, circuit training, and video technique review all winter.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-maroon-900"></span>
+              <span><strong>Collegiate Pathway:</strong> Preparing athletes to excel in college rowing — all the way to the Olympic stage.</span>
+            </li>
+          </ul>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="/about" class="btn-primary">Explore the Boathouse</a>
+            <a href="/rowers/recruiting" class="btn-secondary">Collegiate &amp; Alumni Pathway</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-xl border border-border bg-white shadow-lg">
+            <img
+              src="/images/boathouse-crew.jpg"
+              alt="Burnt Hills Crew athletes carrying a racing shell out of the BHRA boathouse"
+              class="h-full w-full object-cover aspect-[4/3]"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- "By the Numbers" Stat Bar -->
+      <div class="mt-14 grid grid-cols-2 gap-4 rounded-xl bg-maroon-900 p-6 text-center text-white shadow-md sm:grid-cols-4 sm:p-8">
+        <div>
+          <p class="font-display text-4xl font-extrabold text-gold-400 sm:text-5xl">{siteConfig.stat_founded}</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-white/80">Founded on the Mohawk</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl font-extrabold text-white sm:text-5xl">{siteConfig.stat_rowers}</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-white/80">Active 4-Season Rowers</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl font-extrabold text-white sm:text-5xl">{siteConfig.stat_river_miles}</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-white/80">Uninterrupted River</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl font-extrabold text-white sm:text-5xl">{siteConfig.stat_gym_sqft}</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-white/80">Heated Indoor Gym</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 6: Latest Team News / Regatta Recaps + @ROWBHRA Instagram Showcase -->
+  <section class="bg-white py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <!-- Latest News -->
+        <div class="lg:col-span-7">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <p class="eyebrow text-maroon-700">Club Bulletin &amp; Race Recaps</p>
+              <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+                Latest from the Boathouse
+              </h2>
+            </div>
+            <a href="/rowers/schedule" class="text-sm font-semibold text-maroon-900 hover:underline">
+              All Results →
+            </a>
+          </div>
+
+          <div class="mt-6 space-y-4">
+            {latestNews.map((item) => (
+              <article class="rounded-xl border border-border bg-surface/60 p-5 transition-colors hover:border-maroon-900/30">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                  <span class="rounded bg-maroon-100 px-2 py-0.5 uppercase tracking-wider text-maroon-900">
+                    {item.category}
+                  </span>
+                  <span class="text-ink-600">{item.date}</span>
+                </div>
+                <h3 class="mt-2 font-display text-2xl font-bold text-ink-900">
+                  {item.title}
+                </h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-ink-700">{item.summary}</p>
+                {item.link_url && (
+                  <a href={item.link_url} class="mt-3 inline-block text-sm font-semibold text-maroon-900 hover:underline">
+                    {item.link_label || 'Read More'} →
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <!-- Instagram Showcase (Behold.so ready + Drive Highlights Fallback) -->
+        <div class="lg:col-span-5">
+          <div class="rounded-xl border border-border bg-surface p-6">
+            <p class="eyebrow text-maroon-700">Follow the Crew</p>
+            <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900">
+              {siteConfig.instagram_handle} on Instagram
+            </h2>
+            <p class="mt-2 text-sm text-ink-700">
+              Daily launches, regatta finishes, Senior Spotlights, and life on the Mohawk River.
+            </p>
+
+            <!-- Graceful Drive Highlights Preview (swaps automatically to Behold.so feed once behold_feed_id is configured) -->
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              <div class="overflow-hidden rounded-lg border border-border bg-white aspect-square">
+                <img src="/images/boathouse-crew.jpg" alt="BHRA crew at the boathouse" class="h-full w-full object-cover" loading="lazy" />
+              </div>
+              <div class="overflow-hidden rounded-lg border border-border bg-white aspect-square">
+                <img src="/images/hero-mohawk-sunrise.jpg" alt="Sunrise row on the Mohawk" class="h-full w-full object-cover" loading="lazy" />
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <a
+                href={siteConfig.instagram_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary w-full"
+              >
+                Follow {siteConfig.instagram_handle} on Instagram ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 7: Sponsors & Partners Strip -->
+  <section class="border-t border-border bg-surface py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="eyebrow text-maroon-700">Community &amp; Club Partners</p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            Supported by Our Partners &amp; Sponsors
+          </h2>
+        </div>
+        <a href="/support" class="btn-secondary">
+          Donate or Become a Sponsor
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {activeSponsors.map((sp) => (
+          <div class="flex flex-col justify-between rounded-xl border border-border bg-white p-6 shadow-xs">
+            <div>
+              <span class="inline-block rounded bg-maroon-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-maroon-900">
+                {sp.tier}
+              </span>
+              <h3 class="mt-3 font-display text-2xl font-bold uppercase text-ink-900">{sp.name}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-700">{sp.impact_note}</p>
+            </div>
+            {sp.website_url && (
+              <div class="mt-4">
+                <a
+                  href={sp.website_url}
+                  target={sp.website_url.startsWith('http') ? '_blank' : undefined}
+                  rel={sp.website_url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  class="text-sm font-semibold text-maroon-900 hover:underline"
+                >
+                  Learn More →
+                </a>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Countdown timer
+  const cdEl = document.getElementById('regatta-countdown');
+  if (cdEl) {
+    const targetStr = cdEl.getAttribute('data-target-date');
+    if (targetStr) {
+      const target = new Date(`${targetStr}T08:00:00`).getTime();
+      const update = () => {
+        const diff = Math.max(0, target - Date.now());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const dEl = document.getElementById('cd-days');
+        const hEl = document.getElementById('cd-hours');
+        const mEl = document.getElementById('cd-mins');
+        if (dEl) dEl.textContent = String(days);
+        if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+        if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+      };
+      update();
+      setInterval(update, 60000);
+    }
+  }
+
+  // Upcoming / Recent Results tab toggle
+  const tabUp = document.getElementById('tab-upcoming');
+  const tabRes = document.getElementById('tab-results');
+  const panelUp = document.getElementById('panel-upcoming');
+  const panelRes = document.getElementById('panel-results');
+
+  const activate = (which: 'up' | 'res') => {
+    const isUp = which === 'up';
+    tabUp?.setAttribute('aria-selected', String(isUp));
+    tabRes?.setAttribute('aria-selected', String(!isUp));
+    if (isUp) {
+      tabUp?.classList.add('bg-white', 'text-maroon-900');
+      tabUp?.classList.remove('text-white/80');
+      tabRes?.classList.remove('bg-white', 'text-maroon-900');
+      tabRes?.classList.add('text-white/80');
+      panelUp?.classList.remove('hidden');
+      panelRes?.classList.add('hidden');
+    } else {
+      tabRes?.classList.add('bg-white', 'text-maroon-900');
+      tabRes?.classList.remove('text-white/80');
+      tabUp?.classList.remove('bg-white', 'text-maroon-900');
+      tabUp?.classList.add('text-white/80');
+      panelRes?.classList.remove('hidden');
+      panelUp?.classList.add('hidden');
+    }
+  };
+
+  tabUp?.addEventListener('click', () => activate('up'));
+  tabRes?.addEventListener('click', () => activate('res'));
+</script>

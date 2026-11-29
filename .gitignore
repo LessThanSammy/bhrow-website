@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+src/assets/drive/
+src/data/live/
+src/assets/wix/

@@ -1,0 +1,194 @@
+{
+  "siteConfig": {
+    "club_name": "Burnt Hills Rowing Association",
+    "club_short": "BHROW",
+    "tagline": "Excellence in Motion on the Mohawk River",
+    "mission": "To empower all members of the association (board members, coaches, and athletes) to reach their full potential in the sport of rowing in a safe environment that promotes teamwork, sportsmanship, and excellence.",
+    "banner_active": true,
+    "banner_text": "Spring 2027 Registration Opens Soon — Explore Youth Programs & 4-Step Checklist",
+    "banner_link": "/programs/spring",
+    "boathouse_address": "801 Maritime Center Dr, Alplaus, NY 12008",
+    "mailing_address": "PO Box 248, Burnt Hills, NY 12027",
+    "email_info": "info@bhrow.com",
+    "email_president": "president@bhrow.com",
+    "email_treasurer": "treasurer@bhrow.com",
+    "email_masters": "masters@bhrow.com",
+    "usrowing_club_code": "XA7BH",
+    "usrowing_url": "https://membership.usrowing.org/",
+    "crewlab_url": "https://www.crewlab.io/",
+    "crewlab_app_url": "https://www.crewlab.io/",
+    "uniform_store_url": "#uniform-store-tbd",
+    "merch_store_url": "#merch-store-tbd",
+    "venmo_handle": "@BHRA-Rowing-TBD",
+    "instagram_handle": "@ROWBHRA",
+    "instagram_url": "https://www.instagram.com/rowbhra/",
+    "facebook_url": "https://www.facebook.com/BHRowing",
+    "facebook_alumni_url": "https://www.facebook.com/groups/bhraalumni",
+    "twitter_url": "https://x.com/rowbhra",
+    "behold_feed_id": "",
+    "google_calendar_embed_url": "",
+    "contact_apps_script_url": "",
+    "stat_founded": "1993",
+    "stat_rowers": "100+",
+    "stat_river_miles": "12 Miles",
+    "stat_gym_sqft": "4,500 sq ft"
+  },
+  "news": [
+    {
+      "date": "2026-10-26",
+      "title": "Strong Showing at Head of the Fish in Saratoga Springs",
+      "category": "Regatta Recap",
+      "summary": "Full-team participation on Fish Creek closed out our fall head-racing season with multiple top-five finishes across varsity and modified events.",
+      "link_url": "/rowers/schedule",
+      "link_label": "View Regatta Results",
+      "pinned": true,
+      "active": true
+    },
+    {
+      "date": "2026-09-28",
+      "title": "Thank You to Everyone Who Made Mohawk Fall Classic 2026 a Success!",
+      "category": "Regatta Recap",
+      "summary": "Visiting clubs, parent volunteers, and athletes packed Freedom Park and Jumpin' Jacks for a great day of 3,700m head racing on the Mohawk River.",
+      "link_url": "/regatta",
+      "link_label": "Mohawk Fall Classic Hub",
+      "pinned": true,
+      "active": true
+    },
+    {
+      "date": "2026-09-15",
+      "title": "Annual Marathon Row: 26.2 Miles Through 5 Mohawk River Locks",
+      "category": "Club News",
+      "summary": "Our high school crews rowed a full marathon distance while modified athletes completed morning and afternoon sessions to fund dock and equipment upgrades.",
+      "link_url": "/support",
+      "link_label": "Support BHROW",
+      "pinned": false,
+      "active": true
+    },
+    {
+      "date": "2026-08-20",
+      "title": "Registration & Team Communications Now Powered by CrewLAB",
+      "category": "Registration",
+      "summary": "All seasonal registrations, dues/ACH payments, SafeSport messaging, and boat lineups are now unified in CrewLAB.",
+      "link_url": "/programs",
+      "link_label": "Explore Programs",
+      "pinned": false,
+      "active": true
+    }
+  ],
+  "faqs": [
+    {
+      "category": "Getting Started",
+      "question": "Who can join Burnt Hills Rowing Association?",
+      "answer": "Any student in grades 7 through 12 can learn to row quickly through our youth programs — zero prior rowing experience is required! We also offer Adult Learn-to-Row and Masters programs for anyone 18 and older.",
+      "order": 1,
+      "active": true
+    },
+    {
+      "category": "Getting Started",
+      "question": "Where is the boathouse located?",
+      "answer": "Our boathouse is just a five-minute drive from BH-BL High School at 801 Maritime Center Dr, Alplaus, NY 12008, on a 12-mile stretch of the Mohawk River between Lock 7 in Vischer Ferry and Lock 8 in Glenville.",
+      "order": 2,
+      "active": true
+    },
+    {
+      "category": "Getting Started",
+      "question": "How do you train in the winter?",
+      "answer": "We train year-round inside the Patrick C. Breslin Strength Training Facility — our 4,500 square foot heated indoor gym attached to the boathouse, equipped with Concept2 ergometers, free weights, circuit equipment, and video review.",
+      "order": 3,
+      "active": true
+    },
+    {
+      "category": "Safety & Equipment",
+      "question": "Is rowing safe?",
+      "answer": "Yes. Our coaches follow strict on-water safety protocols, operate safety launches equipped with life jackets and emergency gear, and hold CPR/First Aid certifications (including certified EMTs on staff). Every rower passes a swim test each spring, and we never launch during thunderstorms or unsafe river conditions.",
+      "order": 4,
+      "active": true
+    },
+    {
+      "category": "Safety & Equipment",
+      "question": "What should rowers wear to practice and regattas?",
+      "answer": "For practice, wear fitted athletic clothing (like cycling shorts/leggings and fitted tops) so fabric does not catch on sliding seats or oars, plus socks for built-in boat shoes and a reusable water bottle. For regattas, Varsity rowers wear custom team unisuits (typically worn multiple years) and Modified rowers wear a team shirt.",
+      "order": 5,
+      "active": true
+    },
+    {
+      "category": "Racing & Families",
+      "question": "What are regattas like and how much travel is involved?",
+      "answer": "Most races are local in the Capital Region (Mohawk River, Hudson River in Mechanicville, and Fish Creek in Saratoga) on weekends in October and May. High school squads typically travel 1–2 times per season (e.g., Boston, NH, Camden NJ) coordinated by the club, plus an optional April break spring training trip.",
+      "order": 6,
+      "active": true
+    },
+    {
+      "category": "Racing & Families",
+      "question": "How are families involved and how do we get updates?",
+      "answer": "BHRA is a family-powered non-profit club; each family contributes 5 volunteer hours per competitive season (food tents, boathouse maintenance, regatta hosting, pasta parties). All official team announcements, schedules, and SafeSport-compliant coach messaging run through CrewLAB.",
+      "order": 7,
+      "active": true
+    },
+    {
+      "category": "Rowing Lingo",
+      "question": "What do terms like Shell, Sculling, Sweep, Erg, and Head Race mean?",
+      "answer": "Shell = rowing boat (1, 2, 4, or 8 rowers). Sculling = each rower uses two oars (how middle schoolers learn!). Sweep = each rower uses one oar with a coxswain steering. Erg = Concept2 indoor rowing machine. Head Race = 3–5km timed fall race; Sprint = ~1,500m side-by-side spring race.",
+      "order": 8,
+      "active": true
+    }
+  ],
+  "resources": [
+    {
+      "category": "Forms",
+      "title": "Authorization for Medical Treatment of Minors (PDF)",
+      "description": "Required paper form — print, sign with original parent/guardian signature, and hand to coach on Day 1.",
+      "url_or_doc_file": "/docs/medical-treatment-of-minors.pdf",
+      "order": 1,
+      "active": true
+    },
+    {
+      "category": "Forms",
+      "title": "BHRA Team Handbook (PDF)",
+      "description": "Complete club policies, safety expectations, regatta packing lists, and rowing glossary.",
+      "url_or_doc_file": "/docs/bhra-handbook.pdf",
+      "order": 2,
+      "active": true
+    },
+    {
+      "category": "Forms",
+      "title": "USRowing Basic Membership & Waiver (Club Code: XA7BH)",
+      "description": "Required annually for all BHRA athletes to compete in sanctioned regattas.",
+      "url_or_doc_file": "https://membership.usrowing.org/",
+      "order": 3,
+      "active": true
+    },
+    {
+      "category": "River Conditions",
+      "title": "Mohawk River at Rexford (USGS Gauge)",
+      "description": "Check live Mohawk River flow and stage conditions near our boathouse stretch.",
+      "url_or_doc_file": "https://waterdata.usgs.gov/monitoring-location/01355475/",
+      "order": 4,
+      "active": true
+    },
+    {
+      "category": "River Conditions",
+      "title": "Mohawk River at Freemans Bridge (USGS Gauge)",
+      "description": "Live upstream river height and flow conditions in Glenville/Scotia.",
+      "url_or_doc_file": "https://waterdata.usgs.gov/monitoring-location/01354500/",
+      "order": 5,
+      "active": true
+    },
+    {
+      "category": "Gear",
+      "title": "Team Uniform Store",
+      "description": "Order official Burnt Hills Spartan maroon & white racing unisuits and competition gear.",
+      "url_or_doc_file": "#uniform-store-tbd",
+      "order": 6,
+      "active": true
+    },
+    {
+      "category": "Gear",
+      "title": "BHROW Spirit Wear & Merch Store",
+      "description": "Hoodies, jackets, hats, and parent gear to represent BHRA along the shore.",
+      "url_or_doc_file": "#merch-store-tbd",
+      "order": 7,
+      "active": true
+    }
+  ]
+}

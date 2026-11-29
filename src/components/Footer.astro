@@ -1,0 +1,108 @@
+---
+import { getSiteAndNews } from '../lib/cms';
+
+const { siteConfig } = getSiteAndNews();
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-maroon-950 text-white">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Club Identity & Mission -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3">
+          <img
+            src="/images/bhra-crest.png"
+            alt="BHRA Spartan Crest"
+            class="h-12 w-12 rounded-md bg-white p-1 object-contain"
+          />
+          <div>
+            <p class="font-display text-2xl font-extrabold uppercase tracking-wide text-white">
+              {siteConfig.club_name}
+            </p>
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-400">
+              {siteConfig.tagline}
+            </p>
+          </div>
+        </div>
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-white/80">
+          {siteConfig.mission}
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-3 text-xs text-white/75">
+          <span class="rounded-full border border-white/20 bg-white/5 px-3 py-1 font-semibold">
+            501(c)(3) Non-Profit
+          </span>
+          <span class="rounded-full border border-white/20 bg-white/5 px-3 py-1 font-semibold">
+            USRowing Club Code: {siteConfig.usrowing_club_code}
+          </span>
+          <a
+            href={siteConfig.crewlab_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full border border-gold-400/40 bg-gold-400/10 px-3 py-1 font-semibold text-gold-400 transition-colors hover:bg-gold-400/20"
+          >
+            Powered by CrewLAB ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase tracking-wider text-gold-400">
+          Quick Links
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/80">
+          <li><a href="/programs" class="hover:text-white transition-colors">Programs & Registration</a></li>
+          <li><a href="/programs/learn-to-row" class="hover:text-white transition-colors">Learn to Row Camps</a></li>
+          <li><a href="/regatta" class="hover:text-white transition-colors">Mohawk Fall Classic Regatta</a></li>
+          <li><a href="/rowers" class="hover:text-white transition-colors">Rowers & Families Hub</a></li>
+          <li><a href="/rowers/schedule" class="hover:text-white transition-colors">Regatta Schedule & Results</a></li>
+          <li><a href="/support" class="hover:text-white transition-colors">Donate & Sponsors</a></li>
+        </ul>
+      </div>
+
+      <!-- Boathouse & Contact -->
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase tracking-wider text-gold-400">
+          Boathouse & Contact
+        </h3>
+        <div class="mt-4 space-y-3 text-sm text-white/80">
+          <div>
+            <p class="font-semibold text-white">Boathouse</p>
+            <p>{siteConfig.boathouse_address}</p>
+          </div>
+          <div>
+            <p class="font-semibold text-white">Mailing Address</p>
+            <p>{siteConfig.mailing_address}</p>
+          </div>
+          <div class="space-y-1 pt-1">
+            <p>
+              <a href={`mailto:${siteConfig.email_info}`} class="underline decoration-white/30 underline-offset-4 hover:text-gold-400">
+                {siteConfig.email_info}
+              </a>
+            </p>
+            <p class="text-xs text-white/65">
+              President: {siteConfig.email_president} · Masters: {siteConfig.email_masters}
+            </p>
+          </div>
+          <div class="flex items-center gap-4 pt-2 text-xs font-semibold uppercase tracking-wider">
+            <a href={siteConfig.instagram_url} target="_blank" rel="noopener noreferrer" class="hover:text-gold-400">
+              Instagram
+            </a>
+            <a href={siteConfig.facebook_url} target="_blank" rel="noopener noreferrer" class="hover:text-gold-400">
+              Facebook
+            </a>
+            <a href={siteConfig.twitter_url} target="_blank" rel="noopener noreferrer" class="hover:text-gold-400">
+              X / Twitter
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row">
+      <p>© {year} {siteConfig.club_name} (BHROW). All rights reserved.</p>
+      <p>Rowing on the Mohawk River since {siteConfig.stat_founded}.</p>
+    </div>
+  </div>
+</footer>

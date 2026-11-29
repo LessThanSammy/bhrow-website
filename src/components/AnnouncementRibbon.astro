@@ -1,0 +1,27 @@
+---
+import { getSiteAndNews } from '../lib/cms';
+
+const { siteConfig } = getSiteAndNews();
+---
+
+{
+  siteConfig.banner_active && siteConfig.banner_text && (
+    <div class="bg-maroon-950 text-white border-b border-gold-400/30">
+      <div class="mx-auto flex max-w-7xl items-center justify-center gap-3 px-4 py-2.5 text-center text-xs sm:text-sm">
+        <span class="inline-block h-2 w-2 shrink-0 rounded-full bg-gold-400" aria-hidden="true" />
+        <p class="font-medium tracking-wide">
+          {siteConfig.banner_link ? (
+            <a
+              href={siteConfig.banner_link}
+              class="underline decoration-gold-400/70 underline-offset-4 transition-colors hover:text-gold-400"
+            >
+              {siteConfig.banner_text} →
+            </a>
+          ) : (
+            siteConfig.banner_text
+          )}
+        </p>
+      </div>
+    </div>
+  )
+}

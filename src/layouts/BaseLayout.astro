@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import AnnouncementRibbon from '../components/AnnouncementRibbon.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Burnt Hills Rowing Association (BHROW) — Competitive youth and adult rowing programs on the Mohawk River in Alplaus / Burnt Hills, NY since 1993.',
+} = Astro.props;
+
+const fullTitle = title === 'Home'
+  ? 'Burnt Hills Rowing Association (BHROW) | Rowing on the Mohawk River'
+  : `${title} | Burnt Hills Rowing Association (BHROW)`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/images/bhra-crest.png" />
+
+    <!-- Google Fonts: Barlow Condensed (Display) + Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink-900">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-maroon-900 focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to main content
+    </a>
+    <AnnouncementRibbon />
+    <Header />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

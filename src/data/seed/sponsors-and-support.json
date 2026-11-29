@@ -1,0 +1,43 @@
+{
+  "sponsors": [
+    {
+      "name": "CrewLAB",
+      "tier": "Partner",
+      "impact_note": "Official Club Platform Partner powering BHRA's registrations, SafeSport-compliant team communication, boat lineups, and athlete training.",
+      "website_url": "https://www.crewlab.io/",
+      "order": 1,
+      "active": true
+    },
+    {
+      "name": "Community & Local Business Sponsors",
+      "tier": "Community",
+      "impact_note": "Local Capital Region partners supporting youth shells, boathouse dock maintenance, and the Mohawk Fall Classic Regatta. Interested in sponsoring BHROW?",
+      "website_url": "/contact",
+      "order": 2,
+      "active": true
+    }
+  ],
+  "fundraisingEvents": [
+    {
+      "name": "September Marathon Row",
+      "season_or_date": "Annual · September",
+      "description": "Our signature club fundraiser! High school athletes row a full 26.2-mile marathon on the Mohawk River passing through 5 canal locks, while middle school rowers complete morning and afternoon sessions with a family potluck at the boathouse.",
+      "venmo_or_link": "/support#donate",
+      "active": true
+    },
+    {
+      "name": "Judson Lee Rudgers Scholarship",
+      "season_or_date": "Ongoing",
+      "description": "Established in Judson's memory to ensure financial barriers never keep a student-athlete off the water at Burnt Hills Rowing Association. Note 'Judson Lee Rudgers Scholarship' on your check or Venmo donation.",
+      "venmo_or_link": "/support#donate",
+      "active": true
+    },
+    {
+      "name": "Mohawk Fall Classic Regatta",
+      "season_or_date": "Annual · Late September",
+      "description": "Our flagship home regatta at Freedom Park & Jumpin' Jacks in Scotia — welcoming visiting junior, collegiate, and masters crews while raising vital funds for BHRA equipment and operations.",
+      "venmo_or_link": "/regatta",
+      "active": true
+    }
+  ]
+}

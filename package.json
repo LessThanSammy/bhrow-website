@@ -1,0 +1,28 @@
+{
+  "name": "bhrow-website",
+  "version": "1.0.0",
+  "description": "Burnt Hills Rowing Association (BHROW) website — static Jamstack site backed by Google Sheets &amp; Drive",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LessThanSammy/bhrow-website.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/LessThanSammy/bhrow-website/issues"
+  },
+  "homepage": "https://github.com/LessThanSammy/bhrow-website#readme",
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  }
+}
