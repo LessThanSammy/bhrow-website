@@ -1,0 +1,278 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteAndNews, getSponsorsAndSupport } from '../lib/cms';
+
+const { siteConfig } = getSiteAndNews();
+const { sponsors, fundraisingEvents } = getSponsorsAndSupport();
+
+const activeEvents = fundraisingEvents.filter((e) => e.active);
+const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order - b.order);
+---
+
+<BaseLayout
+  title="Support, Donate & Sponsors"
+  description="Support Burnt Hills Rowing Association (BHROW), a 501(c)(3) nonprofit. Donate via Venmo or check, learn about company matching, fundraising events, and club sponsors."
+>
+  <!-- Page Header -->
+  <section class="bg-maroon-900 py-14 text-white sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-gold-400">501(c)(3) Community Nonprofit</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
+        Support, Donate &amp; Sponsors
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+        Burnt Hills Rowing Association is a registered 501(c)(3) nonprofit organization. Every contribution directly supports racing shells, oars, dock maintenance, safety launches, and need-based youth scholarships.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#donate" class="btn-on-dark">
+          Make a Donation ↓
+        </a>
+        <a href="#sponsors" class="btn-ghost-on-dark">
+          View Club Sponsors
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 501(c)(3) Impact Summary -->
+  <section class="border-b border-border bg-surface py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class="rounded-xl border border-border bg-white p-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">Tax-Exempt Status</p>
+          <p class="mt-1 font-display text-2xl font-bold uppercase text-ink-900">501(c)(3) Nonprofit</p>
+          <p class="mt-1 text-xs leading-relaxed text-ink-600">
+            Donations to Burnt Hills Rowing Association are tax-deductible to the fullest extent permitted by law.
+          </p>
+        </div>
+        <div class="rounded-xl border border-border bg-white p-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">Fleet &amp; Boathouse</p>
+          <p class="mt-1 font-display text-2xl font-bold uppercase text-ink-900">Shells, Oars &amp; Docks</p>
+          <p class="mt-1 text-xs leading-relaxed text-ink-600">
+            Fundraising keeps dues accessible while maintaining safe launches, 160+ ft of docks, and competitive shells.
+          </p>
+        </div>
+        <div class="rounded-xl border border-border bg-white p-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">Access for All</p>
+          <p class="mt-1 font-display text-2xl font-bold uppercase text-ink-900">Athlete Scholarships</p>
+          <p class="mt-1 text-xs leading-relaxed text-ink-600">
+            Through the Judson Lee Rudgers Scholarship, financial barriers never keep a student-athlete off the water.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ways to Donate (#donate) -->
+  <section id="donate" class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-maroon-700">Ways to Give</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          Donate to Burnt Hills Rowing
+        </h2>
+        <p class="mt-3 text-base text-ink-700">
+          Choose the giving method that works best for you. To designate your gift toward the Marathon Row or the Judson Lee Rudgers Scholarship, simply include a note in the memo line.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <!-- Venmo Card -->
+        <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-8">
+          <div>
+            <span class="inline-block rounded bg-maroon-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-maroon-900">
+              Fast &amp; Direct
+            </span>
+            <h3 class="mt-3 font-display text-3xl font-bold uppercase text-ink-900">
+              Give via Venmo
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">
+              Send a contribution directly through the Venmo app to our official club handle:
+            </p>
+            <div class="mt-4 rounded-lg border border-maroon-900/20 bg-white px-4 py-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-ink-600">BHRA Venmo Handle</p>
+              <p class="mt-0.5 font-display text-2xl font-extrabold text-maroon-900">
+                {siteConfig.venmo_handle}
+              </p>
+            </div>
+
+            <!-- QR Placeholder Note for Treasurer Review -->
+            <div class="mt-5 flex items-center gap-4 rounded-lg border border-dashed border-maroon-900/30 bg-white/80 p-4">
+              <div
+                class="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-md border border-border bg-surface text-center text-[10px] font-bold uppercase tracking-wider text-ink-600"
+                aria-label="Venmo QR code placeholder"
+              >
+                <span>Venmo QR</span>
+                <span class="mt-0.5 font-normal normal-case text-ink-600">Pending</span>
+              </div>
+              <p class="text-xs leading-relaxed text-ink-600">
+                <strong class="text-ink-900">Treasurer Review Note:</strong> Official BHRA Venmo handle and scannable QR code image will be finalized here once confirmed by the Treasurer.
+              </p>
+            </div>
+          </div>
+          <p class="mt-6 border-t border-border pt-4 text-xs text-ink-600">
+            Include your email address or designation (e.g., “General Fund”, “Marathon Row”, or “Judson Lee Rudgers Scholarship”) in the Venmo note.
+          </p>
+        </div>
+
+        <!-- Check Card -->
+        <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-8">
+          <div>
+            <span class="inline-block rounded bg-maroon-900 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
+              Zero Processing Fees
+            </span>
+            <h3 class="mt-3 font-display text-3xl font-bold uppercase text-ink-900">
+              Donate by Check
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">
+              Checks ensure 100% of your donation goes directly to BHRA athletes and equipment. Please make checks payable to <strong class="text-ink-900">Burnt Hills Rowing Association</strong> and mail to:
+            </p>
+            <address class="mt-4 rounded-lg border border-maroon-900/20 bg-white p-4 not-italic">
+              <p class="font-display text-xl font-bold uppercase text-maroon-900">
+                {siteConfig.club_name}
+              </p>
+              <p class="mt-1 text-sm font-medium text-ink-900">{siteConfig.mailing_address}</p>
+            </address>
+
+            <div class="mt-5 rounded-lg border border-maroon-900/15 bg-maroon-50 p-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-maroon-900">
+                501(c)(3) Tax Receipt
+              </p>
+              <p class="mt-1 text-sm leading-relaxed text-ink-700">
+                Need an official 501(c)(3) donation receipt or our EIN for your tax records? Email our Treasurer at{' '}
+                <a
+                  href={`mailto:${siteConfig.email_treasurer}?subject=BHRA%20501(c)(3)%20Tax%20Receipt%20Request`}
+                  class="font-semibold text-maroon-900 underline"
+                >
+                  {siteConfig.email_treasurer}
+                </a>.
+              </p>
+            </div>
+          </div>
+          <p class="mt-6 border-t border-border pt-4 text-xs text-ink-600">
+            Write “Judson Lee Rudgers Scholarship” or “Marathon Row” in the memo line to earmark your check.
+          </p>
+        </div>
+      </div>
+
+      <!-- Company Matching & United Way -->
+      <div class="mt-8 rounded-xl border border-maroon-900/20 bg-maroon-900 p-8 text-white sm:p-10">
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-8">
+            <p class="eyebrow text-gold-400">Multiply Your Impact</p>
+            <h3 class="mt-2 font-display text-3xl font-extrabold uppercase text-white">
+              Company Matching Gifts &amp; United Way
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
+              Many Capital Region and national employers (including GE, GlobalFoundries, Regeneron, Knolls Atomic Power Lab, and major financial institutions) match charitable donations or volunteer hours made to 501(c)(3) nonprofits. You can also designate <strong class="text-white">Burnt Hills Rowing Association</strong> through your workplace <strong class="text-white">United Way</strong> donor-choice campaign.
+            </p>
+          </div>
+          <div class="flex flex-col gap-3 lg:col-span-4 lg:items-end">
+            <a
+              href={`mailto:${siteConfig.email_treasurer}?subject=BHRA%20Employer%20Matching%20%2F%20United%20Way%20Info`}
+              class="btn-on-dark w-full sm:w-auto"
+            >
+              Request EIN from Treasurer
+            </a>
+            <p class="text-xs text-white/75 lg:text-right">
+              Contact {siteConfig.email_treasurer} for employer matching verification forms.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fundraising Events & Scholarships -->
+  <section class="border-t border-border bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-maroon-700">Signature Initiatives</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          Fundraising Events &amp; Scholarships
+        </h2>
+        <p class="mt-3 text-base text-ink-700">
+          Throughout the year, our athletes and families rally behind flagship club events and scholarship funds that power BHRA.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {activeEvents.map((event) => (
+          <article class="flex flex-col justify-between rounded-xl border border-border bg-white p-7 shadow-xs">
+            <div>
+              <span class="inline-block rounded bg-maroon-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-maroon-900">
+                {event.season_or_date}
+              </span>
+              <h3 class="mt-3 font-display text-2xl font-bold uppercase text-ink-900">
+                {event.name}
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-700">
+                {event.description}
+              </p>
+            </div>
+            {event.venmo_or_link && (
+              <div class="mt-6 border-t border-border/70 pt-4">
+                <a
+                  href={event.venmo_or_link}
+                  class="text-sm font-semibold text-maroon-900 hover:underline"
+                >
+                  {event.venmo_or_link === '/regatta' ? 'Explore Mohawk Fall Classic →' : 'Support This Initiative →'}
+                </a>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsors & Partners Showcase -->
+  <section id="sponsors" class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="max-w-2xl">
+          <p class="eyebrow text-maroon-700">Impact Partners</p>
+          <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            Our Club Sponsors &amp; Partners
+          </h2>
+          <p class="mt-2 text-base text-ink-700">
+            We are proud to partner with organizations and local businesses that invest in Capital Region youth athletics.
+          </p>
+        </div>
+        <a href="/contact" class="btn-primary">
+          Become a BHROW Sponsor
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {activeSponsors.map((sp) => (
+          <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-7 shadow-xs">
+            <div>
+              <span class="inline-block rounded bg-maroon-900 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-gold-400">
+                {sp.tier}
+              </span>
+              <h3 class="mt-3 font-display text-3xl font-bold uppercase text-ink-900">
+                {sp.name}
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-700 sm:text-base">
+                {sp.impact_note}
+              </p>
+            </div>
+            {sp.website_url && (
+              <div class="mt-6 border-t border-border pt-4">
+                <a
+                  href={sp.website_url}
+                  target={sp.website_url.startsWith('http') ? '_blank' : undefined}
+                  rel={sp.website_url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-maroon-900 hover:underline"
+                >
+                  <span>{sp.website_url.startsWith('http') ? `Visit ${sp.name} ↗` : 'Inquire About Sponsorship →'}</span>
+                </a>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

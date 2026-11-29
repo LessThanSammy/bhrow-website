@@ -1,0 +1,97 @@
+---
+import ProgramDetail from '../../components/ProgramDetail.astro';
+---
+
+<ProgramDetail programSlug="learn-to-row">
+  <div slot="extra">
+    <!-- Cross-Link Differentiation Banner: Learn to Row vs. Returning Summer -->
+    <section class="border-t border-border bg-maroon-50 py-10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-5 rounded-xl border border-maroon-900/20 bg-white p-6 shadow-xs md:flex-row md:items-center sm:p-8">
+          <div class="max-w-2xl">
+            <p class="eyebrow text-maroon-700">New vs. Returning Rowers</p>
+            <h2 class="mt-1 font-display text-2xl font-extrabold uppercase text-maroon-900 sm:text-3xl">
+              Already Have Rowing Experience?
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">
+              <strong>Learn to Row Camps</strong> are designed specifically for brand-new rowers (youth and adults) with zero prior experience. If your athlete is a returning BHRA or experienced high school/middle school rower looking for small-boat development or 7-week competitive summer training, head to our Summer Returning program.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <a href="/programs/summer" class="btn-secondary">
+              Returning Summer Program →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What You'll Need to Bring & Weather Policy -->
+    <section class="border-t border-border bg-white py-14 sm:py-18">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="eyebrow text-maroon-700">Be Prepared for Day 1</p>
+          <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            What You'll Need to Bring &amp; Weather Policy
+          </h2>
+        </div>
+
+        <div class="mt-8 grid gap-6 lg:grid-cols-2">
+          <!-- What to Bring -->
+          <div class="rounded-xl border border-border bg-surface p-6 sm:p-8">
+            <h3 class="font-display text-2xl font-bold uppercase text-maroon-900">
+              What You'll Need to Bring
+            </h3>
+            <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-700">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold-500"></span>
+                <span><strong>Fitted athletic clothing:</strong> Snug shorts or leggings (cycling shorts work great) and a fitted athletic shirt — avoid baggy shorts or pockets that can catch on sliding seats and oar handles.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold-500"></span>
+                <span><strong>Socks &amp; athletic shoes:</strong> Sneakers for land warmups/carrying shells, plus clean socks to wear inside the boat's built-in foot stretchers.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold-500"></span>
+                <span><strong>Large reusable water bottle:</strong> Bring plenty of water each day — staying hydrated on the Mohawk River is essential.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold-500"></span>
+                <span><strong>Sun protection:</strong> Sunscreen, a visor or baseball cap, and sunglasses with a strap.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold-500"></span>
+                <span><strong>Swim readiness:</strong> All participants must be able to swim and tread water comfortably. Youth participants complete a quick swim check before launching.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Weather Policy -->
+          <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 sm:p-8">
+            <div>
+              <h3 class="font-display text-2xl font-bold uppercase text-maroon-900">
+                Weather &amp; River Safety Policy
+              </h3>
+              <p class="mt-4 text-sm leading-relaxed text-ink-700">
+                Rowing is an outdoor water sport, and we row in light summer rain — however, athlete safety always comes first. Coaches actively monitor Mohawk River flow, wind, and radar before and during every session.
+              </p>
+              <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-700">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-maroon-900"></span>
+                  <span><strong>Thunder, lightning, or high flow:</strong> We never launch during thunderstorms or unsafe river conditions. Sessions move indoors into our 4,500 sq ft training facility for ergometer technique, rowing video, and land games.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-maroon-900"></span>
+                  <span><strong>Live schedule updates:</strong> Any weather adjustments or cancellations are communicated directly to families and athletes via <strong>CrewLAB</strong>.</span>
+                </li>
+              </ul>
+            </div>
+            <p class="mt-6 rounded-lg border border-border bg-white px-4 py-3 text-xs font-medium text-ink-600">
+              All BHRA coaches hold CPR/First Aid certifications and follow USRowing safety launch protocols on every row.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</ProgramDetail>

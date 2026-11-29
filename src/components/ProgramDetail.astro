@@ -1,0 +1,357 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProgramsAndCoaches, getSiteAndNews } from '../lib/cms';
+
+interface Props {
+  programSlug: string;
+}
+
+const { programSlug } = Astro.props;
+const { programs, programTiers } = getProgramsAndCoaches();
+const { siteConfig } = getSiteAndNews();
+
+const program = programs.find((p) => p.slug === programSlug);
+if (!program) {
+  throw new Error(`Program not found for slug: ${programSlug}`);
+}
+
+const tiers = programTiers
+  .filter((t) => t.program_slug === programSlug && t.active)
+  .sort((a, b) => a.order - b.order);
+
+const heroStatusBadge = (status: string) => {
+  if (status === 'Open') return 'bg-emerald-400/20 text-emerald-100 border-emerald-300/40';
+  if (status === 'Coming Soon') return 'bg-gold-400/20 text-gold-400 border-gold-400/40';
+  return 'bg-white/10 text-white/80 border-white/25';
+};
+
+interface ChecklistStep {
+  step: number;
+  title: string;
+  description: string;
+  actionLabel: string;
+  actionHref: string;
+  external?: boolean;
+  badge?: string;
+}
+
+const checklistSteps: ChecklistStep[] = program.requires_school_reg
+  ? [
+      {
+        step: 1,
+        title: 'BH-BL Online School Athletics Registration',
+        description:
+          'Spring rowing is an affiliated Burnt Hills-Ballston Lake scholastic sport. Complete district athletic registration and ensure a current sports physical is on file with BH-BL Athletics.',
+        actionLabel: 'BH-BL Athletics Portal ↗',
+        actionHref: program.school_reg_url || 'https://www.bhbl.org/athletics/athletics-department/',
+        external: true,
+        badge: 'Required for BH-BL Spring',
+      },
+      {
+        step: 2,
+        title: 'CrewLAB Club Registration & Payment',
+        description:
+          'Register for your seasonal tier on CrewLAB to complete club dues (ACH or card), emergency contacts, and SafeSport-compliant team communications.',
+        actionLabel: 'Register on CrewLAB ↗',
+        actionHref: tiers[0]?.crewlab_url || siteConfig.crewlab_url,
+        external: true,
+      },
+      {
+        step: 3,
+        title: 'USRowing Basic Membership & Waiver',
+        description: `Every BHRA athlete must hold an active USRowing Basic Membership and signed annual waiver to launch and compete in sanctioned regattas. Enter Club Code ${siteConfig.usrowing_club_code} when joining or renewing.`,
+        actionLabel: 'USRowing Membership ↗',
+        actionHref: siteConfig.usrowing_url,
+        external: true,
+        badge: `Club Code: ${siteConfig.usrowing_club_code}`,
+      },
+      {
+        step: 4,
+        title: 'Paper Authorization for Medical Treatment of Minors',
+        description:
+          'Download, print, and sign the Medical Treatment of Minors form with an original parent/guardian signature. Hand the paper copy directly to your coach on Day 1.',
+        actionLabel: 'Download Medical Form (PDF)',
+        actionHref: '/docs/medical-treatment-of-minors.pdf',
+        external: false,
+      },
+    ]
+  : [
+      {
+        step: 1,
+        title: 'CrewLAB Club Registration & Payment',
+        description:
+          'Select your session or tier on CrewLAB to submit seasonal registration, dues (ACH or card), emergency contacts, and join official coach & team announcements.',
+        actionLabel: 'Register on CrewLAB ↗',
+        actionHref: tiers[0]?.crewlab_url || siteConfig.crewlab_url,
+        external: true,
+      },
+      {
+        step: 2,
+        title: 'USRowing Basic Membership & Waiver',
+        description: `Complete or renew your USRowing Basic Membership and electronic waiver prior to your first practice on the water. Use BHRA Club Code ${siteConfig.usrowing_club_code}.`,
+        actionLabel: 'USRowing Membership ↗',
+        actionHref: siteConfig.usrowing_url,
+        external: true,
+        badge: `Club Code: ${siteConfig.usrowing_club_code}`,
+      },
+      {
+        step: 3,
+        title: 'Paper Authorization for Medical Treatment of Minors',
+        description:
+          program.audience === 'Adult'
+            ? 'Required for all youth/minor athletes under 18 (print, sign with original parent/guardian signature, and hand to coach on Day 1). Adult rowers (18+) complete waivers electronically via USRowing & CrewLAB.'
+            : 'Download, print, and sign the Medical Treatment of Minors form with an original parent/guardian signature. Hand the paper copy directly to your coach on Day 1.',
+        actionLabel: 'Download Medical Form (PDF)',
+        actionHref: '/docs/medical-treatment-of-minors.pdf',
+        external: false,
+      },
+    ];
+---
+
+<BaseLayout title={program.title} description={program.short_desc}>
+  <!-- Deep Spartan Maroon Hero -->
+  <section class="relative overflow-hidden bg-maroon-900 text-white">
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-br from-maroon-950/75 via-maroon-900 to-maroon-800/80"
+      aria-hidden="true"
+    />
+    <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6">
+        <a
+          href="/programs"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white/75 transition-colors hover:text-gold-400"
+        >
+          ← All Programs
+        </a>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="eyebrow text-gold-400">{program.season_label}</span>
+        <span
+          class:list={[
+            'inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-bold uppercase tracking-wider',
+            heroStatusBadge(program.status),
+          ]}
+        >
+          {program.status}
+        </span>
+      </div>
+
+      <h1 class="mt-3 max-w-4xl font-display text-4xl font-extrabold uppercase leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        {program.title}
+      </h1>
+
+      <!-- Eligibility Callout -->
+      <div class="mt-6 max-w-3xl rounded-lg border-l-4 border-gold-400 bg-white/10 px-5 py-4 backdrop-blur-xs">
+        <p class="text-xs font-bold uppercase tracking-wider text-gold-400">Eligibility</p>
+        <p class="mt-1 text-sm leading-relaxed text-white/95 sm:text-base">
+          {program.eligibility_note}
+        </p>
+      </div>
+
+      <!-- Quick Summary Pills -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-lg border border-white/15 bg-maroon-950/50 px-4 py-3.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Dates</p>
+          <p class="mt-1 text-sm font-medium leading-snug text-white">{program.dates_summary}</p>
+        </div>
+        <div class="rounded-lg border border-white/15 bg-maroon-950/50 px-4 py-3.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Schedule</p>
+          <p class="mt-1 text-sm font-medium leading-snug text-white">{program.schedule_summary}</p>
+        </div>
+        <div class="rounded-lg border border-white/15 bg-maroon-950/50 px-4 py-3.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Grades / Age</p>
+          <p class="mt-1 text-sm font-medium leading-snug text-white">{program.grades_or_age}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program Overview & Registration Tiers -->
+  <section class="bg-white py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="eyebrow text-maroon-700">Program Overview</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          About This Season
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-700 sm:text-lg">
+          {program.full_desc}
+        </p>
+      </div>
+
+      <!-- Tier Cards -->
+      <div class="mt-12">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
+          <div>
+            <p class="eyebrow text-maroon-700">Sessions &amp; Pricing</p>
+            <h3 class="mt-1 font-display text-2xl font-extrabold uppercase text-ink-900 sm:text-3xl">
+              Program Tiers &amp; Registration
+            </h3>
+          </div>
+          <p class="text-xs font-medium text-ink-600">
+            Powered by <span class="font-semibold text-maroon-900">CrewLAB</span> · Dues, schedules &amp; SafeSport messaging
+          </p>
+        </div>
+
+        <div
+          class:list={[
+            'mt-8 grid gap-6',
+            tiers.length > 1 ? 'md:grid-cols-2' : 'max-w-2xl',
+          ]}
+        >
+          {tiers.map((tier) => (
+            <article class="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 shadow-xs transition-shadow hover:shadow-md sm:p-8">
+              <div>
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <span class="inline-flex items-center rounded-md bg-maroon-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-maroon-900">
+                      {tier.grades}
+                    </span>
+                    <h4 class="mt-3 font-display text-2xl font-bold uppercase text-ink-900 sm:text-3xl">
+                      {tier.tier_name}
+                    </h4>
+                  </div>
+                  <div class="rounded-lg border border-maroon-900/15 bg-white px-3.5 py-2 text-right">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-ink-600">Dues</p>
+                    <p class="font-display text-xl font-extrabold text-maroon-900">{tier.price}</p>
+                  </div>
+                </div>
+
+                <dl class="mt-6 space-y-3 border-t border-border pt-5 text-sm">
+                  <div class="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                    <dt class="font-semibold text-ink-600">Dates</dt>
+                    <dd class="font-medium text-ink-900 sm:text-right">{tier.dates}</dd>
+                  </div>
+                  <div class="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                    <dt class="font-semibold text-ink-600">Practice Times</dt>
+                    <dd class="font-medium text-ink-900 sm:text-right">{tier.practice_times}</dd>
+                  </div>
+                  <div class="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                    <dt class="font-semibold text-ink-600">Frequency</dt>
+                    <dd class="font-medium text-ink-900 sm:text-right">{tier.days_per_week}</dd>
+                  </div>
+                </dl>
+
+                {tier.notes && (
+                  <p class="mt-5 rounded-lg border border-border bg-white px-4 py-3 text-sm leading-relaxed text-ink-700">
+                    {tier.notes}
+                  </p>
+                )}
+              </div>
+
+              <div class="mt-6 border-t border-border pt-5">
+                <a
+                  href={tier.crewlab_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary w-full"
+                >
+                  Register on CrewLAB ↗
+                </a>
+                <p class="mt-2.5 text-center text-xs text-ink-600">
+                  Powered by CrewLAB · Secure registration &amp; ACH/card dues
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page-Specific Extra Content Slot -->
+  <slot name="extra" />
+
+  <!-- Standardized Registration Checklist -->
+  <section class="border-y border-border bg-surface py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="eyebrow text-maroon-700">
+          {program.requires_school_reg ? '4-Step Registration Checklist' : '3-Step Registration Checklist'}
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          How to Complete Registration
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+          {program.requires_school_reg
+            ? 'Because Spring is a BH-BL scholastic sport, athletes must complete all four steps below before stepping into a boat.'
+            : 'Complete each step below prior to Day 1 so your athlete is cleared for water and boathouse training.'}
+        </p>
+      </div>
+
+      <ol
+        class:list={[
+          'mt-10 grid gap-6',
+          checklistSteps.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3',
+        ]}
+      >
+        {checklistSteps.map((item) => (
+          <li class="flex flex-col justify-between rounded-xl border border-border bg-white p-6 shadow-xs">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-maroon-900 font-display text-lg font-extrabold text-white">
+                  {item.step}
+                </span>
+                {item.badge && (
+                  <span class="rounded-md bg-maroon-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-maroon-900 border border-maroon-900/15">
+                    {item.badge}
+                  </span>
+                )}
+              </div>
+              <h3 class="mt-4 font-display text-xl font-bold uppercase text-ink-900">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-700">
+                {item.description}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-border/80">
+              <a
+                href={item.actionHref}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-maroon-900 hover:text-maroon-700 hover:underline"
+              >
+                {item.actionLabel}
+              </a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Contact Footer Strip -->
+  <section class="bg-maroon-900 py-12 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+        <div>
+          <p class="eyebrow text-gold-400">Questions About This Program?</p>
+          <h2 class="mt-1 font-display text-2xl font-extrabold uppercase text-white sm:text-3xl">
+            We're Happy to Help You Get on the Water
+          </h2>
+          <p class="mt-2 text-sm text-white/85">
+            Email{' '}
+            <a
+              href={`mailto:${program.contact_email}`}
+              class="font-semibold text-gold-400 underline decoration-gold-400/60 underline-offset-2 hover:text-white"
+            >
+              {program.contact_email}
+            </a>{' '}
+            or visit the boathouse at {siteConfig.boathouse_address}.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href={`mailto:${program.contact_email}`} class="btn-on-dark">
+            Email {program.contact_email}
+          </a>
+          <a href="/rowers/faqs" class="btn-ghost-on-dark">
+            Rowers &amp; Families FAQs →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

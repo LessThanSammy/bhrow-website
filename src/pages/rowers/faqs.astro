@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteAndNews } from '../../lib/cms';
+
+const { faqs } = getSiteAndNews();
+
+const activeFaqs = faqs
+  .filter((f) => f.active)
+  .sort((a, b) => a.order - b.order);
+
+const categories = Array.from(new Set(activeFaqs.map((f) => f.category)));
+
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+---
+
+<BaseLayout
+  title="Frequently Asked Questions"
+  description="Answers for prospective and returning Burnt Hills Rowing Association (BHROW) athletes and parents — eligibility, boathouse location, safety, gear, regattas, and rowing terminology."
+>
+  <!-- HEADER BAND -->
+  <section class="bg-maroon-900 py-14 text-white sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold uppercase tracking-wider text-white/70">
+        <a href="/rowers" class="hover:text-white hover:underline">Rowers &amp; Families</a>
+        <span class="mx-2 text-white/40">/</span>
+        <span class="text-gold-400">FAQs</span>
+      </nav>
+      <div class="max-w-3xl">
+        <h1 class="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Frequently Asked Questions
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-white/85 sm:text-lg">
+          Everything new and returning BHRA families ask about getting started, on-water safety, what to wear, regatta weekends, and rowing lingo.
+        </p>
+
+        <!-- Category Jump Pills -->
+        <div class="mt-7 flex flex-wrap gap-2">
+          {categories.map((category) => (
+            <a
+              href={`#${slugify(category)}`}
+              class="rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white/20"
+            >
+              {category}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROUPED FAQ ACCORDIONS -->
+  <section class="bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="space-y-12">
+        {categories.map((category) => {
+          const items = activeFaqs.filter((f) => f.category === category);
+          const anchorId = slugify(category);
+
+          return (
+            <div id={anchorId} class="scroll-mt-24">
+              <div class="border-b border-border pb-3">
+                <p class="eyebrow text-maroon-700">Topic</p>
+                <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900">
+                  {category}
+                </h2>
+              </div>
+
+              <div class="mt-5 space-y-3">
+                {items.map((faq) => (
+                  <details class="group rounded-xl border border-border bg-white shadow-xs transition-colors open:border-maroon-900/35">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-bold text-ink-900 transition-colors hover:text-maroon-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">
+                      <span>{faq.question}</span>
+                      <span
+                        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-maroon-900 transition-transform duration-200 group-open:rotate-180 group-open:bg-maroon-100"
+                        aria-hidden="true"
+                      >
+                        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                          <path
+                            fill-rule="evenodd"
+                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                            clip-rule="evenodd"
+                          />
+                        </svg>
+                      </span>
+                    </summary>
+                    <div class="border-t border-border/70 px-5 pb-5 pt-4 text-sm leading-relaxed text-ink-700 sm:px-6 sm:text-base">
+                      {faq.answer}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- STILL HAVE A QUESTION CTA -->
+  <section class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-maroon-900 p-8 text-white shadow-sm sm:p-10">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div class="max-w-xl">
+            <p class="eyebrow text-gold-400">We’re Happy to Help</p>
+            <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-white sm:text-4xl">
+              Still Have a Question?
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-white/85 sm:text-base">
+              Reach out to our coaching staff or volunteer board — whether you’re curious about Learn to Row, seasonal schedules, or adult rowing.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="/contact" class="btn-on-dark">
+              Contact Us →
+            </a>
+            <a
+              href="/docs/bhra-handbook.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-ghost-on-dark"
+            >
+              Read Handbook (PDF)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

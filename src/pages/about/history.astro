@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteAndNews } from '../../lib/cms';
+
+const { siteConfig } = getSiteAndNews();
+
+const milestones = [
+  { year: '1875', label: 'Saratoga Lake Sliding Seats' },
+  { year: '1973', label: 'Aqueduct Rowing Resurrection' },
+  { year: '1993', label: 'ECAC Spark & First Crews' },
+  { year: '1994', label: 'BHRA Incorporated' },
+  { year: '1999', label: 'Alplaus Boathouse Opens' },
+  { year: '2007', label: 'Breslin Strength Facility' },
+  { year: '2023', label: '30th Anniversary & Dedication' },
+];
+
+const anniversaryHonorees = [
+  {
+    name: 'Harry Darling',
+    role: 'Club Founder & Director',
+    note: 'Honored for his vision, decades of leadership, and tireless stewardship that built Burnt Hills Rowing Association from a dream into a thriving Mohawk River institution.',
+  },
+  {
+    name: 'Martha Flacke',
+    role: 'Longtime Club Supporter & Community Pillar',
+    note: 'Celebrated for her enduring commitment to BHRA athletes, families, and the volunteer spirit that sustains our boathouse every season.',
+  },
+  {
+    name: "Dr. Stephen Ives '01",
+    role: 'Alumni Rower & BHRA Director',
+    note: 'Shared keynote remarks reflecting on how Burnt Hills crew shaped his academic, athletic, and professional path and why rowing builds lifelong leaders.',
+  },
+  {
+    name: 'Brandon Cheely',
+    role: 'Club Leader & Boat Dedication Contributor',
+    note: 'Recognized during the 30th Anniversary ceremony for his dedication to advancing BHRA’s fleet, athletes, and racing heritage.',
+  },
+  {
+    name: 'Paul Rouis',
+    role: 'BHRA Director & Steward',
+    note: 'Honored for his longtime board leadership and hands-on contributions to the boathouse, equipment, and community regattas.',
+  },
+];
+---
+
+<BaseLayout
+  title="Club History & 30th Anniversary"
+  description="Read Harry Darling's essay 'Our Origins: A Legacy on the Mohawk' and celebrate Burnt Hills Rowing Association's 30th Anniversary & Boat Dedication."
+>
+  <!-- Page Header -->
+  <section class="bg-maroon-900 py-14 text-white sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <a href="/about" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-400 hover:underline">
+        ← Back to About BHROW
+      </a>
+      <h1 class="mt-3 font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
+        Club History &amp; 30th Anniversary
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+        From the historic roots of Upstate New York rowing in 1875 to our thriving Alplaus Boathouse and 30th Anniversary celebration on the Mohawk River.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#origins" class="btn-on-dark">
+          Read “Our Origins” Essay
+        </a>
+        <a href="#30th-anniversary" class="btn-ghost-on-dark">
+          Jump to 30th Anniversary ↓
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Milestone Strip -->
+  <section class="border-b border-border bg-surface py-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <ol class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+        {milestones.map((m) => (
+          <li class="rounded-lg border border-border bg-white p-3.5 text-center">
+            <span class="block font-display text-2xl font-extrabold text-maroon-900">{m.year}</span>
+            <span class="mt-0.5 block text-xs font-medium leading-snug text-ink-700">{m.label}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Editorial Essay: Our Origins -->
+  <section id="origins" class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <header class="border-b border-border pb-8">
+        <p class="eyebrow text-maroon-700">Historical Essay</p>
+        <h2 class="mt-2 font-display text-4xl font-extrabold uppercase text-ink-900 sm:text-5xl">
+          Our Origins: A Legacy on the Mohawk
+        </h2>
+        <p class="mt-3 text-sm font-semibold text-ink-600">
+          By Harry Darling · Founder &amp; Board Director, Burnt Hills Rowing Association
+        </p>
+      </header>
+
+      <div class="mt-10 space-y-10 text-base leading-8 text-ink-700 sm:text-[17px]">
+        <!-- 1875 -->
+        <div>
+          <h3 class="font-display text-2xl font-bold uppercase text-maroon-900 sm:text-3xl">
+            1875 · Sliding Seats on Saratoga Lake
+          </h3>
+          <p class="mt-3">
+            Rowing runs deep in the DNA of the Capital Region. As early as <strong class="text-ink-900">1875</strong>, intercollegiate regattas on nearby Saratoga Lake drew tens of thousands of spectators and helped showcase the revolutionary sliding-seat racing shell — transforming rowing from a heavy fixed-seat pastime into the sleek, athletic sport we recognize today. Those early races established Saratoga and the Mohawk Valley as storied waters for American oarsmanship.
+          </p>
+        </div>
+
+        <!-- 1973 -->
+        <div>
+          <h3 class="font-display text-2xl font-bold uppercase text-maroon-900 sm:text-3xl">
+            1973 · Resurrection at the Aqueduct
+          </h3>
+          <p class="mt-3">
+            After decades of quiet water following the golden age of 19th-century regattas, rowing was resurrected on the Mohawk River in <strong class="text-ink-900">1973</strong> near the historic Aqueduct in Niskayuna and Schenectady. A dedicated group of local enthusiasts recognized the unmatched potential of the calm, sheltered 12-mile pool between Lock 7 and Lock 8 — sparking the modern revival of scholastic, collegiate, and community rowing across the Mohawk Valley.
+          </p>
+        </div>
+
+        <!-- 1993 -->
+        <div>
+          <h3 class="font-display text-2xl font-bold uppercase text-maroon-900 sm:text-3xl">
+            1993 · The ECAC Spark
+          </h3>
+          <p class="mt-3">
+            In <strong class="text-ink-900">1993</strong>, the sight of collegiate and scholastic crews competing at the ECAC Rowing Championships ignited a bold idea: bringing that same discipline, camaraderie, and competitive opportunity directly to Burnt Hills-Ballston Lake students. Armed with determination, borrowed space, and a handful of early believers, the first Burnt Hills crews took to the water and proved that student-athletes in our community were eager to pull an oar.
+          </p>
+        </div>
+
+        <!-- 1994 -->
+        <div>
+          <h3 class="font-display text-2xl font-bold uppercase text-maroon-900 sm:text-3xl">
+            1994 · Incorporation of Burnt Hills Rowing Association
+          </h3>
+          <p class="mt-3">
+            Momentum grew rapidly, and in <strong class="text-ink-900">1994</strong> the <strong class="text-ink-900">Burnt Hills Rowing Association (BHRA)</strong> was formally incorporated as a community-supported 501(c)(3) nonprofit organization. Parents, founders, and local supporters banded together to acquire racing shells, oars, and safety launches, establishing an inclusive youth program affiliated with the Burnt Hills-Ballston Lake community where any student willing to work hard could find a seat in a boat.
+          </p>
+        </div>
+
+        <!-- 1999 -->
+        <div>
+          <h3 class="font-display text-2xl font-bold uppercase text-maroon-900 sm:text-3xl">
+            1999 · A Permanent Home: The Alplaus Boathouse
+          </h3>
+          <p class="mt-3">
+            For a young club, few milestones rival building a permanent home on the river. In <strong class="text-ink-900">1999</strong>, through extraordinary parent volunteerism, community fundraising, and sweat equity, BHRA opened its <strong class="text-ink-900">Alplaus Boathouse</strong> at {siteConfig.boathouse_address}. With dedicated shell bays and expanding launch docks along the Mohawk, Burnt Hills Rowing had planted its flag for generations of future Spartans.
+          </p>
+        </div>
+
+        <!-- 2007 -->
+        <div>
+          <h3 class="font-display text-2xl font-bold uppercase text-maroon-900 sm:text-3xl">
+            2007 · The Patrick C. Breslin Strength Training Facility
+          </h3>
+          <p class="mt-3">
+            Upstate New York winters are long, and championship speed is built well before the ice leaves the Mohawk. In <strong class="text-ink-900">2007</strong>, BHRA completed the <strong class="text-ink-900">4,500 square foot heated Patrick C. Breslin Strength Training Facility</strong> attached to the boathouse. Equipped with Concept2 ergometers, free weights, and team training space, the facility transformed BHRA into a true four-season program — enabling youth and adult rowers to train safely year-round and compete at the highest levels of New York State and national rowing.
+          </p>
+        </div>
+
+        <blockquote class="rounded-xl border-l-4 border-maroon-900 bg-maroon-50 p-6 font-display text-2xl font-bold leading-snug text-maroon-900">
+          “What began with a handful of oars and a belief in what rowing can teach young people has grown into a lasting legacy on the Mohawk River.”
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 30th Anniversary & Boat Dedication -->
+  <section id="30th-anniversary" class="border-t border-border bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-maroon-900 p-8 text-white shadow-lg sm:p-12">
+        <p class="eyebrow text-gold-400">September 9, 2023 · Milestone Celebration</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-white sm:text-5xl">
+          30th Anniversary &amp; Boat Dedication
+        </h2>
+        <p class="mt-4 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg">
+          On <strong class="text-white">September 9, 2023</strong>, generations of Burnt Hills rowers, alumni, coaches, parents, and friends gathered at the Alplaus Boathouse to celebrate three decades of Burnt Hills Rowing Association and dedicate new additions to our racing fleet.
+        </p>
+
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {anniversaryHonorees.map((person) => (
+            <div class="rounded-xl border border-white/15 bg-maroon-950/60 p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-gold-400">{person.role}</p>
+              <h3 class="mt-1.5 font-display text-2xl font-bold uppercase text-white">
+                {person.name}
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-white/80">{person.note}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4 border-t border-white/15 pt-7">
+          <a href="/about/alumni" class="btn-on-dark">
+            Explore Alumni &amp; Medalists →
+          </a>
+          <a href="/support" class="btn-ghost-on-dark">
+            Support the Next 30 Years
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

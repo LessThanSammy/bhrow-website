@@ -1,0 +1,465 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getRegattasAndResults, getSiteAndNews } from '../lib/cms';
+
+const { mohawkFallClassic } = getRegattasAndResults();
+const { siteConfig } = getSiteAndNews();
+
+const isExternal = (url: string) => /^https?:\/\//.test(url);
+
+const highlightPhotos = [
+  {
+    src: '/images/highlight-sunrise-eights.jpg',
+    alt: 'Eight-oared racing shells powering down the Mohawk River at dawn',
+    caption: 'Early morning launches along the Mohawk River course',
+  },
+  {
+    src: '/images/hero-mohawk-sunrise.jpg',
+    alt: 'Rowing shell gliding across golden sunrise water on the Mohawk River',
+    caption: 'Calm autumn head-race conditions through Scotia & Glenville',
+  },
+  {
+    src: '/images/boathouse-crew.jpg',
+    alt: 'Burnt Hills Crew athletes carrying a racing shell at the boathouse',
+    caption: 'BHRA crews and volunteers welcoming visiting teams from across the Northeast',
+  },
+];
+
+const volunteerRoles = [
+  {
+    title: 'Launch & Recovery Docks',
+    detail: 'Help visiting crews launch safely, hold boats, and keep traffic flowing smoothly.',
+  },
+  {
+    title: 'Parking & Trailer Marshals',
+    detail: 'Guide boat trailers and spectator vehicles around Freedom Park & Jumpin’ Jacks.',
+  },
+  {
+    title: 'Food Tent & Regatta Merch',
+    detail: 'Staff our hospitality tents, bake sale, and official Mohawk Fall Classic apparel booth.',
+  },
+  {
+    title: 'Finish Line & Course Support',
+    detail: 'Assist regatta officials, spotters, and awards distribution in front of the stage.',
+  },
+];
+---
+
+<BaseLayout
+  title={mohawkFallClassic.event_name}
+  description={`${mohawkFallClassic.event_name} (${mohawkFallClassic.former_name}) — ${mohawkFallClassic.course_length} hosted by Burnt Hills Rowing Association at ${mohawkFallClassic.venue}.`}
+>
+  <!-- HERO: Bold Spartan Maroon Regatta Banner -->
+  <section class="relative isolate overflow-hidden bg-maroon-950 text-white">
+    <img
+      src="/images/highlight-sunrise-eights.jpg"
+      alt="Racing shells on the Mohawk River"
+      class="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-35"
+    />
+    <div
+      class="absolute inset-0 -z-10 bg-gradient-to-br from-maroon-950/95 via-maroon-900/88 to-maroon-950/80"
+      aria-hidden="true"
+    />
+
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8 lg:py-26">
+      <div class="max-w-3xl">
+        <p class="eyebrow text-gold-400">
+          BHRA Flagship Hosted Regatta · {mohawkFallClassic.former_name}
+        </p>
+        <h1 class="mt-3 font-display text-5xl font-extrabold uppercase leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          {mohawkFallClassic.event_name}
+        </h1>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+          Our signature fall head race and biggest annual club fundraiser — bringing Junior, Collegiate, and Masters crews together for 3,700 meters of fast autumn racing on the Mohawk River.
+        </p>
+
+        <!-- Key Event Metadata Pills -->
+        <dl class="mt-8 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-lg border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xs">
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Next Race Date</dt>
+            <dd class="mt-1 font-display text-xl font-bold uppercase text-white">
+              {mohawkFallClassic.next_date}
+            </dd>
+          </div>
+          <div class="rounded-lg border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xs">
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Course Format</dt>
+            <dd class="mt-1 font-display text-xl font-bold uppercase text-white">
+              {mohawkFallClassic.course_length}
+            </dd>
+          </div>
+          <div class="rounded-lg border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xs">
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Venue</dt>
+            <dd class="mt-1 text-sm font-semibold leading-snug text-white">
+              {mohawkFallClassic.venue}
+            </dd>
+          </div>
+        </dl>
+
+        <!-- Primary Action CTAs -->
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          {mohawkFallClassic.regatta_central_url && (
+            <a
+              href={mohawkFallClassic.regatta_central_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-on-dark"
+            >
+              Register on Regatta Central ↗
+            </a>
+          )}
+          {mohawkFallClassic.results_url && (
+            <a
+              href={mohawkFallClassic.results_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-ghost-on-dark"
+            >
+              Live &amp; Official Results (Rowtown.org) ↗
+            </a>
+          )}
+        </div>
+
+        <!-- Quick Audience Jump Nav -->
+        <div class="mt-10 flex flex-wrap items-center gap-2 border-t border-white/15 pt-6 text-xs font-semibold uppercase tracking-wider">
+          <span class="mr-2 text-white/65">Jump to:</span>
+          <a href="#competitors" class="rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-white transition-colors hover:bg-white/20">
+            Competitors &amp; Coaches
+          </a>
+          <a href="#spectators" class="rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-white transition-colors hover:bg-white/20">
+            Spectators &amp; Families
+          </a>
+          <a href="#volunteers" class="rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-white transition-colors hover:bg-white/20">
+            Volunteers
+          </a>
+          <a href="#photos" class="rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-white transition-colors hover:bg-white/20">
+            Photo Archive
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE 1: Competitors & Coaches -->
+  <section id="competitors" class="scroll-mt-24 bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-maroon-700">Audience 1 · Visiting Teams</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          Competitors &amp; Coaches
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+          Everything visiting coaches, coxswains, and athletes need for entries, race-day launching, and results on the Mohawk River.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        <!-- Course & Divisions -->
+        <div class="rounded-xl border border-border bg-surface p-6 sm:p-7">
+          <span class="inline-flex rounded-md bg-maroon-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-maroon-900">
+            Race Format
+          </span>
+          <h3 class="mt-4 font-display text-2xl font-bold uppercase text-ink-900">
+            Course &amp; Divisions
+          </h3>
+          <ul class="mt-4 space-y-3 text-sm text-ink-700">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500"></span>
+              <span><strong class="text-ink-900">Distance:</strong> {mohawkFallClassic.course_length} timed head race downstream on the Mohawk River.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500"></span>
+              <span><strong class="text-ink-900">Divisions:</strong> {mohawkFallClassic.divisions} — sweep and sculling events across eights, fours, quads, doubles, and singles.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500"></span>
+              <span><strong class="text-ink-900">Entries &amp; Timing:</strong> Official entries handled via Regatta Central; live results posted on Rowtown.org.</span>
+            </li>
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-2.5 border-t border-border pt-5">
+            {mohawkFallClassic.regatta_central_url && (
+              <a
+                href={mohawkFallClassic.regatta_central_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary px-4 py-2 text-xs"
+              >
+                Regatta Central ↗
+              </a>
+            )}
+            {mohawkFallClassic.results_url && (
+              <a
+                href={mohawkFallClassic.results_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary px-4 py-2 text-xs"
+              >
+                Rowtown.org Results ↗
+              </a>
+            )}
+          </div>
+        </div>
+
+        <!-- Course Map & Site Map PDFs -->
+        <div class="rounded-xl border border-border bg-white p-6 shadow-xs sm:p-7">
+          <span class="inline-flex rounded-md bg-maroon-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-maroon-900">
+            Race Packet &amp; Maps
+          </span>
+          <h3 class="mt-4 font-display text-2xl font-bold uppercase text-ink-900">
+            Course &amp; Site Maps
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-700">
+            Review the official 3,700m river traffic pattern, buoy lines, and Freedom Park trailer/launch map before arrival.
+          </p>
+
+          <div class="mt-5 space-y-3">
+            {mohawkFallClassic.course_map_pdf ? (
+              <a
+                href={mohawkFallClassic.course_map_pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between rounded-lg border border-maroon-900/25 bg-maroon-50/60 px-4 py-3 text-sm font-semibold text-maroon-900 transition-colors hover:bg-maroon-100"
+              >
+                <span>Course Map (PDF)</span>
+                <span class="text-xs font-bold uppercase tracking-wider">Download ↓</span>
+              </a>
+            ) : (
+              <div class="flex items-center justify-between rounded-lg border border-dashed border-border bg-surface px-4 py-3">
+                <div>
+                  <p class="text-sm font-semibold text-ink-900">Course Map (PDF)</p>
+                  <p class="text-xs text-ink-600">Updated packet posted prior to race week</p>
+                </div>
+                <span class="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-ink-600 border border-border">
+                  Coming Soon
+                </span>
+              </div>
+            )}
+
+            {mohawkFallClassic.site_map_pdf ? (
+              <a
+                href={mohawkFallClassic.site_map_pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between rounded-lg border border-maroon-900/25 bg-maroon-50/60 px-4 py-3 text-sm font-semibold text-maroon-900 transition-colors hover:bg-maroon-100"
+              >
+                <span>Venue &amp; Trailer Site Map (PDF)</span>
+                <span class="text-xs font-bold uppercase tracking-wider">Download ↓</span>
+              </a>
+            ) : (
+              <div class="flex items-center justify-between rounded-lg border border-dashed border-border bg-surface px-4 py-3">
+                <div>
+                  <p class="text-sm font-semibold text-ink-900">Venue &amp; Trailer Site Map (PDF)</p>
+                  <p class="text-xs text-ink-600">Trailer zones, boat racks &amp; launch docks</p>
+                </div>
+                <span class="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-ink-600 border border-border">
+                  Coming Soon
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <!-- Trailer Parking & Launching -->
+        <div class="rounded-xl border border-border bg-surface p-6 sm:p-7">
+          <span class="inline-flex rounded-md bg-maroon-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-maroon-900">
+            Logistics
+          </span>
+          <h3 class="mt-4 font-display text-2xl font-bold uppercase text-ink-900">
+            Trailers &amp; Launching
+          </h3>
+          <ul class="mt-4 space-y-3 text-sm text-ink-700">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500"></span>
+              <span><strong class="text-ink-900">Trailer Staging:</strong> Designated boat trailer parking is located along the Freedom Park / Jumpin’ Jacks riverfront lot. Follow volunteer marshals upon arrival.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500"></span>
+              <span><strong class="text-ink-900">Launching:</strong> Multi-dock launch and recovery area staffed by BHRA dock volunteers to keep crews on schedule.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500"></span>
+              <span><strong class="text-ink-900">Coach Inquiries:</strong> Need early trailer drop-off or entry details? Email <a href={`mailto:${siteConfig.email_info}`} class="font-semibold text-maroon-900 hover:underline">{siteConfig.email_info}</a>.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE 2: Spectators & Families ("Know Before You Go") -->
+  <section id="spectators" class="scroll-mt-24 border-y border-border bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <p class="eyebrow text-maroon-700">Audience 2 · Know Before You Go</p>
+          <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            Spectators &amp; Families
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+            {mohawkFallClassic.spectator_note}
+          </p>
+        </div>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Freedom+Park+Scotia+NY"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary shrink-0"
+        >
+          Directions to Freedom Park ↗
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-border bg-white p-6 shadow-xs">
+          <p class="eyebrow text-maroon-700">Easy Highway Access</p>
+          <h3 class="mt-2 font-display text-2xl font-bold uppercase text-ink-900">
+            &lt; 10 Min Off I-90
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-700">
+            Located right at Jumpin’ Jacks Drive-In &amp; Freedom Park (5 Schonowee Ave, Scotia, NY) — minutes from I-90 Exit 25/26 and Route 5.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-border bg-white p-6 shadow-xs">
+          <p class="eyebrow text-maroon-700">Arrival</p>
+          <h3 class="mt-2 font-display text-2xl font-bold uppercase text-ink-900">
+            Spectator Parking
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-700">
+            On-site and overflow parking is available adjacent to Freedom Park and Collins Park. Volunteer attendants will direct vehicles away from boat trailer lanes.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-border bg-white p-6 shadow-xs">
+          <p class="eyebrow text-maroon-700">Best Viewing Spot</p>
+          <h3 class="mt-2 font-display text-2xl font-bold uppercase text-ink-900">
+            Final 500m Sprint
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-700">
+            Bring folding chairs and binoculars! The final 500 meters finish directly in front of the Freedom Park stage with unobstructed shoreline views.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-border bg-white p-6 shadow-xs">
+          <p class="eyebrow text-maroon-700">On-Site Hospitality</p>
+          <h3 class="mt-2 font-display text-2xl font-bold uppercase text-ink-900">
+            Food Tents &amp; Apparel
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-700">
+            Grab hot coffee, breakfast, and lunch from BHRA hospitality tents and local concessions, plus limited-edition Mohawk Fall Classic regatta shirts and hoodies.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE 3: Volunteers (Prominent Spartan Maroon Callout) -->
+  <section id="volunteers" class="scroll-mt-24 bg-maroon-900 py-16 text-white sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <p class="eyebrow text-gold-400">Audience 3 · Powered by Families</p>
+          <h2 class="mt-2 font-display text-4xl font-extrabold uppercase leading-tight text-white sm:text-5xl">
+            Volunteers Make This Regatta Possible
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-white/85">
+            The Mohawk Fall Classic is BHRA’s largest annual club fundraiser — directly funding shell repairs, dock maintenance, youth equipment, and keeping rowing accessible for Capital Region families.
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-white/80">
+            No prior rowing knowledge is needed! Every parent, alum, and community volunteer shift counts toward your seasonal family volunteer commitment.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={mohawkFallClassic.volunteer_signup_url || '/contact'}
+              target={isExternal(mohawkFallClassic.volunteer_signup_url || '') ? '_blank' : undefined}
+              rel={isExternal(mohawkFallClassic.volunteer_signup_url || '') ? 'noopener noreferrer' : undefined}
+              class="btn-on-dark"
+            >
+              Sign Up to Volunteer →
+            </a>
+            <a href="/support" class="btn-ghost-on-dark">
+              Sponsor the Regatta
+            </a>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          {volunteerRoles.map((role) => (
+            <div class="rounded-xl border border-white/15 bg-white/10 p-5 backdrop-blur-xs">
+              <h3 class="font-display text-2xl font-bold uppercase text-gold-400">
+                {role.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/85">
+                {role.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGATTA PHOTO ARCHIVE -->
+  <section id="photos" class="scroll-mt-24 bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="eyebrow text-maroon-700">Race Day Memories</p>
+          <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            Regatta Photo Archive
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-ink-700 sm:text-base">
+            Highlights from autumn racing on the Mohawk River, plus our full-resolution Google Photos album for families and visiting clubs.
+          </p>
+        </div>
+
+        {mohawkFallClassic.google_photos_album_url ? (
+          <a
+            href={mohawkFallClassic.google_photos_album_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary shrink-0"
+          >
+            View Full Regatta Album (Google Photos) →
+          </a>
+        ) : (
+          <span class="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-xs font-semibold text-ink-600">
+            <span class="h-2 w-2 rounded-full bg-gold-500"></span>
+            Full Google Photos Album Link Posted After Race Day
+          </span>
+        )}
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {highlightPhotos.map((photo) => (
+          <figure class="group overflow-hidden rounded-xl border border-border bg-surface">
+            <div class="aspect-[16/10] overflow-hidden bg-maroon-950">
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <figcaption class="px-4 py-3 text-xs font-medium text-ink-700">
+              {photo.caption}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-surface p-6">
+        <div>
+          <h3 class="font-display text-2xl font-bold uppercase text-ink-900">
+            Looking for Past Results or Other Regattas?
+          </h3>
+          <p class="mt-1 text-sm text-ink-700">
+            Browse BHRA’s complete seasonal schedule, completed regatta results, and team photo albums.
+          </p>
+        </div>
+        <a href="/rowers/schedule" class="btn-secondary">
+          Full Regatta Schedule &amp; Results →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

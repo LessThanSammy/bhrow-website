@@ -1,0 +1,377 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteAndNews } from '../lib/cms';
+
+const { siteConfig } = getSiteAndNews();
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.boathouse_address)}`;
+
+const topics = [
+  'Youth Programs',
+  'Learn to Row',
+  'Adult Masters',
+  'Mohawk Fall Classic',
+  'Sponsorship & Donations',
+  'General',
+];
+
+const roleEmails = [
+  {
+    label: 'General Club Inquiries',
+    email: siteConfig.email_info,
+    note: 'Youth programs, Learn to Row, schedules, and general questions.',
+  },
+  {
+    label: 'Club President',
+    email: siteConfig.email_president,
+    note: 'Scholastic coordination, governance, and club leadership.',
+  },
+  {
+    label: 'Treasurer',
+    email: siteConfig.email_treasurer,
+    note: 'Dues, scholarships, 501(c)(3) tax receipts, and employer matching.',
+  },
+  {
+    label: 'Adult & Masters Rowing',
+    email: siteConfig.email_masters,
+    note: 'Adult Learn-to-Row and Masters rowing inquiries.',
+  },
+];
+
+const socialLinks = [
+  { label: `Instagram (${siteConfig.instagram_handle})`, href: siteConfig.instagram_url },
+  { label: 'Facebook Page', href: siteConfig.facebook_url },
+  { label: 'Alumni Facebook Group', href: siteConfig.facebook_alumni_url },
+  { label: 'X / Twitter', href: siteConfig.twitter_url },
+].filter((s) => Boolean(s.href));
+---
+
+<BaseLayout
+  title="Contact Us"
+  description="Contact Burnt Hills Rowing Association (BHROW). Send an inquiry, find our Alplaus Boathouse and PO Box 248 mailing address, or reach club officers directly."
+>
+  <!-- Page Header -->
+  <section class="bg-maroon-900 py-14 text-white sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-gold-400">Get in Touch</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
+        Contact Burnt Hills Rowing
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+        Have a question about Learn to Row, youth competitive seasons, Adult Masters, the Mohawk Fall Classic, or supporting BHROW? Send us a message below or reach out to our team directly.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Contact Grid -->
+  <section class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <!-- Inquiry Form -->
+        <div class="lg:col-span-7">
+          <div class="rounded-xl border border-border bg-surface p-6 sm:p-8">
+            <p class="eyebrow text-maroon-700">Send a Message</p>
+            <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900">
+              Online Inquiry Form
+            </h2>
+            <p class="mt-2 text-sm text-ink-700">
+              Fill out the form below and a BHRA coach or board member will follow up with you.
+            </p>
+
+            <form
+              id="bhrow-contact-form"
+              class="mt-6 space-y-5"
+              data-endpoint={siteConfig.contact_apps_script_url}
+              data-fallback-email={siteConfig.email_info}
+              novalidate
+            >
+              <!-- Hidden honeypot spam field -->
+              <div class="hidden" aria-hidden="true">
+                <label for="contact-website">Leave this field blank</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-ink-900">
+                    Your Name <span class="text-maroon-700">*</span>
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    placeholder="Alex Morgan"
+                    class="mt-1.5 block w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-2xs placeholder:text-ink-600/60 focus:border-maroon-900 focus:outline-2 focus:outline-maroon-900/20"
+                  />
+                </div>
+
+                <div>
+                  <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider text-ink-900">
+                    Email Address <span class="text-maroon-700">*</span>
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    class="mt-1.5 block w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-2xs placeholder:text-ink-600/60 focus:border-maroon-900 focus:outline-2 focus:outline-maroon-900/20"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-topic" class="block text-xs font-bold uppercase tracking-wider text-ink-900">
+                  Topic <span class="text-maroon-700">*</span>
+                </label>
+                <select
+                  id="contact-topic"
+                  name="topic"
+                  required
+                  class="mt-1.5 block w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-2xs focus:border-maroon-900 focus:outline-2 focus:outline-maroon-900/20"
+                >
+                  {topics.map((topic) => (
+                    <option value={topic}>{topic}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-xs font-bold uppercase tracking-wider text-ink-900">
+                  Message <span class="text-maroon-700">*</span>
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Tell us how we can help (athlete grade level, season of interest, or question)..."
+                  class="mt-1.5 block w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-2xs placeholder:text-ink-600/60 focus:border-maroon-900 focus:outline-2 focus:outline-maroon-900/20"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4">
+                <button id="contact-submit-btn" type="submit" class="btn-primary cursor-pointer">
+                  Send Message →
+                </button>
+                <p class="text-xs text-ink-600">
+                  Or email{' '}
+                  <a href={`mailto:${siteConfig.email_info}`} class="font-semibold text-maroon-900 hover:underline">
+                    {siteConfig.email_info}
+                  </a>{' '}
+                  directly.
+                </p>
+              </div>
+
+              <!-- Status / Feedback Box -->
+              <div
+                id="contact-status"
+                class="hidden rounded-lg border p-4 text-sm leading-relaxed"
+                role="status"
+                aria-live="polite"
+              ></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Addresses, Role Emails & Social Links -->
+        <div class="space-y-6 lg:col-span-5">
+          <!-- Locations -->
+          <div class="rounded-xl border border-border bg-white p-6 shadow-xs">
+            <p class="eyebrow text-maroon-700">Locations</p>
+            <h2 class="mt-1 font-display text-2xl font-extrabold uppercase text-ink-900">
+              Boathouse &amp; Mailing Address
+            </h2>
+
+            <div class="mt-5 space-y-5">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-ink-600">
+                  Alplaus Boathouse (Practices &amp; Training)
+                </p>
+                <p class="mt-1 text-sm font-semibold text-ink-900">{siteConfig.boathouse_address}</p>
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-1 inline-block text-xs font-semibold text-maroon-900 hover:underline"
+                >
+                  Open in Google Maps ↗
+                </a>
+              </div>
+
+              <div class="border-t border-border pt-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-ink-600">
+                  Mailing Address (Checks &amp; Correspondence)
+                </p>
+                <p class="mt-1 text-sm font-semibold text-ink-900">
+                  {siteConfig.club_name}<br />
+                  {siteConfig.mailing_address}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Role Emails -->
+          <div class="rounded-xl border border-border bg-white p-6 shadow-xs">
+            <p class="eyebrow text-maroon-700">Direct Contacts</p>
+            <h2 class="mt-1 font-display text-2xl font-extrabold uppercase text-ink-900">
+              Club Role Emails
+            </h2>
+            <ul class="mt-4 divide-y divide-border/70">
+              {roleEmails.map((item) => (
+                <li class="py-3 first:pt-0 last:pb-0">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <span class="text-sm font-bold text-ink-900">{item.label}</span>
+                    <a
+                      href={`mailto:${item.email}`}
+                      class="text-sm font-semibold text-maroon-900 hover:underline"
+                    >
+                      {item.email}
+                    </a>
+                  </div>
+                  <p class="mt-0.5 text-xs text-ink-600">{item.note}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Social Links -->
+          <div class="rounded-xl bg-maroon-900 p-6 text-white">
+            <p class="eyebrow text-gold-400">Follow BHROW</p>
+            <h2 class="mt-1 font-display text-2xl font-extrabold uppercase text-white">
+              Connect on Social Media
+            </h2>
+            <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {socialLinks.map((social) => (
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-between rounded-lg border border-white/15 bg-maroon-950/60 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-gold-400/60 hover:text-gold-400"
+                >
+                  <span>{social.label}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('bhrow-contact-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('contact-status');
+  const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
+
+  const setStatus = (type: 'success' | 'info' | 'error', html: string) => {
+    if (!statusEl) return;
+    statusEl.classList.remove(
+      'hidden',
+      'border-emerald-200',
+      'bg-emerald-50',
+      'text-emerald-900',
+      'border-amber-200',
+      'bg-amber-50',
+      'text-amber-950',
+      'border-red-200',
+      'bg-red-50',
+      'text-red-900'
+    );
+    if (type === 'success') {
+      statusEl.classList.add('border-emerald-200', 'bg-emerald-50', 'text-emerald-900');
+    } else if (type === 'info') {
+      statusEl.classList.add('border-amber-200', 'bg-amber-50', 'text-amber-950');
+    } else {
+      statusEl.classList.add('border-red-200', 'bg-red-50', 'text-red-900');
+    }
+    statusEl.innerHTML = html;
+  };
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(form);
+    const honeypot = String(formData.get('website') ?? '').trim();
+    if (honeypot) {
+      // Silently ignore automated spam submissions
+      setStatus('success', 'Thank you! Your message has been received.');
+      form.reset();
+      return;
+    }
+
+    const name = String(formData.get('name') ?? '').trim();
+    const email = String(formData.get('email') ?? '').trim();
+    const topic = String(formData.get('topic') ?? 'General').trim();
+    const message = String(formData.get('message') ?? '').trim();
+
+    if (!name || !email || !message) {
+      setStatus('error', 'Please fill out your name, email address, and message before sending.');
+      return;
+    }
+
+    const endpoint = (form.dataset.endpoint ?? '').trim();
+    const fallbackEmail = (form.dataset.fallbackEmail ?? 'info@bhrow.com').trim();
+
+    const buildMailtoHref = () => {
+      const subject = encodeURIComponent(`[BHROW Website · ${topic}] Inquiry from ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`
+      );
+      return `mailto:${fallbackEmail}?subject=${subject}&body=${body}`;
+    };
+
+    if (!endpoint) {
+      const mailtoHref = buildMailtoHref();
+      setStatus(
+        'info',
+        `<strong>Direct email ready:</strong> Our online form relay is not yet connected. Click below to open your email client pre-addressed to <strong>${fallbackEmail}</strong>:<br /><a href="${mailtoHref}" class="mt-2 inline-block font-semibold text-maroon-900 underline">Open Pre-Filled Email to ${fallbackEmail} →</a>`
+      );
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, topic, message }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      setStatus(
+        'success',
+        '<strong>Message sent!</strong> Thank you for contacting Burnt Hills Rowing Association. A coach or board member will respond shortly.'
+      );
+      form.reset();
+    } catch {
+      const mailtoHref = buildMailtoHref();
+      setStatus(
+        'error',
+        `We couldn’t deliver your message automatically right now. Please send it directly via email:<br /><a href="${mailtoHref}" class="mt-2 inline-block font-semibold text-maroon-900 underline">Open Pre-Filled Email to ${fallbackEmail} →</a>`
+      );
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message →';
+      }
+    }
+  });
+</script>
