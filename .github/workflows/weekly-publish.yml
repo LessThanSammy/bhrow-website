@@ -1,0 +1,22 @@
+name: Weekly BHROW Website Publish
+
+on:
+  schedule:
+    # Every Monday at 10:00 UTC (5:00 AM EST / 6:00 AM EDT) — catches weekend regatta results & photos
+    - cron: '0 10 * * 1'
+  workflow_dispatch:
+
+jobs:
+  trigger-cloudflare-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages Deploy Hook
+        env:
+          CLOUDFLARE_DEPLOY_HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$CLOUDFLARE_DEPLOY_HOOK_URL" ]; then
+            echo "CLOUDFLARE_DEPLOY_HOOK_URL secret is not set yet. Skipping."
+            exit 0
+          fi
+          curl -fsSL -X POST "$CLOUDFLARE_DEPLOY_HOOK_URL"
+          echo "Triggered Cloudflare Pages rebuild successfully."

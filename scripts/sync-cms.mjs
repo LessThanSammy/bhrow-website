@@ -1,0 +1,387 @@
+/**
+ * BHROW Build-Time CMS & Media Sync (scripts/sync-cms.mjs)
+ *
+ * Pulls structured content from 4 role-scoped Google Sheets workbooks and
+ * optimizes approved photos/PDFs from Google Drive using a read-only
+ * Google Service Account (zero external Google SDK dependencies).
+ *
+ * Resilience Rules (from planning/05_technical_architecture.md):
+ *  - No credentials configured -> exits 0 cleanly (uses src/data/seed/*.json).
+ *  - Minor issues (blank optional cell, "TBD" date) -> warns & normalizes.
+ *  - Major issues (missing required tab or column header, API failure) ->
+ *    aborts build (exit 1) so Cloudflare Pages keeps the last good site live.
+ *  - Photo guardrails: max 5 hero, max 16 per regatta, max 6 per athlete,
+ *    auto-resized to WebP; unsupported formats (.heic, .mov, .mp4) skipped with warning.
+ */
+
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+
+const ROOT = process.cwd();
+const LIVE_DATA_DIR = path.join(ROOT, 'src', 'data', 'live');
+const SYNCED_IMG_DIR = path.join(ROOT, 'public', 'images', 'synced');
+const DOCS_DIR = path.join(ROOT, 'public', 'docs');
+
+const SUPPORTED_IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+const PHOTO_CAPS = {
+  hero: { max: 5, maxWidth: 1600 },
+  regatta: { max: 16, maxWidth: 1400 },
+  athlete: { max: 6, maxWidth: 1000 },
+  highlights: { max: 12, maxWidth: 1200 },
+  default: { max: 20, maxWidth: 1400 },
+};
+
+// ---------------------------------------------------------------------------
+// 1. Service Account JWT Auth (Zero External SDKs)
+// ---------------------------------------------------------------------------
+
+function loadServiceAccount() {
+  const raw = process.env.GOOGLE_SERVICE_ACCOUNT_JSON?.trim();
+  const b64 = process.env.GOOGLE_SERVICE_ACCOUNT_B64?.trim();
+  if (!raw && !b64) return null;
+  try {
+    const jsonStr = raw || Buffer.from(b64, 'base64').toString('utf8');
+    const creds = JSON.parse(jsonStr);
+    if (!creds.client_email || !creds.private_key) {
+      throw new Error('Missing client_email or private_key in service account JSON');
+    }
+    return creds;
+  } catch (err) {
+    console.error('[sync-cms] FATAL: Invalid GOOGLE_SERVICE_ACCOUNT JSON:', err.message);
+    process.exit(1);
+  }
+}
+
+async function getAccessToken(creds) {
+  const now = Math.floor(Date.now() / 1000);
+  const header = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url');
+  const claim = Buffer.from(
+    JSON.stringify({
+      iss: creds.client_email,
+      scope: [
+        'https://www.googleapis.com/auth/spreadsheets.readonly',
+        'https://www.googleapis.com/auth/drive.readonly',
+      ].join(' '),
+      aud: 'https://oauth2.googleapis.com/token',
+      exp: now + 3600,
+      iat: now,
+    })
+  ).toString('base64url');
+
+  const signer = crypto.createSign('RSA-SHA256');
+  signer.update(`${header}.${claim}`);
+  const signature = signer.sign(creds.private_key, 'base64url');
+  const assertion = `${header}.${claim}.${signature}`;
+
+  const resp = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion,
+    }),
+  });
+  if (!resp.ok) {
+    const text = await resp.text();
+    throw new Error(`Google OAuth token exchange failed (${resp.status}): ${text}`);
+  }
+  const data = await resp.json();
+  return data.access_token;
+}
+
+// ---------------------------------------------------------------------------
+// 2. Google Sheets Reader & Two-Tier Schema Validator
+// ---------------------------------------------------------------------------
+
+function parseBool(val, defaultVal = true) {
+  if (val === undefined || val === null || String(val).trim() === '') return defaultVal;
+  return ['true', 'yes', '1', 'y'].includes(String(val).trim().toLowerCase());
+}
+
+function parseNum(val, defaultVal = 99) {
+  const n = Number(String(val ?? '').trim());
+  return Number.isFinite(n) ? n : defaultVal;
+}
+
+async function fetchSheetTab(token, spreadsheetId, tabName, requiredCols) {
+  const range = encodeURIComponent(`${tabName}!A1:Z500`);
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}`;
+  const resp = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  if (!resp.ok) {
+    const body = await resp.text();
+    throw new Error(`MAJOR: Failed to read tab "${tabName}" in workbook ${spreadsheetId} (${resp.status}): ${body}`);
+  }
+  const { values = [] } = await resp.json();
+  if (values.length === 0) {
+    throw new Error(`MAJOR: Tab "${tabName}" in workbook ${spreadsheetId} is completely empty (missing header row).`);
+  }
+
+  const headers = values[0].map((h) => String(h).trim().toLowerCase());
+  const missingCols = requiredCols.filter((col) => !headers.includes(col.toLowerCase()));
+  if (missingCols.length > 0) {
+    throw new Error(
+      `MAJOR: Tab "${tabName}" is missing required column(s): ${missingCols.join(', ')}. Found: ${headers.join(', ')}`
+    );
+  }
+
+  const rows = [];
+  for (let i = 1; i < values.length; i++) {
+    const rawRow = values[i];
+    if (!rawRow || rawRow.every((c) => String(c ?? '').trim() === '')) continue;
+    const obj = {};
+    headers.forEach((h, idx) => {
+      obj[h] = String(rawRow[idx] ?? '').trim();
+    });
+    rows.push(obj);
+  }
+  return rows;
+}
+
+function rowsToKeyValue(rows) {
+  const out = {};
+  for (const r of rows) {
+    if (!r.key) continue;
+    out[r.key] = r.value ?? '';
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// 3. Google Drive Media & PDF Sync (with Smart Guardrails)
+// ---------------------------------------------------------------------------
+
+async function driveListChildren(token, folderId) {
+  const q = encodeURIComponent(`'${folderId}' in parents and trashed = false`);
+  const fields = encodeURIComponent('files(id,name,mimeType,size)');
+  const url = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=${fields}&pageSize=200&orderBy=name`;
+  const resp = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  if (!resp.ok) {
+    throw new Error(`Drive list failed for folder ${folderId} (${resp.status})`);
+  }
+  const data = await resp.json();
+  return data.files || [];
+}
+
+async function driveDownloadBuffer(token, fileId) {
+  const url = `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`;
+  const resp = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  if (!resp.ok) throw new Error(`Drive download failed for ${fileId} (${resp.status})`);
+  return Buffer.from(await resp.arrayBuffer());
+}
+
+async function syncPhotoFolder(token, folderId, outSubdir, capKey) {
+  const { max, maxWidth } = PHOTO_CAPS[capKey] || PHOTO_CAPS.default;
+  const files = await driveListChildren(token, folderId);
+  const destDir = path.join(SYNCED_IMG_DIR, outSubdir);
+  fs.mkdirSync(destDir, { recursive: true });
+
+  const syncedPaths = [];
+  for (const f of files) {
+    if (f.mimeType === 'application/vnd.google-apps.folder') continue;
+    const ext = path.extname(f.name).toLowerCase();
+    if (!SUPPORTED_IMAGE_EXTS.has(ext)) {
+      console.warn(`[sync-cms] WARN: Skipping unsupported media "${f.name}" in ${outSubdir} (use JPG/PNG/WebP).`);
+      continue;
+    }
+    if (syncedPaths.length >= max) {
+      console.warn(`[sync-cms] WARN: Folder ${outSubdir} hit cap of ${max} images; skipping "${f.name}".`);
+      break;
+    }
+    const base = path.basename(f.name, ext).replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
+    const outName = `${base}.webp`;
+    const outPath = path.join(destDir, outName);
+    const buf = await driveDownloadBuffer(token, f.id);
+    await sharp(buf)
+      .rotate()
+      .resize({ width: maxWidth, withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toFile(outPath);
+    syncedPaths.push(`/images/synced/${outSubdir}/${outName}`);
+  }
+  return syncedPaths;
+}
+
+async function syncDriveAssets(token, rootFolderId) {
+  const top = await driveListChildren(token, rootFolderId);
+  const docsFolder = top.find((f) => f.name === 'documents');
+  const photosFolder = top.find((f) => f.name === 'photos');
+
+  const manifest = { hero: [], highlights: [], regattas: {}, athletes: {} };
+
+  if (docsFolder) {
+    fs.mkdirSync(DOCS_DIR, { recursive: true });
+    const pdfs = await driveListChildren(token, docsFolder.id);
+    for (const f of pdfs) {
+      if (!f.name.toLowerCase().endsWith('.pdf')) continue;
+      const buf = await driveDownloadBuffer(token, f.id);
+      fs.writeFileSync(path.join(DOCS_DIR, f.name), buf);
+      console.log(`[sync-cms] Synced PDF: /docs/${f.name}`);
+    }
+  }
+
+  if (photosFolder) {
+    const subFolders = await driveListChildren(token, photosFolder.id);
+    const byName = Object.fromEntries(subFolders.map((f) => [f.name.toLowerCase(), f]));
+
+    if (byName.hero) {
+      manifest.hero = await syncPhotoFolder(token, byName.hero.id, 'hero', 'hero');
+    }
+    if (byName.highlights) {
+      manifest.highlights = await syncPhotoFolder(token, byName.highlights.id, 'highlights', 'highlights');
+    }
+    if (byName.regattas) {
+      const regDirs = await driveListChildren(token, byName.regattas.id);
+      for (const dir of regDirs) {
+        if (dir.mimeType !== 'application/vnd.google-apps.folder') continue;
+        manifest.regattas[dir.name] = await syncPhotoFolder(token, dir.id, `regattas/${dir.name}`, 'regatta');
+      }
+    }
+    if (byName.athletes) {
+      const athDirs = await driveListChildren(token, byName.athletes.id);
+      for (const dir of athDirs) {
+        if (dir.mimeType !== 'application/vnd.google-apps.folder') continue;
+        manifest.athletes[dir.name] = await syncPhotoFolder(token, dir.id, `athletes/${dir.name}`, 'athlete');
+      }
+    }
+  }
+
+  fs.mkdirSync(LIVE_DATA_DIR, { recursive: true });
+  fs.writeFileSync(path.join(LIVE_DATA_DIR, 'media-manifest.json'), JSON.stringify(manifest, null, 2));
+  console.log('[sync-cms] Media sync complete.');
+}
+
+// ---------------------------------------------------------------------------
+// 4. Main Orchestrator
+// ---------------------------------------------------------------------------
+
+async function main() {
+  const creds = loadServiceAccount();
+  if (!creds) {
+    console.log('[sync-cms] No GOOGLE_SERVICE_ACCOUNT_JSON set — skipping live sync (building from src/data/seed/).');
+    return;
+  }
+
+  console.log(`[sync-cms] Authenticating as ${creds.client_email}...`);
+  const token = await getAccessToken(creds);
+  fs.mkdirSync(LIVE_DATA_DIR, { recursive: true });
+
+  // Workbook 1: Site & News
+  if (process.env.SHEET_ID_SITE_AND_NEWS) {
+    const id = process.env.SHEET_ID_SITE_AND_NEWS;
+    const cfgRows = await fetchSheetTab(token, id, 'Site_Config', ['key', 'value']);
+    const newsRows = await fetchSheetTab(token, id, 'News', ['date', 'title', 'summary']);
+    const faqRows = await fetchSheetTab(token, id, 'FAQs', ['category', 'question', 'answer']);
+    const resRows = await fetchSheetTab(token, id, 'Resources', ['category', 'title', 'url_or_doc_file']);
+    const kv = rowsToKeyValue(cfgRows);
+    kv.banner_active = parseBool(kv.banner_active, false);
+
+    fs.writeFileSync(
+      path.join(LIVE_DATA_DIR, 'site-and-news.json'),
+      JSON.stringify(
+        {
+          siteConfig: kv,
+          news: newsRows.map((r) => ({ ...r, pinned: parseBool(r.pinned, false), active: parseBool(r.active, true) })),
+          faqs: faqRows.map((r) => ({ ...r, order: parseNum(r.order), active: parseBool(r.active, true) })),
+          resources: resRows.map((r) => ({ ...r, order: parseNum(r.order), active: parseBool(r.active, true) })),
+        },
+        null,
+        2
+      )
+    );
+    console.log('[sync-cms] Synced Workbook 1: site-and-news.json');
+  }
+
+  // Workbook 2: Programs & Coaches
+  if (process.env.SHEET_ID_PROGRAMS_AND_COACHES) {
+    const id = process.env.SHEET_ID_PROGRAMS_AND_COACHES;
+    const progRows = await fetchSheetTab(token, id, 'Programs', ['slug', 'title', 'status']);
+    const tierRows = await fetchSheetTab(token, id, 'Program_Tiers', ['program_slug', 'tier_name', 'price']);
+    const cbRows = await fetchSheetTab(token, id, 'Coaches_Board', ['group', 'name', 'role']);
+    const recRows = await fetchSheetTab(token, id, 'Recruiting_Alumni', ['group', 'name', 'opt_in_confirmed']);
+
+    fs.writeFileSync(
+      path.join(LIVE_DATA_DIR, 'programs-and-coaches.json'),
+      JSON.stringify(
+        {
+          programs: progRows.map((r) => ({
+            ...r,
+            requires_school_reg: parseBool(r.requires_school_reg, false),
+            order: parseNum(r.order),
+            active: parseBool(r.active, true),
+          })),
+          programTiers: tierRows.map((r) => ({ ...r, order: parseNum(r.order), active: parseBool(r.active, true) })),
+          coachesBoard: cbRows.map((r) => ({ ...r, order: parseNum(r.order), active: parseBool(r.active, true) })),
+          recruitingAlumni: recRows.map((r) => ({
+            ...r,
+            opt_in_confirmed: parseBool(r.opt_in_confirmed, false),
+            active: parseBool(r.active, true),
+          })),
+        },
+        null,
+        2
+      )
+    );
+    console.log('[sync-cms] Synced Workbook 2: programs-and-coaches.json');
+  }
+
+  // Workbook 3: Regattas & Results
+  if (process.env.SHEET_ID_REGATTAS_AND_RESULTS) {
+    const id = process.env.SHEET_ID_REGATTAS_AND_RESULTS;
+    const regRows = await fetchSheetTab(token, id, 'Regattas', ['slug', 'start_date', 'name', 'status']);
+    const mfcRows = await fetchSheetTab(token, id, 'Mohawk_Fall_Classic', ['key', 'value']);
+    const medRows = await fetchSheetTab(token, id, 'Medalists', ['year', 'regatta_name', 'event_boat', 'medal']);
+
+    fs.writeFileSync(
+      path.join(LIVE_DATA_DIR, 'regattas-and-results.json'),
+      JSON.stringify(
+        {
+          regattas: regRows.map((r) => ({
+            ...r,
+            volunteers_needed: parseBool(r.volunteers_needed, false),
+            active: parseBool(r.active, true),
+          })),
+          mohawkFallClassic: rowsToKeyValue(mfcRows),
+          medalists: medRows.map((r) => ({ ...r, active: parseBool(r.active, true) })),
+        },
+        null,
+        2
+      )
+    );
+    console.log('[sync-cms] Synced Workbook 3: regattas-and-results.json');
+  }
+
+  // Workbook 4: Sponsors & Support
+  if (process.env.SHEET_ID_SPONSORS_AND_SUPPORT) {
+    const id = process.env.SHEET_ID_SPONSORS_AND_SUPPORT;
+    const spRows = await fetchSheetTab(token, id, 'Sponsors', ['name', 'tier', 'impact_note']);
+    const frRows = await fetchSheetTab(token, id, 'Fundraising_Events', ['name', 'description']);
+
+    fs.writeFileSync(
+      path.join(LIVE_DATA_DIR, 'sponsors-and-support.json'),
+      JSON.stringify(
+        {
+          sponsors: spRows.map((r) => ({ ...r, order: parseNum(r.order), active: parseBool(r.active, true) })),
+          fundraisingEvents: frRows.map((r) => ({ ...r, active: parseBool(r.active, true) })),
+        },
+        null,
+        2
+      )
+    );
+    console.log('[sync-cms] Synced Workbook 4: sponsors-and-support.json');
+  }
+
+  // Drive Assets (PDFs + Photos)
+  if (process.env.DRIVE_ROOT_FOLDER_ID) {
+    await syncDriveAssets(token, process.env.DRIVE_ROOT_FOLDER_ID);
+  }
+
+  console.log('[sync-cms] All live CMS sync tasks completed successfully.');
+}
+
+main().catch((err) => {
+  console.error('[sync-cms] BUILD ABORTED — Keeping last known good site live on Cloudflare Pages.');
+  console.error(err.message || err);
+  process.exit(1);
+});
