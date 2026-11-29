@@ -17,6 +17,7 @@ A running collection of ideas, UX patterns, and content features pulled from pee
 9. **Top Announcement Ticker / Priority Bar** *(Saratoga Rowing)* — Sheet-driven rotating or stacked alerts right at the top for time-sensitive items (*Fall Registration Open*, *Donate to Marathon Row*, *Regatta Livestream / Results*).
 10. **3-Audience Regatta Hub Layout** *(Saratoga Rowing)* — Structure BHROW's **Mohawk Fall Classic (`/regatta`)** into 3 clear sections: **Competitors & Coaches** (Course Map, Trailer Parking, Rules, Schedule/Rowtown Results), **Spectators & Families** (Directions to Freedom Park / Jumpin' Jacks, Parking, Food Tents), and **Volunteers**.
 11. **Minimalist Editorial Hero + Social/Photo Feed** *(Saratoga Rowing)* — Clean 4–5 item top nav, high-impact full-bleed hero photography with a single primary CTA (*Get Started*), and a visual photo strip / `@ROWBHRA` Instagram showcase.
+12. **Low-Friction "Latest & Greatest" Bulletin + Medalists / Merch / Volunteer Shortcuts** *(Shaker Crew)* — A scannable 4–5 item homepage bulletin list (driven by a Sheet tab so any volunteer can post an update in 15 seconds), a **Medalists / Race Highlights** pride section, and direct links to **Team Merch** and **Volunteer Sign-Up**.
 
 ---
 
@@ -71,3 +72,15 @@ A running collection of ideas, UX patterns, and content features pulled from pee
     *(Directly applicable to BHROW's **Mohawk Fall Classic Regatta** page!)*
   - **Visual social proof ("This is Saratoga Rowing."):** Embedded Instagram photo feed keeps the homepage feeling alive and current without manual web edits.
 - **What to Skip:** Splitting into 3 separate subdomains (`club.`, `regatta.`, `arion.`) — BHROW is better served by one unified, fast site with clean sub-routes (`/programs`, `/regatta`, `/resources`).
+
+---
+
+## 5. Shaker Crew
+- **URL:** `https://shakercrew.org/`
+- **Platform:** WordPress (Neve theme)
+- **What Works Well:**
+  - **"Latest & Greatest" Homepage Bulletin:** A super scannable, low-maintenance list of current updates with direct jump links (*Winter Registration*, *Active Fundraiser*, *New Events*, *New Merch*). Ideal for a Google Sheet `Announcements` tab that a volunteer can update in seconds.
+  - **"Medalists" Pride Page:** Dedicated spot under About Us celebrating regatta medalists & podium finishes — great morale boost for youth athletes and social proof for families.
+  - **First-class Volunteer, Merch, & Fundraisers links:** Puts family volunteering, team spirit wear (`Merch!`), and active fundraisers (`Sponsors & Fundraisers`) front and center in the menu.
+  - **Community Moment Spotlight:** Highlights fun team stories/photos right on the homepage (e.g., greeting the *USS Marinette* during Sail 250).
+- **What to Skip:** Overcrowded 10+ item top nav bar and basic WordPress blog styling — better to group Volunteer/Merch/FAQs/Links cleanly under a **Parents & Resources** dropdown + homepage quick-action strip.
