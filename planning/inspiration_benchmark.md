@@ -21,6 +21,7 @@ A running collection of ideas, UX patterns, and content features pulled from pee
 13. **Collegiate Athletics Polish: Next-Regatta Countdown + Upcoming/Results Toggle** *(Union College Athletics)* — A lightweight countdown to the next regatta on the schedule and a compact tabbed **Upcoming / Results** widget powered directly by our `Regattas` Sheet tab, bringing Division-level athletic energy to BHROW's maroon & gold brand.
 14. **CrewLAB Official Partner & Member Portal Integration** *(CrewLAB)* — Use exact **`CrewLAB`** branding throughout: a subtle **"Member Login"** header button, **"Powered by CrewLAB"** trust badge on registration flows & footer, featured **Official Technology Partner** card in Sponsors, and clear Parent Hub onboarding explaining CrewLAB handles registration, dues, SafeSport messaging, and lineups.
 15. **"By the Numbers" Legacy Stat Bar + Horizontal Regatta Scoreboard Strip** *(Princeton Rowing)* — A bold 4-metric club impact bar (`Est. 1993` | `100+ Rowers` | `12 Miles of Mohawk River` | `4,500 sq ft Indoor Facility`) and an editorial race-recap story grid with alumni/tradition highlights.
+16. **Facilities Showcase Band + "Download CrewLAB App" & Visiting Team Guide** *(Dartmouth Rowing)* — A full-bleed boathouse & indoor gym spotlight section, a **"Download CrewLAB App"** utility link in Quick Links, and a dedicated **Visiting Team Guide** & **How to Give / Sponsorship Opportunities** breakdown.
 
 ---
 
@@ -128,3 +129,15 @@ A running collection of ideas, UX patterns, and content features pulled from pee
   - **Tradition & Alumni Elevation:** Highlights Olympians, championship history, and "Why [Club]?" storytelling right alongside recruiting/joining info.
   - **"This Is [Club] Rowing" Video Feature:** Optional embedded YouTube/Drive highlight reel on the About or Home page.
 - **What to Skip:** Heavy ad slots (`Skip Ad`), multi-sport mega-navs, and podcast embeds.
+
+---
+
+## 9. Dartmouth College Athletics — Women's Rowing
+- **URL:** `https://dartmouthsports.com/sports/womens-rowing`
+- **Platform:** Sidearm Sports (Ivy League / Division I Athletics)
+- **What Works Well:**
+  - **Dedicated Boathouse / Facilities Visual Band:** Full-width photo slideshow highlighting the boathouse (`Friends of Dartmouth Rowing Boathouse`) — great inspiration for showcasing BHRA's Mohawk River boathouse + 4,500 sq ft Patrick C. Breslin Strength Training Facility.
+  - **"Download Mobile App" in Quick Links:** Right next to `Donate Now`, `Shop Gear`, and `Newsletter Signup` — great spot on BHROW for a **"Download CrewLAB App"** shortcut for parents & athletes.
+  - **"Visiting Team Guide" & Structured Giving Options:** Clean separation of **Sponsorship Opportunities**, **Capital Projects**, **Endowments/Scholarships**, and **How to Give** (maps directly to BHROW's Mohawk Fall Classic visiting teams + Marathon Row / Judson Lee Rudgers Scholarship / dock & equipment funds).
+  - **Personality-Driven Video Clips:** Fun behind-the-scenes features (*"Mic'd Up"*, race recaps) that humanize the team.
+- **What to Skip:** Same Sidearm ad-tech/multi-sport overhead as Princeton/Union.
