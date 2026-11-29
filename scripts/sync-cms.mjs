@@ -42,11 +42,16 @@ function loadServiceAccount() {
   const b64 = process.env.GOOGLE_SERVICE_ACCOUNT_B64?.trim();
   if (!raw && !b64) return null;
   try {
-    const jsonStr = raw || Buffer.from(b64, 'base64').toString('utf8');
+    let jsonStr = raw || Buffer.from(b64, 'base64').toString('utf8');
+    if (raw && !raw.startsWith('{')) {
+      const decoded = Buffer.from(raw, 'base64').toString('utf8').trim();
+      if (decoded.startsWith('{')) jsonStr = decoded;
+    }
     const creds = JSON.parse(jsonStr);
     if (!creds.client_email || !creds.private_key) {
       throw new Error('Missing client_email or private_key in service account JSON');
     }
+    creds.private_key = creds.private_key.replace(/\\n/g, '\n');
     return creds;
   } catch (err) {
     console.error('[sync-cms] FATAL: Invalid GOOGLE_SERVICE_ACCOUNT JSON:', err.message);
