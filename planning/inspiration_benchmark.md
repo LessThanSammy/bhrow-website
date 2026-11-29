@@ -19,6 +19,7 @@ A running collection of ideas, UX patterns, and content features pulled from pee
 11. **Minimalist Editorial Hero + Social/Photo Feed** *(Saratoga Rowing)* — Clean 4–5 item top nav, high-impact full-bleed hero photography with a single primary CTA (*Get Started*), and a visual photo strip / `@ROWBHRA` Instagram showcase.
 12. **Low-Friction "Latest & Greatest" Bulletin + Medalists / Merch / Volunteer Shortcuts** *(Shaker Crew)* — A scannable 4–5 item homepage bulletin list (driven by a Sheet tab so any volunteer can post an update in 15 seconds), a **Medalists / Race Highlights** pride section, and direct links to **Team Merch** and **Volunteer Sign-Up**.
 13. **Collegiate Athletics Polish: Next-Regatta Countdown + Upcoming/Results Toggle** *(Union College Athletics)* — A lightweight countdown to the next regatta on the schedule and a compact tabbed **Upcoming / Results** widget powered directly by our `Regattas` Sheet tab, bringing Division-level athletic energy to BHROW's maroon & gold brand.
+14. **CrewLAB Official Partner & Member Portal Integration** *(CrewLAB)* — Use exact **`CrewLAB`** branding throughout: a subtle **"Member Login"** header button, **"Powered by CrewLAB"** trust badge on registration flows & footer, featured **Official Technology Partner** card in Sponsors, and clear Parent Hub onboarding explaining CrewLAB handles registration, dues, SafeSport messaging, and lineups.
 
 ---
 
@@ -97,3 +98,19 @@ A running collection of ideas, UX patterns, and content features pulled from pee
   - **Dedicated Media Band:** Clean `Headlines` + `Gallery` + `Videos` + `Social Media` cadence gives the program a serious, high-energy collegiate athletic feel.
   - **Maroon / Garnet Athletic Identity:** Great tonal reference for pairing BHRA's Spartan Maroon (`#551825`) and Gold (`#FFC72C`) with crisp white surfaces and bold athletic typography.
 - **What to Skip:** Heavy multi-sport Sidearm mega-menus, cookie/ad-blocker overlays, and third-party ad scripts — keep BHROW blazing fast, zero-tracker, and focused on rowing.
+
+---
+
+## 7. CrewLAB (Official Partner & Platform)
+- **URL:** `https://www.crewlab.io/`
+- **Relationship:** BHRA's club operations, registration, billing, SafeSport communication, and performance platform partner (~2.5-year commitment; pseudo-sponsor).
+- **Brand & Integration Takeaways for BHROW:**
+  - **Exact Spelling:** Always style as **`CrewLAB`** (capital `LAB`), not "Crew Lab" or "CrewLab".
+  - **Natural Partner / Sponsor Recognition:**
+    - Subtle **"Powered by CrewLAB"** pill/badge in the hero/footer and registration checklist steps.
+    - Featured **Official Club Platform Partner** card in BHROW's **Sponsors & Partners** showcase (*"Powering BHRA registrations, SafeSport-compliant communication, boat lineups, and athlete training"*).
+  - **Clear Member Handoff:**
+    - Top-right utility button: **`Member Login`** → links directly to BHRA's CrewLAB login/portal.
+    - Clear program CTAs: **`Register on CrewLAB →`** so parents know why they're leaving `bhrow.com` for registration & payment.
+    - Update FAQs & Parent Hub to explain CrewLAB replaces legacy TeamSnap & WordPress blog for dues, schedules, attendance, and coach messaging.
+  - **Design Inspiration:** Crisp modern card layout, generous whitespace, clean testimonial callouts, and high-trust visual hierarchy.
