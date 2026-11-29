@@ -22,6 +22,7 @@ A running collection of ideas, UX patterns, and content features pulled from pee
 14. **CrewLAB Official Partner & Member Portal Integration** *(CrewLAB)* — Use exact **`CrewLAB`** branding throughout: a subtle **"Member Login"** header button, **"Powered by CrewLAB"** trust badge on registration flows & footer, featured **Official Technology Partner** card in Sponsors, and clear Parent Hub onboarding explaining CrewLAB handles registration, dues, SafeSport messaging, and lineups.
 15. **"By the Numbers" Legacy Stat Bar + Horizontal Regatta Scoreboard Strip** *(Princeton Rowing)* — A bold 4-metric club impact bar (`Est. 1993` | `100+ Rowers` | `12 Miles of Mohawk River` | `4,500 sq ft Indoor Facility`) and an editorial race-recap story grid with alumni/tradition highlights.
 16. **Facilities Showcase Band + "Download CrewLAB App" & Visiting Team Guide** *(Dartmouth Rowing)* — A full-bleed boathouse & indoor gym spotlight section, a **"Download CrewLAB App"** utility link in Quick Links, and a dedicated **Visiting Team Guide** & **How to Give / Sponsorship Opportunities** breakdown.
+17. **"Why BHROW?" / Rower Perspectives + "Know Before You Go" Regatta Guide** *(Harvard Rowing)* — Pair a **"Novice / Why BHROW?"** beginner pitch with real athlete/parent quotes (*First-Year & Senior Perspectives*) and a crisp **"Know Before You Go"** regatta-day checklist.
 
 ---
 
@@ -141,3 +142,15 @@ A running collection of ideas, UX patterns, and content features pulled from pee
   - **"Visiting Team Guide" & Structured Giving Options:** Clean separation of **Sponsorship Opportunities**, **Capital Projects**, **Endowments/Scholarships**, and **How to Give** (maps directly to BHROW's Mohawk Fall Classic visiting teams + Marathon Row / Judson Lee Rudgers Scholarship / dock & equipment funds).
   - **Personality-Driven Video Clips:** Fun behind-the-scenes features (*"Mic'd Up"*, race recaps) that humanize the team.
 - **What to Skip:** Same Sidearm ad-tech/multi-sport overhead as Princeton/Union.
+
+---
+
+## 10. Harvard University Athletics — Women's Lightweight Rowing
+- **URL:** `https://gocrimson.com/sports/womens-lightweight-rowing`
+- **Platform:** Sidearm Sports (Ivy League / Division I Athletics)
+- **What Works Well:**
+  - **"Countdown to Next Regatta" Widget:** Explicitly labeled live countdown (`d / h / m`) to the next race on the calendar.
+  - **"Novice" + "Why [Club]?" + "First-Year / Senior Perspectives":** Directly speaks to brand-new athletes who have never rowed before, backed by authentic rower quotes — huge conversion driver for middle/high school Learn-to-Row and Novice recruiting.
+  - **"Know Before You Go" & "Parents Central":** Clear, welcoming labels for regatta-day logistics (parking, directions, what to bring, spectating) and parent resources.
+  - **Crimson/Maroon + Clean White Editorial Aesthetic:** Strong visual benchmark for pairing BHRA's Spartan Maroon (`#551825`) + Athletic Gold (`#FFC72C`) with crisp white cards, bold condensed regatta scoreboard strips, and seasonal recap galleries.
+- **What to Skip:** Heavy Sidearm ad-blocker modals, cookie walls, and multi-sport navigation bloat.
