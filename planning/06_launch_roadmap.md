@@ -13,10 +13,12 @@ These administrative items can happen in parallel while we build the site agains
 
 | Item | Owner | Status | Notes |
 | :--- | :--- | :--- | :--- |
-| **`bhrow.com` Domain Registrar Access** | Club Board / Webmaster | ⏳ To Identify | Locate registrar login & verify current **MX/SPF/DKIM** records so `info@`, `president@`, `treasurer@`, `masters@bhrow.com` email is untouched during DNS cutover. |
+| **`bhrow.com` Domain Registrar & Email MX Check (CRITICAL)** | Club President / Webmaster | ⏳ Awaiting President Confirmation | **Do not forget!** Confirm `@bhrow.com` email runs on Google Workspace (not legacy WordPress host) and snapshot all DNS/MX/SPF/DKIM records *before* touching nameservers at M6. |
+| **Venmo Charity Profile & 501(c)(3) Receipt Review** | Treasurer / Webmaster | ⏳ Review with Treasurer | Verify whether BHRA's Venmo is an official Venmo Charity Profile, grab official handle + QR code, and confirm tax receipt wording on `/support`. |
 | **Club Google Cloud `webmaster` Account** | Club Admin / Webmaster | 🔄 In Progress | Club already has Google Cloud; once `webmaster` account is active, create the free read-only **Google Service Account** for build-time Sheets & Drive sync. |
-| **Free Cloudflare Account** | Webmaster | ⏳ To Create | Free tier (`dash.cloudflare.com`) — connect `LessThanSammy/bhrow-website` for automatic deploys, preview URLs, and Deploy Hook. *(Step-by-step guide will be provided at M4.)* |
+| **Free Cloudflare Account + Web Analytics** | Webmaster | ⏳ To Create | Free tier (`dash.cloudflare.com`) — connect `LessThanSammy/bhrow-website` for automatic deploys, preview URLs, Deploy Hook, and **Cloudflare Web Analytics**. *(Step-by-step guide will be provided at M4.)* |
 | **BHRA Public Website Google Calendar** | Club President | ⏳ Requested | Dedicated public read-only calendar for `/rowers/schedule` (keeps internal board/coach calendars private). |
+| **Spring 4-Step Checklist Details** | Coaches / Webmaster | ⏳ Confirm Link | Verify BH-BL Online School Registration URL (FamilyID/ArbiterSports) for Step 1 of `/programs/spring` (4 steps: BH-BL School Reg → CrewLAB → USRowing `XA7BH` → Medical PDF). |
 
 ---
 

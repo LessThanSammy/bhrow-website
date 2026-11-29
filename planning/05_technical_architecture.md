@@ -15,7 +15,8 @@
 | **Source Control** | **GitHub (`LessThanSammy/bhrow-website`)** | Clean code ownership for technical maintainers + Antigravity AI coding workflow. |
 | **CMS & Media Auth** | **Read-Only Google Service Account** | Free, stored as an encrypted secret in Cloudflare Pages / GitHub Actions. Share `Antigravity/bhrow-website/` with the service account email (`Viewer` role) — no public "Anyone with link" sharing required. |
 | **Contact Form Backend** | **Google Apps Script Web App** | \$0/month serverless endpoint: validates honeypot, emails `info@bhrow.com`, logs submission to a Sheet tab. |
-| **Instagram Feed** | **Behold.so (Free Tier) + Graceful Fallback** | Auto-displays `@ROWBHRA` posts on the homepage without managing expiring Meta Graph API tokens. |
+| **Instagram Feed** | **Behold.so (Free Tier) + Drive Fallback** | Auto-displays `@ROWBHRA` posts on the homepage; automatically falls back to `photos/highlights/` strip if widget auth ever fails. |
+| **Analytics** | **Cloudflare Web Analytics** | \$0/month, zero cookies (no cookie-consent banner required), built into Cloudflare Pages — directly tracks our Phase 1 traffic growth goal. |
 
 ---
 
@@ -36,9 +37,13 @@ flowchart LR
     Build --> CF["Cloudflare Pages (bhrow.com)"]
 ```
 
-### Resilience & Safety Rules
-1. **Schema Validation:** `sync-cms.mjs` trims whitespace, normalizes booleans (`TRUE`/`yes`/`1`), and validates required columns. If a volunteer leaves a cell blank, it degrades gracefully instead of breaking the build.
-2. **Image Processing:** Large camera/iPhone uploads (JPG/PNG/HEIC) from `photos/hero/`, `photos/regattas/<slug>/`, `photos/coaches/`, `photos/boathouse/`, and `photos/sponsors/` are downloaded at build time and resized/compressed into responsive WebP/AVIF via Astro's image pipeline.
+### Resilience & Safety Rules (Stress-Tested)
+1. **Two-Tier Schema Validation (Zero Broken Live Pages):**
+   - *Minor issues* (blank optional cells, `"TBD"` dates, extra spaces): normalized/skipped cleanly with a build log warning.
+   - *Major issues* (missing required tab, deleted/renamed required column header, unreachable workbook): **`sync-cms.mjs` aborts the build cleanly** with a clear error so Cloudflare Pages keeps the **last known good site live** with zero downtime.
+2. **Smart Photo Build Guardrails:**
+   - **Folder caps:** Max **5** Hero photos (`photos/hero/`), max **16** photos per regatta gallery (`photos/regattas/<slug>/`), max **6** per athlete bio (`photos/athletes/<slug>/`).
+   - **Auto-resize & format safety:** Supported images (`.jpg`, `.jpeg`, `.png`, `.webp`) are resized to max **1600px** width and converted to WebP/AVIF at build time. Unsupported uploads (`.heic`, `.mov`, `.mp4`, giant raw files) are **cleanly skipped with a clear log warning** so a volunteer upload can never crash or bloat the build.
 3. **Local Dev Mode:** Repo includes clean seed/cached JSON data (`src/data/seed/`) so developers and Antigravity can run `npm run dev` and `npm run build` locally even without live Google credentials.
 4. **Clean Portability:** All 4 Google Sheet IDs and the root Google Drive Folder ID live in one small environment config (`.env` / Cloudflare Pages env vars). Moving from `Antigravity/bhrow-website/` to BHRA's official club Google Drive later only requires sharing the moved folder with the service account and updating 5 IDs.
 
