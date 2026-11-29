@@ -26,7 +26,7 @@ const slugify = (text: string) =>
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold uppercase tracking-wider text-white/70">
         <a href="/rowers" class="hover:text-white hover:underline">Rowers &amp; Families</a>
-        <span class="mx-2 text-white/40">/</span>
+        <span class="mx-2 text-white/40" aria-hidden="true">/</span>
         <span class="text-gold-400">FAQs</span>
       </nav>
       <div class="max-w-3xl">
@@ -38,11 +38,11 @@ const slugify = (text: string) =>
         </p>
 
         <!-- Category Jump Pills -->
-        <div class="mt-7 flex flex-wrap gap-2">
+        <div class="mt-7 flex flex-wrap gap-2.5">
           {categories.map((category) => (
             <a
               href={`#${slugify(category)}`}
-              class="rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white/20"
+              class="inline-flex min-h-[44px] items-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white/20"
             >
               {category}
             </a>
@@ -63,8 +63,7 @@ const slugify = (text: string) =>
           return (
             <div id={anchorId} class="scroll-mt-24">
               <div class="border-b border-border pb-3">
-                <p class="eyebrow text-maroon-700">Topic</p>
-                <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900">
+                <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900">
                   {category}
                 </h2>
               </div>
@@ -72,7 +71,7 @@ const slugify = (text: string) =>
               <div class="mt-5 space-y-3">
                 {items.map((faq) => (
                   <details class="group rounded-xl border border-border bg-white shadow-xs transition-colors open:border-maroon-900/35">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-bold text-ink-900 transition-colors hover:text-maroon-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-bold text-ink-900 transition-colors hover:text-maroon-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon-700 sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">
                       <span>{faq.question}</span>
                       <span
                         class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-maroon-900 transition-transform duration-200 group-open:rotate-180 group-open:bg-maroon-100"
@@ -106,8 +105,7 @@ const slugify = (text: string) =>
       <div class="rounded-2xl bg-maroon-900 p-8 text-white shadow-sm sm:p-10">
         <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div class="max-w-xl">
-            <p class="eyebrow text-gold-400">We’re Happy to Help</p>
-            <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-white sm:text-4xl">
+            <h2 class="font-display text-3xl font-extrabold uppercase text-white sm:text-4xl">
               Still Have a Question?
             </h2>
             <p class="mt-2 text-sm leading-relaxed text-white/85 sm:text-base">
@@ -116,7 +114,7 @@ const slugify = (text: string) =>
           </div>
           <div class="flex flex-wrap gap-3 shrink-0">
             <a href="/contact" class="btn-on-dark">
-              Contact Us →
+              Contact Us <span aria-hidden="true">→</span>
             </a>
             <a
               href="/docs/bhra-handbook.pdf"

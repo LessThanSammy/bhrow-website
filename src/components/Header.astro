@@ -4,102 +4,163 @@ import { getSiteAndNews } from '../lib/cms';
 const { siteConfig } = getSiteAndNews();
 const currentPath = Astro.url.pathname;
 
+// 5 top-level nav items + Join / Register CTA (Contact lives under About & Footer)
 const navItems = [
   {
+    id: 'programs',
     label: 'Programs',
     href: '/programs',
-    children: [
-      { label: 'All Programs Overview', href: '/programs' },
-      { label: 'Learn to Row (Beginners)', href: '/programs/learn-to-row' },
-      { label: 'Spring Scholastic Sprint', href: '/programs/spring' },
-      { label: 'Fall Youth Club Racing', href: '/programs/fall' },
-      { label: 'Winter Indoor Training', href: '/programs/winter' },
-      { label: 'Summer Returning & Competitive', href: '/programs/summer' },
-      { label: 'Adult / Masters Rowing', href: '/programs/adult' },
+    groups: [
+      {
+        heading: 'Start Here',
+        links: [
+          { label: 'All Programs Overview', href: '/programs' },
+          { label: 'Learn to Row (Beginners)', href: '/programs/learn-to-row' },
+        ],
+      },
+      {
+        heading: 'Youth Seasons (Grades 7–12)',
+        links: [
+          { label: 'Spring Scholastic Sprint (BH-BL)', href: '/programs/spring' },
+          { label: 'Fall Youth Club Racing', href: '/programs/fall' },
+          { label: 'Winter Indoor Training', href: '/programs/winter' },
+          { label: 'Summer Returning & Competitive', href: '/programs/summer' },
+        ],
+      },
+      {
+        heading: 'Adults (18+)',
+        links: [{ label: 'Adult / Masters Rowing', href: '/programs/adult' }],
+      },
     ],
   },
-  { label: 'Regatta', href: '/regatta' },
+  { id: 'regatta', label: 'Regatta', href: '/regatta' },
   {
+    id: 'rowers',
     label: 'Rowers & Families',
     href: '/rowers',
-    children: [
-      { label: 'Rowers & Families Hub', href: '/rowers' },
-      { label: 'Regatta Schedule & Results', href: '/rowers/schedule' },
-      { label: 'FAQs', href: '/rowers/faqs' },
-      { label: 'College Recruiting & Upperclassmen', href: '/rowers/recruiting' },
+    groups: [
+      {
+        heading: 'Team Hub',
+        links: [
+          { label: 'Rowers & Families Hub', href: '/rowers' },
+          { label: 'Regatta Schedule & Results', href: '/rowers/schedule' },
+          { label: 'FAQs', href: '/rowers/faqs' },
+          { label: 'College Recruiting & Bios', href: '/rowers/recruiting' },
+        ],
+      },
     ],
   },
   {
+    id: 'about',
     label: 'About',
     href: '/about',
-    children: [
-      { label: 'About & Boathouse', href: '/about' },
-      { label: 'Coaches & Board', href: '/about/coaches' },
-      { label: 'History & 30th Anniversary', href: '/about/history' },
-      { label: 'Alumni & Medalists', href: '/about/alumni' },
+    groups: [
+      {
+        heading: 'Burnt Hills Rowing',
+        links: [
+          { label: 'Boathouse & River Conditions', href: '/about' },
+          { label: 'Coaches & Board', href: '/about/coaches' },
+          { label: 'History & 30th Anniversary', href: '/about/history' },
+          { label: 'Alumni & Medalists', href: '/about/alumni' },
+          { label: 'Contact Us', href: '/contact' },
+        ],
+      },
     ],
   },
-  { label: 'Support', href: '/support' },
-  { label: 'Contact', href: '/contact' },
+  { id: 'support', label: 'Support', href: '/support' },
 ];
 
 const isActive = (href: string) =>
-  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(href + '/');
+  href === '/'
+    ? currentPath === '/'
+    : currentPath === href || currentPath.startsWith(href + '/') || (href === '/about' && currentPath.startsWith('/contact'));
 ---
 
 <header class="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur-md">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
     <!-- Brand -->
-    <a href="/" class="flex items-center gap-3 group" aria-label="Burnt Hills Rowing Association Home">
+    <a href="/" class="group flex items-center gap-3 py-0.5" aria-label="Burnt Hills Rowing Association Home">
       <img
-        src="/images/bhra-crest.png"
+        src="/images/bhra-crest.webp"
         alt="BHRA Spartan Crest"
-        class="h-11 w-11 object-contain transition-transform group-hover:scale-105"
+        width="44"
+        height="35"
+        class="h-10 w-auto object-contain transition-transform group-hover:scale-105"
       />
       <div class="leading-none">
         <span class="block font-display text-xl font-extrabold uppercase tracking-wide text-maroon-900 sm:text-2xl">
           Burnt Hills Rowing
         </span>
-        <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-600">
+        <span class="mt-0.5 block text-xs font-semibold uppercase tracking-[0.14em] text-ink-600">
           Est. {siteConfig.stat_founded} · Mohawk River
         </span>
       </div>
     </a>
 
-    <!-- Desktop Nav -->
+    <!-- Desktop Nav (5 items + CTA, full keyboard & focus-within accessible dropdowns) -->
     <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary Navigation">
       {
         navItems.map((item) =>
-          item.children ? (
-            <div class="group relative">
-              <a
-                href={item.href}
-                class:list={[
-                  'inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-semibold transition-colors',
-                  isActive(item.href)
-                    ? 'text-maroon-900 bg-maroon-50'
-                    : 'text-ink-900 hover:bg-surface hover:text-maroon-900',
-                ]}
+          item.groups ? (
+            <div class="group relative" data-dropdown>
+              <div class="flex items-center">
+                <a
+                  href={item.href}
+                  class:list={[
+                    'rounded-l-md px-3 py-2 text-sm font-semibold transition-colors',
+                    isActive(item.href)
+                      ? 'bg-maroon-50 text-maroon-900'
+                      : 'text-ink-900 hover:bg-surface hover:text-maroon-900',
+                  ]}
+                >
+                  {item.label}
+                </a>
+                <button
+                  type="button"
+                  data-dropdown-trigger
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  aria-label={`Toggle ${item.label} menu`}
+                  class:list={[
+                    'inline-flex h-9 w-7 items-center justify-center rounded-r-md transition-colors',
+                    isActive(item.href)
+                      ? 'bg-maroon-50 text-maroon-900'
+                      : 'text-ink-700 hover:bg-surface hover:text-maroon-900',
+                  ]}
+                >
+                  <svg class="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                  </svg>
+                </button>
+              </div>
+              <div
+                data-dropdown-panel
+                class="invisible pointer-events-none absolute left-0 top-full z-50 w-72 pt-1.5 opacity-0 transition-all duration-150 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100"
               >
-                {item.label}
-                <svg class="h-3.5 w-3.5 opacity-60 transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                </svg>
-              </a>
-              <div class="invisible absolute left-0 top-full z-50 w-64 pt-1 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100">
-                <div class="rounded-lg border border-border bg-white p-1.5 shadow-xl">
-                  {item.children.map((child) => (
-                    <a
-                      href={child.href}
-                      class:list={[
-                        'block rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                        currentPath === child.href
-                          ? 'bg-maroon-50 font-semibold text-maroon-900'
-                          : 'text-ink-700 hover:bg-surface hover:text-maroon-900',
-                      ]}
-                    >
-                      {child.label}
-                    </a>
+                <div class="space-y-3 rounded-lg border border-border bg-white p-3 shadow-xl">
+                  {item.groups.map((grp) => (
+                    <div>
+                      {item.groups.length > 1 && (
+                        <p class="px-2.5 pb-1 text-xs font-bold uppercase tracking-wider text-ink-600">
+                          {grp.heading}
+                        </p>
+                      )}
+                      <div class="space-y-0.5">
+                        {grp.links.map((child) => (
+                          <a
+                            href={child.href}
+                            class:list={[
+                              'block rounded-md px-2.5 py-2 text-sm font-medium transition-colors',
+                              currentPath === child.href
+                                ? 'bg-maroon-50 font-semibold text-maroon-900'
+                                : 'text-ink-700 hover:bg-surface hover:text-maroon-900',
+                            ]}
+                          >
+                            {child.label}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -110,7 +171,7 @@ const isActive = (href: string) =>
               class:list={[
                 'rounded-md px-3 py-2 text-sm font-semibold transition-colors',
                 isActive(item.href)
-                  ? 'text-maroon-900 bg-maroon-50'
+                  ? 'bg-maroon-50 text-maroon-900'
                   : 'text-ink-900 hover:bg-surface hover:text-maroon-900',
               ]}
             >
@@ -133,61 +194,136 @@ const isActive = (href: string) =>
       aria-expanded="false"
       aria-label="Toggle navigation menu"
     >
-      <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
       </svg>
-      <svg id="menu-icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <svg id="menu-icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>
   </div>
 
-  <!-- Mobile Drawer -->
-  <div id="mobile-menu" class="hidden border-t border-border bg-white px-4 pb-6 pt-3 lg:hidden">
-    <nav class="space-y-1" aria-label="Mobile Navigation">
+  <!-- Scrollable Accordion Mobile Drawer (Join/Register pinned at top) -->
+  <div
+    id="mobile-menu"
+    class="hidden max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-border bg-white px-4 pb-6 pt-4 shadow-lg lg:hidden"
+  >
+    <div class="mb-4">
+      <a href="/programs" class="btn-primary w-full">
+        Join / Register
+      </a>
+    </div>
+
+    <nav class="divide-y divide-border/70" aria-label="Mobile Navigation">
       {
-        navItems.map((item) => (
-          <div class="border-b border-border/60 py-1.5 last:border-b-0">
+        navItems.map((item) =>
+          item.groups ? (
+            <details class="group py-1">
+              <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between rounded-md px-3 py-2 text-base font-bold text-maroon-900 hover:bg-surface [&::-webkit-details-marker]:hidden">
+                <span>{item.label}</span>
+                <svg class="h-4 w-4 text-ink-600 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </summary>
+              <div class="space-y-3 pb-3 pl-3 pr-1 pt-1">
+                {item.groups.map((grp) => (
+                  <div>
+                    {item.groups.length > 1 && (
+                      <p class="px-3 pb-1 text-xs font-bold uppercase tracking-wider text-ink-600">
+                        {grp.heading}
+                      </p>
+                    )}
+                    <div class="space-y-0.5">
+                      {grp.links.map((child) => (
+                        <a
+                          href={child.href}
+                          class="flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-ink-700 hover:bg-surface hover:text-maroon-900"
+                        >
+                          {child.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </details>
+          ) : (
             <a
               href={item.href}
-              class="block rounded-md px-3 py-2.5 text-base font-bold text-maroon-900 hover:bg-surface"
+              class="flex min-h-[44px] items-center rounded-md px-3 py-2.5 text-base font-bold text-maroon-900 hover:bg-surface"
             >
               {item.label}
             </a>
-            {item.children && (
-              <div class="ml-3 mt-0.5 space-y-0.5 border-l-2 border-maroon-100 pl-3">
-                {item.children.map((child) => (
-                  <a
-                    href={child.href}
-                    class="block rounded-md px-2.5 py-2 text-sm font-medium text-ink-700 hover:bg-surface hover:text-maroon-900"
-                  >
-                    {child.label}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-        ))
+          )
+        )
       }
-      <div class="pt-4">
-        <a href="/programs" class="btn-primary w-full">
-          Join / Register
-        </a>
-      </div>
     </nav>
   </div>
 </header>
 
 <script>
+  // Mobile Drawer: toggle, Escape close, outside-click close, focus restoration
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   const openIcon = document.getElementById('menu-icon-open');
   const closeIcon = document.getElementById('menu-icon-close');
 
+  const setMobileOpen = (open: boolean, restoreFocus = false) => {
+    mobileMenu?.classList.toggle('hidden', !open);
+    toggleBtn?.setAttribute('aria-expanded', String(open));
+    openIcon?.classList.toggle('hidden', open);
+    closeIcon?.classList.toggle('hidden', !open);
+    if (!open && restoreFocus) toggleBtn?.focus();
+  };
+
   toggleBtn?.addEventListener('click', () => {
-    const isHidden = mobileMenu?.classList.toggle('hidden');
-    toggleBtn.setAttribute('aria-expanded', String(!isHidden));
-    openIcon?.classList.toggle('hidden', !isHidden);
-    closeIcon?.classList.toggle('hidden', Boolean(isHidden));
+    const isCurrentlyHidden = mobileMenu?.classList.contains('hidden');
+    setMobileOpen(Boolean(isCurrentlyHidden));
+  });
+
+  // Desktop Dropdown keyboard accessibility (toggle click + Escape close + aria-expanded sync)
+  const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-dropdown]'));
+  const closeAllDropdowns = () => {
+    dropdowns.forEach((dd) => {
+      const btn = dd.querySelector<HTMLButtonElement>('[data-dropdown-trigger]');
+      const panel = dd.querySelector<HTMLElement>('[data-dropdown-panel]');
+      btn?.setAttribute('aria-expanded', 'false');
+      panel?.classList.remove('!visible', '!opacity-100', '!pointer-events-auto');
+    });
+  };
+
+  dropdowns.forEach((dd) => {
+    const btn = dd.querySelector<HTMLButtonElement>('[data-dropdown-trigger]');
+    const panel = dd.querySelector<HTMLElement>('[data-dropdown-panel]');
+    btn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const willOpen = btn.getAttribute('aria-expanded') !== 'true';
+      closeAllDropdowns();
+      if (willOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        panel?.classList.add('!visible', '!opacity-100', '!pointer-events-auto');
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        setMobileOpen(false, true);
+      }
+      closeAllDropdowns();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Node | null;
+    if (!target) return;
+    const header = toggleBtn?.closest('header');
+    if (mobileMenu && !mobileMenu.classList.contains('hidden') && header && !header.contains(target)) {
+      setMobileOpen(false);
+    }
+    if (!dropdowns.some((dd) => dd.contains(target))) {
+      closeAllDropdowns();
+    }
   });
 </script>

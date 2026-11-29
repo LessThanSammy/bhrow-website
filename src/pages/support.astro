@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getSiteAndNews, getSponsorsAndSupport } from '../lib/cms';
+import { isPlaceholderValue } from '../lib/format';
 
 const { siteConfig } = getSiteAndNews();
 const { sponsors, fundraisingEvents } = getSponsorsAndSupport();
 
 const activeEvents = fundraisingEvents.filter((e) => e.active);
 const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order - b.order);
+const venmoIsPlaceholder = isPlaceholderValue(siteConfig.venmo_handle);
 ---
 
 <BaseLayout
@@ -16,8 +18,7 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
   <!-- Page Header -->
   <section class="bg-maroon-900 py-14 text-white sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <p class="eyebrow text-gold-400">501(c)(3) Community Nonprofit</p>
-      <h1 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
+      <h1 class="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
         Support, Donate &amp; Sponsors
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
@@ -25,7 +26,7 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
       </p>
       <div class="mt-7 flex flex-wrap gap-3">
         <a href="#donate" class="btn-on-dark">
-          Make a Donation ↓
+          Make a Donation <span aria-hidden="true">↓</span>
         </a>
         <a href="#sponsors" class="btn-ghost-on-dark">
           View Club Sponsors
@@ -39,23 +40,20 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid gap-4 sm:grid-cols-3">
         <div class="rounded-xl border border-border bg-white p-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">Tax-Exempt Status</p>
-          <p class="mt-1 font-display text-2xl font-bold uppercase text-ink-900">501(c)(3) Nonprofit</p>
-          <p class="mt-1 text-xs leading-relaxed text-ink-600">
+          <p class="font-display text-2xl font-bold uppercase text-ink-900">501(c)(3) Nonprofit</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-ink-600">
             Donations to Burnt Hills Rowing Association are tax-deductible to the fullest extent permitted by law.
           </p>
         </div>
         <div class="rounded-xl border border-border bg-white p-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">Fleet &amp; Boathouse</p>
-          <p class="mt-1 font-display text-2xl font-bold uppercase text-ink-900">Shells, Oars &amp; Docks</p>
-          <p class="mt-1 text-xs leading-relaxed text-ink-600">
+          <p class="font-display text-2xl font-bold uppercase text-ink-900">Shells, Oars &amp; Docks</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-ink-600">
             Fundraising keeps dues accessible while maintaining safe launches, 160+ ft of docks, and competitive shells.
           </p>
         </div>
         <div class="rounded-xl border border-border bg-white p-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">Access for All</p>
-          <p class="mt-1 font-display text-2xl font-bold uppercase text-ink-900">Athlete Scholarships</p>
-          <p class="mt-1 text-xs leading-relaxed text-ink-600">
+          <p class="font-display text-2xl font-bold uppercase text-ink-900">Athlete Scholarships</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-ink-600">
             Through the Judson Lee Rudgers Scholarship, financial barriers never keep a student-athlete off the water.
           </p>
         </div>
@@ -67,8 +65,7 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
   <section id="donate" class="bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
-        <p class="eyebrow text-maroon-700">Ways to Give</p>
-        <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+        <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
           Donate to Burnt Hills Rowing
         </h2>
         <p class="mt-3 text-base text-ink-700">
@@ -80,61 +77,64 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
         <!-- Venmo Card -->
         <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-8">
           <div>
-            <span class="inline-block rounded bg-maroon-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-maroon-900">
-              Fast &amp; Direct
-            </span>
-            <h3 class="mt-3 font-display text-3xl font-bold uppercase text-ink-900">
+            <h3 class="font-display text-3xl font-bold uppercase text-ink-900">
               Give via Venmo
             </h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-700">
-              Send a contribution directly through the Venmo app to our official club handle:
-            </p>
-            <div class="mt-4 rounded-lg border border-maroon-900/20 bg-white px-4 py-3">
-              <p class="text-xs font-bold uppercase tracking-wider text-ink-600">BHRA Venmo Handle</p>
-              <p class="mt-0.5 font-display text-2xl font-extrabold text-maroon-900">
-                {siteConfig.venmo_handle}
-              </p>
-            </div>
-
-            <!-- QR Placeholder Note for Treasurer Review -->
-            <div class="mt-5 flex items-center gap-4 rounded-lg border border-dashed border-maroon-900/30 bg-white/80 p-4">
-              <div
-                class="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-md border border-border bg-surface text-center text-[10px] font-bold uppercase tracking-wider text-ink-600"
-                aria-label="Venmo QR code placeholder"
-              >
-                <span>Venmo QR</span>
-                <span class="mt-0.5 font-normal normal-case text-ink-600">Pending</span>
-              </div>
-              <p class="text-xs leading-relaxed text-ink-600">
-                <strong class="text-ink-900">Treasurer Review Note:</strong> Official BHRA Venmo handle and scannable QR code image will be finalized here once confirmed by the Treasurer.
-              </p>
-            </div>
+            {venmoIsPlaceholder ? (
+              <>
+                <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+                  Online Venmo giving is being finalized with our Treasurer. In the meantime, tax-deductible donations are gratefully accepted by check below.
+                </p>
+                <div class="mt-6 border-t border-border pt-5">
+                  <p class="text-sm leading-relaxed text-ink-700">
+                    Questions about giving or designating a gift? Email our Treasurer at{' '}
+                    <a
+                      href={`mailto:${siteConfig.email_treasurer}?subject=BHRA%20Donation%20Inquiry`}
+                      class="font-semibold text-maroon-900 underline"
+                    >
+                      {siteConfig.email_treasurer}
+                    </a>.
+                  </p>
+                </div>
+              </>
+            ) : (
+              <>
+                <p class="mt-2 text-sm leading-relaxed text-ink-700">
+                  Send a fast, direct contribution through the Venmo app to our official club handle:
+                </p>
+                <div class="mt-5 rounded-lg bg-white px-5 py-4">
+                  <p class="text-xs font-bold uppercase tracking-wider text-ink-600">BHRA Venmo Handle</p>
+                  <p class="mt-1 font-display text-2xl font-extrabold text-maroon-900">
+                    {siteConfig.venmo_handle}
+                  </p>
+                </div>
+              </>
+            )}
           </div>
           <p class="mt-6 border-t border-border pt-4 text-xs text-ink-600">
-            Include your email address or designation (e.g., “General Fund”, “Marathon Row”, or “Judson Lee Rudgers Scholarship”) in the Venmo note.
+            {venmoIsPlaceholder
+              ? 'We will publish our official Venmo handle here as soon as Treasurer setup is complete.'
+              : 'Include your email address or designation (e.g., “General Fund”, “Marathon Row”, or “Judson Lee Rudgers Scholarship”) in the Venmo note.'}
           </p>
         </div>
 
         <!-- Check Card -->
         <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-8">
           <div>
-            <span class="inline-block rounded bg-maroon-900 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
-              Zero Processing Fees
-            </span>
-            <h3 class="mt-3 font-display text-3xl font-bold uppercase text-ink-900">
+            <h3 class="font-display text-3xl font-bold uppercase text-ink-900">
               Donate by Check
             </h3>
             <p class="mt-2 text-sm leading-relaxed text-ink-700">
-              Checks ensure 100% of your donation goes directly to BHRA athletes and equipment. Please make checks payable to <strong class="text-ink-900">Burnt Hills Rowing Association</strong> and mail to:
+              Checks carry zero processing fees, ensuring 100% of your donation goes directly to BHRA athletes and equipment. Please make checks payable to <strong class="text-ink-900">Burnt Hills Rowing Association</strong> and mail to:
             </p>
-            <address class="mt-4 rounded-lg border border-maroon-900/20 bg-white p-4 not-italic">
+            <address class="mt-5 rounded-lg bg-white p-5 not-italic">
               <p class="font-display text-xl font-bold uppercase text-maroon-900">
                 {siteConfig.club_name}
               </p>
               <p class="mt-1 text-sm font-medium text-ink-900">{siteConfig.mailing_address}</p>
             </address>
 
-            <div class="mt-5 rounded-lg border border-maroon-900/15 bg-maroon-50 p-4">
+            <div class="mt-6 border-t border-border pt-5">
               <p class="text-xs font-bold uppercase tracking-wider text-maroon-900">
                 501(c)(3) Tax Receipt
               </p>
@@ -156,11 +156,10 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
       </div>
 
       <!-- Company Matching & United Way -->
-      <div class="mt-8 rounded-xl border border-maroon-900/20 bg-maroon-900 p-8 text-white sm:p-10">
+      <div class="mt-8 rounded-xl bg-maroon-900 p-8 text-white sm:p-10">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div class="lg:col-span-8">
-            <p class="eyebrow text-gold-400">Multiply Your Impact</p>
-            <h3 class="mt-2 font-display text-3xl font-extrabold uppercase text-white">
+            <h3 class="font-display text-3xl font-extrabold uppercase text-white">
               Company Matching Gifts &amp; United Way
             </h3>
             <p class="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
@@ -187,8 +186,7 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
   <section class="border-t border-border bg-surface py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
-        <p class="eyebrow text-maroon-700">Signature Initiatives</p>
-        <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+        <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
           Fundraising Events &amp; Scholarships
         </h2>
         <p class="mt-3 text-base text-ink-700">
@@ -200,13 +198,13 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
         {activeEvents.map((event) => (
           <article class="flex flex-col justify-between rounded-xl border border-border bg-white p-7 shadow-xs">
             <div>
-              <span class="inline-block rounded bg-maroon-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-maroon-900">
-                {event.season_or_date}
-              </span>
-              <h3 class="mt-3 font-display text-2xl font-bold uppercase text-ink-900">
+              <h3 class="font-display text-2xl font-bold uppercase text-ink-900">
                 {event.name}
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-ink-700">
+              <p class="mt-1.5 inline-block rounded bg-maroon-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-maroon-900">
+                {event.season_or_date}
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-ink-700">
                 {event.description}
               </p>
             </div>
@@ -216,7 +214,11 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
                   href={event.venmo_or_link}
                   class="text-sm font-semibold text-maroon-900 hover:underline"
                 >
-                  {event.venmo_or_link === '/regatta' ? 'Explore Mohawk Fall Classic →' : 'Support This Initiative →'}
+                  {event.venmo_or_link === '/regatta' ? (
+                    <>Explore Mohawk Fall Classic <span aria-hidden="true">→</span></>
+                  ) : (
+                    <>Support This Initiative <span aria-hidden="true">→</span></>
+                  )}
                 </a>
               </div>
             )}
@@ -231,15 +233,14 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
         <div class="max-w-2xl">
-          <p class="eyebrow text-maroon-700">Impact Partners</p>
-          <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
             Our Club Sponsors &amp; Partners
           </h2>
           <p class="mt-2 text-base text-ink-700">
             We are proud to partner with organizations and local businesses that invest in Capital Region youth athletics.
           </p>
         </div>
-        <a href="/contact" class="btn-primary">
+        <a href="/contact?topic=Sponsorship+%26+Donations" class="btn-primary">
           Become a BHROW Sponsor
         </a>
       </div>
@@ -248,13 +249,13 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
         {activeSponsors.map((sp) => (
           <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-7 shadow-xs">
             <div>
-              <span class="inline-block rounded bg-maroon-900 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-gold-400">
-                {sp.tier}
-              </span>
-              <h3 class="mt-3 font-display text-3xl font-bold uppercase text-ink-900">
+              <h3 class="font-display text-3xl font-bold uppercase text-ink-900">
                 {sp.name}
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-ink-700 sm:text-base">
+              <p class="mt-1.5 inline-block rounded bg-maroon-900 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-gold-400">
+                {sp.tier}
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
                 {sp.impact_note}
               </p>
             </div>
@@ -266,12 +267,39 @@ const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order -
                   rel={sp.website_url.startsWith('http') ? 'noopener noreferrer' : undefined}
                   class="inline-flex items-center gap-1.5 text-sm font-semibold text-maroon-900 hover:underline"
                 >
-                  <span>{sp.website_url.startsWith('http') ? `Visit ${sp.name} ↗` : 'Inquire About Sponsorship →'}</span>
+                  {sp.website_url.startsWith('http') ? (
+                    <>
+                      <span>Visit {sp.name}</span>
+                      <span aria-hidden="true">↗</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Inquire About Sponsorship</span>
+                      <span aria-hidden="true">→</span>
+                    </>
+                  )}
                 </a>
               </div>
             )}
           </div>
         ))}
+
+        <!-- Dedicated Become a BHROW Sponsor Card -->
+        <div class="flex flex-col justify-between rounded-xl bg-maroon-900 p-7 text-white shadow-sm">
+          <div>
+            <h3 class="font-display text-3xl font-bold uppercase text-white">
+              Become a BHROW Sponsor
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
+              Partner with Burnt Hills Rowing Association to support Capital Region youth athletics, boat dedications, and our flagship Mohawk Fall Classic regatta while showcasing your business to hundreds of local families.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-white/15 pt-5">
+            <a href="/contact?topic=Sponsorship+%26+Donations" class="btn-on-dark">
+              Inquire About Sponsorship <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>

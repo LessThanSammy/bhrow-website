@@ -52,7 +52,7 @@ const anniversaryHonorees = [
     <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
       <div>
         <a href="/about" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-400 hover:underline">
-          ← Back to About BHROW
+          <span aria-hidden="true">←</span> Back to About BHROW
         </a>
         <h1 class="mt-3 font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
           Club History &amp; 30th Anniversary
@@ -65,13 +65,15 @@ const anniversaryHonorees = [
             Read “Our Origins” Essay
           </a>
           <a href="#30th-anniversary" class="btn-ghost-on-dark">
-            Jump to 30th Anniversary ↓
+            Jump to 30th Anniversary <span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>
       <img
-        src="/images/bhra-full-crest.png"
+        src="/images/bhra-full-crest.webp"
         alt="Burnt Hills Crew — Excellence In Motion Crest"
+        width="160"
+        height="157"
         class="h-32 w-auto shrink-0 rounded-xl bg-white p-3 shadow-lg object-contain sm:h-40"
       />
     </div>
@@ -83,7 +85,7 @@ const anniversaryHonorees = [
       <ol class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
         {milestones.map((m) => (
           <li class="rounded-lg border border-border bg-white p-3.5 text-center">
-            <span class="block font-display text-2xl font-extrabold text-maroon-900">{m.year}</span>
+            <span class="block font-display text-2xl font-extrabold text-maroon-900 tabular-nums">{m.year}</span>
             <span class="mt-0.5 block text-xs font-medium leading-snug text-ink-700">{m.label}</span>
           </li>
         ))}
@@ -95,8 +97,7 @@ const anniversaryHonorees = [
   <section id="origins" class="bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
       <header class="border-b border-border pb-8">
-        <p class="eyebrow text-maroon-700">Historical Essay</p>
-        <h2 class="mt-2 font-display text-4xl font-extrabold uppercase text-ink-900 sm:text-5xl">
+        <h2 class="font-display text-4xl font-extrabold uppercase text-ink-900 sm:text-5xl">
           Our Origins: A Legacy on the Mohawk
         </h2>
         <p class="mt-3 text-sm font-semibold text-ink-600">
@@ -165,7 +166,7 @@ const anniversaryHonorees = [
           </p>
         </div>
 
-        <blockquote class="rounded-xl border-l-4 border-maroon-900 bg-maroon-50 p-6 font-display text-2xl font-bold leading-snug text-maroon-900">
+        <blockquote class="border-l-4 border-maroon-900 bg-maroon-50 px-6 py-5 font-display text-2xl font-bold leading-snug text-maroon-900">
           “What began with a handful of oars and a belief in what rowing can teach young people has grown into a lasting legacy on the Mohawk River.”
         </blockquote>
       </div>
@@ -173,37 +174,34 @@ const anniversaryHonorees = [
   </section>
 
   <!-- 30th Anniversary & Boat Dedication -->
-  <section id="30th-anniversary" class="border-t border-border bg-surface py-16 sm:py-20">
+  <section id="30th-anniversary" class="bg-maroon-900 py-16 text-white sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="rounded-2xl bg-maroon-900 p-8 text-white shadow-lg sm:p-12">
-        <p class="eyebrow text-gold-400">September 9, 2023 · Milestone Celebration</p>
-        <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-white sm:text-5xl">
-          30th Anniversary &amp; Boat Dedication
-        </h2>
-        <p class="mt-4 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg">
-          On <strong class="text-white">September 9, 2023</strong>, generations of Burnt Hills rowers, alumni, coaches, parents, and friends gathered at the Alplaus Boathouse to celebrate three decades of Burnt Hills Rowing Association and dedicate new additions to our racing fleet.
-        </p>
+      <h2 class="font-display text-3xl font-extrabold uppercase text-white sm:text-5xl">
+        30th Anniversary &amp; Boat Dedication
+      </h2>
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg">
+        On <strong class="text-white">September 9, 2023</strong>, generations of Burnt Hills rowers, alumni, coaches, parents, and friends gathered at the Alplaus Boathouse to celebrate three decades of Burnt Hills Rowing Association and dedicate new additions to our racing fleet.
+      </p>
 
-        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {anniversaryHonorees.map((person) => (
-            <div class="rounded-xl border border-white/15 bg-maroon-950/60 p-6">
-              <p class="text-xs font-bold uppercase tracking-wider text-gold-400">{person.role}</p>
-              <h3 class="mt-1.5 font-display text-2xl font-bold uppercase text-white">
-                {person.name}
-              </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-white/80">{person.note}</p>
-            </div>
-          ))}
-        </div>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {anniversaryHonorees.map((person) => (
+          <div class="rounded-xl border border-white/15 bg-maroon-950/60 p-6">
+            <h3 class="font-display text-2xl font-bold uppercase text-white">
+              {person.name}
+            </h3>
+            <p class="mt-1 text-xs font-bold uppercase tracking-wider text-gold-400">{person.role}</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-white/80">{person.note}</p>
+          </div>
+        ))}
+      </div>
 
-        <div class="mt-10 flex flex-wrap items-center gap-4 border-t border-white/15 pt-7">
-          <a href="/about/alumni" class="btn-on-dark">
-            Explore Alumni &amp; Medalists →
-          </a>
-          <a href="/support" class="btn-ghost-on-dark">
-            Support the Next 30 Years
-          </a>
-        </div>
+      <div class="mt-10 flex flex-wrap items-center gap-4 border-t border-white/15 pt-7">
+        <a href="/about/alumni" class="btn-on-dark">
+          Explore Alumni &amp; Medalists <span aria-hidden="true">→</span>
+        </a>
+        <a href="/support" class="btn-ghost-on-dark">
+          Support the Next 30 Years
+        </a>
       </div>
     </div>
   </section>

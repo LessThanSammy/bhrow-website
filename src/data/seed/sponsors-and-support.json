@@ -2,18 +2,10 @@
   "sponsors": [
     {
       "name": "CrewLAB",
-      "tier": "Partner",
-      "impact_note": "Official Club Platform Partner powering BHRA's registrations, SafeSport-compliant team communication, boat lineups, and athlete training.",
+      "tier": "Official Platform Partner",
+      "impact_note": "Powering BHRA registrations, SafeSport-compliant team communication, boat lineups, and athlete training across all four seasons.",
       "website_url": "https://www.crewlab.io/",
       "order": 1,
-      "active": true
-    },
-    {
-      "name": "Community & Local Business Sponsors",
-      "tier": "Community",
-      "impact_note": "Local Capital Region partners supporting youth shells, boathouse dock maintenance, and the Mohawk Fall Classic Regatta. Interested in sponsoring BHROW?",
-      "website_url": "/contact",
-      "order": 2,
       "active": true
     }
   ],

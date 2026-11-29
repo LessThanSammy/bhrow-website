@@ -6,42 +6,49 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="bg-maroon-950 text-white">
+  <div class="spartan-blade-rule" aria-hidden="true" />
   <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
       <!-- Club Identity & Mission -->
       <div class="lg:col-span-2">
         <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-          <img
-            src="/images/bhra-full-crest.png"
-            alt="Burnt Hills Crew — Excellence In Motion Crest"
-            class="h-24 w-auto rounded-lg bg-white p-2 shadow-sm object-contain"
-          />
+          <div class="rounded-xl bg-white/95 p-2.5 shadow-sm ring-1 ring-white/20">
+            <img
+              src="/images/bhra-full-crest.webp"
+              alt="Burnt Hills Crew — Excellence In Motion Crest"
+              width="112"
+              height="110"
+              loading="lazy"
+              class="h-24 w-auto object-contain"
+            />
+          </div>
           <div>
             <p class="font-display text-2xl font-extrabold uppercase tracking-wide text-white">
               {siteConfig.club_name}
             </p>
-            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-400">
+            <p class="mt-0.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-400">
               {siteConfig.tagline}
             </p>
           </div>
         </div>
-        <p class="mt-4 max-w-xl text-sm leading-relaxed text-white/80">
+        <p class="mt-5 max-w-xl text-sm leading-relaxed text-white/85">
           {siteConfig.mission}
         </p>
-        <div class="mt-6 flex flex-wrap items-center gap-3 text-xs text-white/75">
-          <span class="rounded-full border border-white/20 bg-white/5 px-3 py-1 font-semibold">
+        <div class="mt-6 flex flex-wrap items-center gap-3 text-xs text-white/85">
+          <span class="rounded-full border border-white/20 bg-white/5 px-3 py-1.5 font-semibold">
             501(c)(3) Non-Profit
           </span>
-          <span class="rounded-full border border-white/20 bg-white/5 px-3 py-1 font-semibold">
+          <span class="rounded-full border border-white/20 bg-white/5 px-3 py-1.5 font-semibold">
             USRowing Club Code: {siteConfig.usrowing_club_code}
           </span>
           <a
             href={siteConfig.crewlab_url}
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-full border border-gold-400/40 bg-gold-400/10 px-3 py-1 font-semibold text-gold-400 transition-colors hover:bg-gold-400/20"
+            class="inline-flex items-center gap-1 rounded-full border border-gold-400/40 bg-gold-400/10 px-3 py-1.5 font-semibold text-gold-400 transition-colors hover:bg-gold-400/20"
           >
-            Powered by CrewLAB ↗
+            <span>Powered by CrewLAB</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -51,22 +58,23 @@ const year = new Date().getFullYear();
         <h3 class="font-display text-lg font-bold uppercase tracking-wider text-gold-400">
           Quick Links
         </h3>
-        <ul class="mt-4 space-y-2.5 text-sm text-white/80">
-          <li><a href="/programs" class="hover:text-white transition-colors">Programs & Registration</a></li>
-          <li><a href="/programs/learn-to-row" class="hover:text-white transition-colors">Learn to Row Camps</a></li>
-          <li><a href="/regatta" class="hover:text-white transition-colors">Mohawk Fall Classic Regatta</a></li>
-          <li><a href="/rowers" class="hover:text-white transition-colors">Rowers & Families Hub</a></li>
-          <li><a href="/rowers/schedule" class="hover:text-white transition-colors">Regatta Schedule & Results</a></li>
-          <li><a href="/support" class="hover:text-white transition-colors">Donate & Sponsors</a></li>
+        <ul class="mt-4 space-y-1 text-sm text-white/85">
+          <li><a href="/programs" class="inline-block py-1.5 transition-colors hover:text-white">Programs &amp; Registration</a></li>
+          <li><a href="/programs/learn-to-row" class="inline-block py-1.5 transition-colors hover:text-white">Learn to Row Camps</a></li>
+          <li><a href="/regatta" class="inline-block py-1.5 transition-colors hover:text-white">Mohawk Fall Classic Regatta</a></li>
+          <li><a href="/rowers" class="inline-block py-1.5 transition-colors hover:text-white">Rowers &amp; Families Hub</a></li>
+          <li><a href="/rowers/schedule" class="inline-block py-1.5 transition-colors hover:text-white">Regatta Schedule &amp; Results</a></li>
+          <li><a href="/support" class="inline-block py-1.5 transition-colors hover:text-white">Donate &amp; Sponsors</a></li>
+          <li><a href="/contact" class="inline-block py-1.5 transition-colors hover:text-white">Contact Us</a></li>
         </ul>
       </div>
 
       <!-- Boathouse & Contact -->
       <div>
         <h3 class="font-display text-lg font-bold uppercase tracking-wider text-gold-400">
-          Boathouse & Contact
+          Boathouse &amp; Contact
         </h3>
-        <div class="mt-4 space-y-3 text-sm text-white/80">
+        <div class="mt-4 space-y-3 text-sm text-white/85">
           <div>
             <p class="font-semibold text-white">Boathouse</p>
             <p>{siteConfig.boathouse_address}</p>
@@ -77,22 +85,27 @@ const year = new Date().getFullYear();
           </div>
           <div class="space-y-1 pt-1">
             <p>
-              <a href={`mailto:${siteConfig.email_info}`} class="underline decoration-white/30 underline-offset-4 hover:text-gold-400">
+              <a href={`mailto:${siteConfig.email_info}`} class="inline-block py-1 underline decoration-white/35 underline-offset-4 transition-colors hover:text-gold-400">
                 {siteConfig.email_info}
               </a>
             </p>
-            <p class="text-xs text-white/65">
-              President: {siteConfig.email_president} · Masters: {siteConfig.email_masters}
+            <p class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-white/80">
+              <a href={`mailto:${siteConfig.email_president}`} class="inline-block py-1 underline decoration-white/30 underline-offset-4 hover:text-gold-400">
+                President ({siteConfig.email_president})
+              </a>
+              <a href={`mailto:${siteConfig.email_masters}`} class="inline-block py-1 underline decoration-white/30 underline-offset-4 hover:text-gold-400">
+                Masters ({siteConfig.email_masters})
+              </a>
             </p>
           </div>
-          <div class="flex items-center gap-4 pt-2 text-xs font-semibold uppercase tracking-wider">
-            <a href={siteConfig.instagram_url} target="_blank" rel="noopener noreferrer" class="hover:text-gold-400">
+          <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold uppercase tracking-wider">
+            <a href={siteConfig.instagram_url} target="_blank" rel="noopener noreferrer" class="inline-block py-2 transition-colors hover:text-gold-400">
               Instagram
             </a>
-            <a href={siteConfig.facebook_url} target="_blank" rel="noopener noreferrer" class="hover:text-gold-400">
+            <a href={siteConfig.facebook_url} target="_blank" rel="noopener noreferrer" class="inline-block py-2 transition-colors hover:text-gold-400">
               Facebook
             </a>
-            <a href={siteConfig.twitter_url} target="_blank" rel="noopener noreferrer" class="hover:text-gold-400">
+            <a href={siteConfig.twitter_url} target="_blank" rel="noopener noreferrer" class="inline-block py-2 transition-colors hover:text-gold-400">
               X / Twitter
             </a>
           </div>
@@ -100,7 +113,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row">
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/75 sm:flex-row">
       <p>© {year} {siteConfig.club_name} (BHROW). All rights reserved.</p>
       <p>Rowing on the Mohawk River since {siteConfig.stat_founded}.</p>
     </div>

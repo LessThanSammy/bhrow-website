@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" description="We couldn't find that page on Burnt Hills Rowing Association (BHROW).">
+  <section class="bg-surface py-20 sm:py-28">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+      <p class="font-display text-7xl font-extrabold text-maroon-900 tabular-nums sm:text-8xl">404</p>
+      <h1 class="mt-3 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-5xl">
+        Off Course — Page Not Found
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-700">
+        The page you're looking for may have moved as part of our new site launch. Use one of the links below to get right back on the water.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a href="/" class="btn-primary">Return Home</a>
+        <a href="/programs" class="btn-secondary">Explore Programs</a>
+        <a href="/regatta" class="btn-secondary">Mohawk Fall Classic</a>
+        <a href="/rowers" class="btn-secondary">Rowers &amp; Families Hub</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -9,6 +9,7 @@
   --color-maroon-100: #F3E8EA;
   --color-maroon-50: #FAF5F6;
 
+  --color-canvas: #FFFFFF;
   --color-surface: #F7F5F5;
   --color-border: #E5E0E1;
   --color-ink-900: #1A1718;
@@ -18,23 +19,74 @@
   --color-gold-500: #EAB308;
   --color-gold-400: #FFC72C;
 
-  /* Typography: Collegiate Rowing Prestige (Option B) */
+  /* Semantic Status Tokens */
+  --color-status-open-bg: #ECFDF5;
+  --color-status-open-text: #065F46;
+  --color-status-open-border: #A7F3D0;
+
+  --color-status-soon-bg: #FFFBEB;
+  --color-status-soon-text: #92400E;
+  --color-status-soon-border: #FDE68A;
+
+  --color-status-closed-bg: #F3EFEF;
+  --color-status-closed-text: #44403C;
+  --color-status-closed-border: #DDD6D8;
+
+  --color-status-error-bg: #FEF2F2;
+  --color-status-error-text: #991B1B;
+  --color-status-error-border: #FECACA;
+
+  /* Typography: Barlow Condensed (Collegiate Display) + IBM Plex Sans (Editorial Body) */
   --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     color: var(--color-ink-900);
-    background-color: #ffffff;
-    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    caret-color: var(--color-maroon-900);
     -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  ::selection {
+    background-color: var(--color-maroon-900);
+    color: var(--color-canvas);
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: 0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-maroon-700);
+    outline-offset: 2px;
+  }
+
+  /* High-contrast gold focus ring inside dark maroon surfaces */
+  .bg-maroon-950 a:focus-visible,
+  .bg-maroon-950 button:focus-visible,
+  .bg-maroon-900 a:focus-visible,
+  .bg-maroon-900 button:focus-visible {
+    outline-color: var(--color-gold-400);
   }
 }
 
@@ -42,26 +94,62 @@
   font-family: var(--font-display);
 }
 
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Spartan Oar Blade Accent Rule (diagonal maroon & white varsity blade geometry) */
+.spartan-blade-rule {
+  height: 4px;
+  background: linear-gradient(
+    115deg,
+    var(--color-maroon-900) 0%,
+    var(--color-maroon-900) 42%,
+    var(--color-gold-400) 42%,
+    var(--color-gold-400) 50%,
+    var(--color-maroon-700) 50%,
+    var(--color-maroon-700) 100%
+  );
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-md bg-maroon-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-maroon-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-maroon-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-maroon-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon-700;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-md border border-maroon-900 bg-white px-6 py-3 text-sm font-semibold text-maroon-900 transition-colors hover:bg-maroon-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-maroon-900 bg-white px-6 py-3 text-sm font-semibold text-maroon-900 transition-colors hover:bg-maroon-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon-700;
 }
 
 .btn-on-dark {
-  @apply inline-flex items-center justify-center gap-2 rounded-md bg-white px-6 py-3 text-sm font-semibold text-maroon-900 transition-colors hover:bg-maroon-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-white px-6 py-3 text-sm font-semibold text-maroon-900 transition-colors hover:bg-maroon-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
 }
 
 .btn-ghost-on-dark {
-  @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/60 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-white/60 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+}
+
+/* Semantic Status Pills (12px floor) */
+.badge-open {
+  background-color: var(--color-status-open-bg);
+  color: var(--color-status-open-text);
+  border-color: var(--color-status-open-border);
+}
+
+.badge-soon {
+  background-color: var(--color-status-soon-bg);
+  color: var(--color-status-soon-text);
+  border-color: var(--color-status-soon-border);
+}
+
+.badge-closed {
+  background-color: var(--color-status-closed-bg);
+  color: var(--color-status-closed-text);
+  border-color: var(--color-status-closed-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

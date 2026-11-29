@@ -1,11 +1,11 @@
 ---
-import '@fontsource/barlow-condensed/600.css';
-import '@fontsource/barlow-condensed/700.css';
-import '@fontsource/barlow-condensed/800.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/barlow-condensed/latin-800.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-700.css';
 import '../styles/global.css';
 import AnnouncementRibbon from '../components/AnnouncementRibbon.astro';
 import Header from '../components/Header.astro';
@@ -21,9 +21,10 @@ const {
   description = 'Burnt Hills Rowing Association (BHROW) — Competitive youth and adult rowing programs on the Mohawk River in Alplaus / Burnt Hills, NY since 1993.',
 } = Astro.props;
 
-const fullTitle = title === 'Home'
-  ? 'Burnt Hills Rowing Association (BHROW) | Rowing on the Mohawk River'
-  : `${title} | Burnt Hills Rowing Association (BHROW)`;
+const fullTitle =
+  title === 'Home'
+    ? 'Burnt Hills Rowing Association (BHROW) | Rowing on the Mohawk River'
+    : `${title} | Burnt Hills Rowing Association (BHROW)`;
 ---
 
 <!doctype html>
@@ -33,9 +34,9 @@ const fullTitle = title === 'Home'
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href="/images/bhra-crest.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
   </head>
-  <body class="flex min-h-screen flex-col bg-white text-ink-900">
+  <body class="flex min-h-screen flex-col bg-canvas text-ink-900">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-maroon-900 focus:px-4 focus:py-2 focus:text-white"

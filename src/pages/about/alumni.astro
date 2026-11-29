@@ -38,7 +38,7 @@ const medalBadgeClass = (medal: string) => {
   <section class="bg-maroon-900 py-14 text-white sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <a href="/about" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-400 hover:underline">
-        ← Back to About BHROW
+        <span aria-hidden="true">←</span> Back to About BHROW
       </a>
       <h1 class="mt-3 font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
         Alumni &amp; Medalists Showcase
@@ -48,7 +48,7 @@ const medalBadgeClass = (medal: string) => {
       </p>
       <div class="mt-7 flex flex-wrap gap-3">
         <a href="/rowers/recruiting" class="btn-on-dark">
-          College Recruiting &amp; Upperclassmen →
+          College Recruiting &amp; Upperclassmen <span aria-hidden="true">→</span>
         </a>
         {siteConfig.facebook_alumni_url && (
           <a
@@ -57,7 +57,7 @@ const medalBadgeClass = (medal: string) => {
             rel="noopener noreferrer"
             class="btn-ghost-on-dark"
           >
-            Join BHRA Alumni Group ↗
+            Join BHRA Alumni Group <span aria-hidden="true">↗</span>
           </a>
         )}
       </div>
@@ -68,8 +68,7 @@ const medalBadgeClass = (medal: string) => {
   {olympians.length > 0 && (
     <section class="bg-white py-16 sm:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p class="eyebrow text-maroon-700">Olympic Heritage</p>
-        <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+        <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
           From the Mohawk River to the Olympic Stage
         </h2>
 
@@ -78,15 +77,19 @@ const medalBadgeClass = (medal: string) => {
             <article class="overflow-hidden rounded-2xl border border-maroon-900/20 bg-maroon-900 text-white shadow-lg">
               <div class="grid gap-8 p-8 sm:p-10 lg:grid-cols-12 lg:items-center">
                 <div class="lg:col-span-7">
-                  <span class="inline-flex items-center rounded-md bg-gold-400 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-maroon-950">
-                    {athlete.group} · {athlete.college_team}
-                  </span>
-                  <h3 class="mt-4 font-display text-4xl font-extrabold uppercase text-white sm:text-5xl">
+                  <h3 class="font-display text-4xl font-extrabold uppercase text-white sm:text-5xl">
                     {athlete.name}
                   </h3>
-                  <p class="mt-1 text-sm font-semibold uppercase tracking-wider text-gold-400">
-                    {athlete.grad_year}
-                  </p>
+                  <div class="mt-3 flex flex-wrap items-center gap-3">
+                    <span class="inline-flex items-center rounded-md bg-gold-400 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-maroon-950">
+                      {athlete.group} · {athlete.college_team}
+                    </span>
+                    {athlete.grad_year && (
+                      <span class="text-sm font-semibold uppercase tracking-wider text-gold-400">
+                        {athlete.grad_year}
+                      </span>
+                    )}
+                  </div>
                   <p class="mt-4 text-base leading-relaxed text-white/90">
                     {athlete.bio}
                   </p>
@@ -117,8 +120,7 @@ const medalBadgeClass = (medal: string) => {
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
         <div class="max-w-2xl">
-          <p class="eyebrow text-maroon-700">Spartans Beyond Burnt Hills</p>
-          <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
             Collegiate &amp; Alumni Stories
           </h2>
           <p class="mt-2 text-base text-ink-700">
@@ -126,7 +128,7 @@ const medalBadgeClass = (medal: string) => {
           </p>
         </div>
         <a href="/rowers/recruiting" class="btn-secondary">
-          College Recruiting Guide →
+          College Recruiting Guide <span aria-hidden="true">→</span>
         </a>
       </div>
 
@@ -134,7 +136,10 @@ const medalBadgeClass = (medal: string) => {
         {alumniStories.map((alum) => (
           <article class="flex flex-col justify-between rounded-xl border border-border bg-white p-7 shadow-xs">
             <div>
-              <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display text-3xl font-bold uppercase text-ink-900">
+                {alum.name}
+              </h3>
+              <div class="mt-2 flex flex-wrap items-center gap-2">
                 <span class="rounded bg-maroon-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-maroon-900">
                   {alum.group}
                 </span>
@@ -142,11 +147,8 @@ const medalBadgeClass = (medal: string) => {
                   <span class="text-xs font-semibold text-ink-600">Class of {alum.grad_year}</span>
                 )}
               </div>
-              <h3 class="mt-3 font-display text-3xl font-bold uppercase text-ink-900">
-                {alum.name}
-              </h3>
               {alum.college_team && (
-                <p class="mt-0.5 text-sm font-semibold text-maroon-700">{alum.college_team}</p>
+                <p class="mt-2 text-sm font-semibold text-maroon-700">{alum.college_team}</p>
               )}
               {alum.bio && (
                 <p class="mt-3 text-sm leading-relaxed text-ink-700">{alum.bio}</p>
@@ -164,8 +166,7 @@ const medalBadgeClass = (medal: string) => {
         <!-- Invite Alumni to Share Their Story -->
         <div class="flex flex-col justify-between rounded-xl border border-dashed border-maroon-900/30 bg-maroon-50/60 p-7">
           <div>
-            <p class="eyebrow text-maroon-700">Are You a BHRA Alum?</p>
-            <h3 class="mt-2 font-display text-3xl font-bold uppercase text-maroon-900">
+            <h3 class="font-display text-3xl font-bold uppercase text-maroon-900">
               Share Your College or Rowing Story
             </h3>
             <p class="mt-3 text-sm leading-relaxed text-ink-700">
@@ -183,7 +184,7 @@ const medalBadgeClass = (medal: string) => {
                 rel="noopener noreferrer"
                 class="btn-secondary"
               >
-                Alumni Facebook Group ↗
+                Alumni Facebook Group <span aria-hidden="true">↗</span>
               </a>
             )}
           </div>
@@ -197,8 +198,7 @@ const medalBadgeClass = (medal: string) => {
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p class="eyebrow text-maroon-700">Hardware &amp; Honors</p>
-          <h2 class="mt-2 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
             Medalists &amp; Podium Highlights
           </h2>
           <p class="mt-2 text-base text-ink-700">
@@ -206,7 +206,7 @@ const medalBadgeClass = (medal: string) => {
           </p>
         </div>
         <a href="/rowers/schedule" class="text-sm font-semibold text-maroon-900 hover:underline">
-          View Full Regatta Schedule &amp; Results →
+          View Full Regatta Schedule &amp; Results <span aria-hidden="true">→</span>
         </a>
       </div>
 
@@ -226,7 +226,7 @@ const medalBadgeClass = (medal: string) => {
               {activeMedalists.length > 0 ? (
                 activeMedalists.map((row) => (
                   <tr class="hover:bg-surface/60">
-                    <td class="whitespace-nowrap px-5 py-4 font-display text-lg font-bold text-maroon-900">
+                    <td class="whitespace-nowrap px-5 py-4 font-display text-lg font-bold text-maroon-900 tabular-nums">
                       {row.year}
                     </td>
                     <td class="px-5 py-4 font-semibold text-ink-900">{row.regatta_name}</td>

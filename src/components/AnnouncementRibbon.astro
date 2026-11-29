@@ -6,22 +6,65 @@ const { siteConfig } = getSiteAndNews();
 
 {
   siteConfig.banner_active && siteConfig.banner_text && (
-    <div class="bg-maroon-950 text-white border-b border-gold-400/30">
-      <div class="mx-auto flex max-w-7xl items-center justify-center gap-3 px-4 py-2.5 text-center text-xs sm:text-sm">
-        <span class="inline-block h-2 w-2 shrink-0 rounded-full bg-gold-400" aria-hidden="true" />
-        <p class="font-medium tracking-wide">
-          {siteConfig.banner_link ? (
-            <a
-              href={siteConfig.banner_link}
-              class="underline decoration-gold-400/70 underline-offset-4 transition-colors hover:text-gold-400"
-            >
-              {siteConfig.banner_text} →
-            </a>
-          ) : (
-            siteConfig.banner_text
-          )}
-        </p>
+    <div
+      id="announcement-ribbon"
+      class="bg-maroon-950 text-white border-b border-gold-400/30"
+      role="region"
+      aria-label="Club Announcement"
+    >
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
+        <div class="flex flex-1 items-center justify-center gap-2.5 text-center text-xs sm:text-sm">
+          <span class="inline-block h-2 w-2 shrink-0 rounded-full bg-gold-400" aria-hidden="true" />
+          <p class="font-medium tracking-wide">
+            {siteConfig.banner_link ? (
+              <a
+                href={siteConfig.banner_link}
+                class="inline-flex items-center gap-1 py-1 underline decoration-gold-400/70 underline-offset-4 transition-colors hover:text-gold-400"
+              >
+                <span>{siteConfig.banner_text}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            ) : (
+              siteConfig.banner_text
+            )}
+          </p>
+        </div>
+        <button
+          id="dismiss-announcement"
+          type="button"
+          class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+          aria-label="Dismiss announcement"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
     </div>
   )
 }
+
+<script>
+  const ribbon = document.getElementById('announcement-ribbon');
+  const dismissBtn = document.getElementById('dismiss-announcement');
+  const STORAGE_KEY = 'bhrow_banner_dismissed';
+
+  if (ribbon) {
+    try {
+      if (sessionStorage.getItem(STORAGE_KEY) === '1') {
+        ribbon.classList.add('hidden');
+      }
+    } catch {
+      // Ignore storage access errors in private browsing
+    }
+
+    dismissBtn?.addEventListener('click', () => {
+      ribbon.classList.add('hidden');
+      try {
+        sessionStorage.setItem(STORAGE_KEY, '1');
+      } catch {
+        // Ignore
+      }
+    });
+  }
+</script>

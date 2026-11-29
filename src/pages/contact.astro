@@ -4,12 +4,14 @@ import { getSiteAndNews } from '../lib/cms';
 
 const { siteConfig } = getSiteAndNews();
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.boathouse_address)}`;
+const hasFormEndpoint = Boolean(siteConfig.contact_apps_script_url?.trim());
 
 const topics = [
   'Youth Programs',
   'Learn to Row',
   'Adult Masters',
   'Mohawk Fall Classic',
+  'Regatta Volunteering',
   'Sponsorship & Donations',
   'General',
 ];
@@ -52,8 +54,7 @@ const socialLinks = [
   <!-- Page Header -->
   <section class="bg-maroon-900 py-14 text-white sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <p class="eyebrow text-gold-400">Get in Touch</p>
-      <h1 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
+      <h1 class="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
         Contact Burnt Hills Rowing
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
@@ -69,8 +70,7 @@ const socialLinks = [
         <!-- Inquiry Form -->
         <div class="lg:col-span-7">
           <div class="rounded-xl border border-border bg-surface p-6 sm:p-8">
-            <p class="eyebrow text-maroon-700">Send a Message</p>
-            <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900">
+            <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900">
               Online Inquiry Form
             </h2>
             <p class="mt-2 text-sm text-ink-700">
@@ -108,7 +108,7 @@ const socialLinks = [
                     required
                     autocomplete="name"
                     placeholder="Alex Morgan"
-                    class="mt-1.5 block w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-2xs placeholder:text-ink-600/60 focus:border-maroon-900 focus:outline-2 focus:outline-maroon-900/20"
+                    class="mt-1.5 block w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-2xs placeholder:text-ink-600 focus:border-maroon-900 focus:outline-2 focus:outline-maroon-700 aria-[invalid=true]:border-status-error-text"
                   />
                 </div>
 
@@ -123,7 +123,7 @@ const socialLinks = [
                     required
                     autocomplete="email"
                     placeholder="you@example.com"
-                    class="mt-1.5 block w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-2xs placeholder:text-ink-600/60 focus:border-maroon-900 focus:outline-2 focus:outline-maroon-900/20"
+                    class="mt-1.5 block w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-2xs placeholder:text-ink-600 focus:border-maroon-900 focus:outline-2 focus:outline-maroon-700 aria-[invalid=true]:border-status-error-text"
                   />
                 </div>
               </div>
@@ -136,7 +136,7 @@ const socialLinks = [
                   id="contact-topic"
                   name="topic"
                   required
-                  class="mt-1.5 block w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-2xs focus:border-maroon-900 focus:outline-2 focus:outline-maroon-900/20"
+                  class="mt-1.5 block w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-2xs focus:border-maroon-900 focus:outline-2 focus:outline-maroon-700"
                 >
                   {topics.map((topic) => (
                     <option value={topic}>{topic}</option>
@@ -154,21 +154,34 @@ const socialLinks = [
                   rows="5"
                   required
                   placeholder="Tell us how we can help (athlete grade level, season of interest, or question)..."
-                  class="mt-1.5 block w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-2xs placeholder:text-ink-600/60 focus:border-maroon-900 focus:outline-2 focus:outline-maroon-900/20"
+                  class="mt-1.5 block w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-2xs placeholder:text-ink-600 focus:border-maroon-900 focus:outline-2 focus:outline-maroon-700 aria-[invalid=true]:border-status-error-text"
                 ></textarea>
               </div>
 
-              <div class="flex flex-wrap items-center gap-4">
-                <button id="contact-submit-btn" type="submit" class="btn-primary cursor-pointer">
-                  Send Message →
-                </button>
-                <p class="text-xs text-ink-600">
-                  Or email{' '}
-                  <a href={`mailto:${siteConfig.email_info}`} class="font-semibold text-maroon-900 hover:underline">
-                    {siteConfig.email_info}
-                  </a>{' '}
-                  directly.
-                </p>
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center gap-4">
+                  <button id="contact-submit-btn" type="submit" class="btn-primary cursor-pointer">
+                    {hasFormEndpoint ? (
+                      <>Send Message <span aria-hidden="true">→</span></>
+                    ) : (
+                      <>Compose Pre-Filled Email to {siteConfig.email_info} <span aria-hidden="true">→</span></>
+                    )}
+                  </button>
+                  {hasFormEndpoint && (
+                    <p class="text-xs text-ink-600">
+                      Or email{' '}
+                      <a href={`mailto:${siteConfig.email_info}`} class="font-semibold text-maroon-900 hover:underline">
+                        {siteConfig.email_info}
+                      </a>{' '}
+                      directly.
+                    </p>
+                  )}
+                </div>
+                {!hasFormEndpoint && (
+                  <p class="text-xs text-ink-600">
+                    Opens your email app with your message pre-filled so it reaches us directly.
+                  </p>
+                )}
               </div>
 
               <!-- Status / Feedback Box -->
@@ -186,8 +199,7 @@ const socialLinks = [
         <div class="space-y-6 lg:col-span-5">
           <!-- Locations -->
           <div class="rounded-xl border border-border bg-white p-6 shadow-xs">
-            <p class="eyebrow text-maroon-700">Locations</p>
-            <h2 class="mt-1 font-display text-2xl font-extrabold uppercase text-ink-900">
+            <h2 class="font-display text-2xl font-extrabold uppercase text-ink-900">
               Boathouse &amp; Mailing Address
             </h2>
 
@@ -203,7 +215,7 @@ const socialLinks = [
                   rel="noopener noreferrer"
                   class="mt-1 inline-block text-xs font-semibold text-maroon-900 hover:underline"
                 >
-                  Open in Google Maps ↗
+                  Open in Google Maps <span aria-hidden="true">↗</span>
                 </a>
               </div>
 
@@ -221,8 +233,7 @@ const socialLinks = [
 
           <!-- Role Emails -->
           <div class="rounded-xl border border-border bg-white p-6 shadow-xs">
-            <p class="eyebrow text-maroon-700">Direct Contacts</p>
-            <h2 class="mt-1 font-display text-2xl font-extrabold uppercase text-ink-900">
+            <h2 class="font-display text-2xl font-extrabold uppercase text-ink-900">
               Club Role Emails
             </h2>
             <ul class="mt-4 divide-y divide-border/70">
@@ -245,8 +256,7 @@ const socialLinks = [
 
           <!-- Social Links -->
           <div class="rounded-xl bg-maroon-900 p-6 text-white">
-            <p class="eyebrow text-gold-400">Follow BHROW</p>
-            <h2 class="mt-1 font-display text-2xl font-extrabold uppercase text-white">
+            <h2 class="font-display text-2xl font-extrabold uppercase text-white">
               Connect on Social Media
             </h2>
             <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -273,27 +283,54 @@ const socialLinks = [
   const form = document.getElementById('bhrow-contact-form') as HTMLFormElement | null;
   const statusEl = document.getElementById('contact-status');
   const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
+  const nameInput = document.getElementById('contact-name') as HTMLInputElement | null;
+  const emailInput = document.getElementById('contact-email') as HTMLInputElement | null;
+  const topicSelect = document.getElementById('contact-topic') as HTMLSelectElement | null;
+  const messageInput = document.getElementById('contact-message') as HTMLTextAreaElement | null;
+
+  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // Pre-select topic from ?topic= query string
+  if (topicSelect) {
+    const params = new URLSearchParams(window.location.search);
+    const requestedTopic = params.get('topic')?.trim();
+    if (requestedTopic) {
+      const matchedOption = Array.from(topicSelect.options).find(
+        (opt) => opt.value.toLowerCase() === requestedTopic.toLowerCase()
+      );
+      if (matchedOption) {
+        topicSelect.value = matchedOption.value;
+      }
+    }
+  }
+
+  // Clear invalid marker as the user corrects input
+  [nameInput, emailInput, messageInput].forEach((field) => {
+    field?.addEventListener('input', () => {
+      field.removeAttribute('aria-invalid');
+    });
+  });
 
   const setStatus = (type: 'success' | 'info' | 'error', html: string) => {
     if (!statusEl) return;
     statusEl.classList.remove(
       'hidden',
-      'border-emerald-200',
-      'bg-emerald-50',
-      'text-emerald-900',
-      'border-amber-200',
-      'bg-amber-50',
-      'text-amber-950',
-      'border-red-200',
-      'bg-red-50',
-      'text-red-900'
+      'border-status-open-border',
+      'bg-status-open-bg',
+      'text-status-open-text',
+      'border-status-soon-border',
+      'bg-status-soon-bg',
+      'text-status-soon-text',
+      'border-status-error-border',
+      'bg-status-error-bg',
+      'text-status-error-text'
     );
     if (type === 'success') {
-      statusEl.classList.add('border-emerald-200', 'bg-emerald-50', 'text-emerald-900');
+      statusEl.classList.add('border-status-open-border', 'bg-status-open-bg', 'text-status-open-text');
     } else if (type === 'info') {
-      statusEl.classList.add('border-amber-200', 'bg-amber-50', 'text-amber-950');
+      statusEl.classList.add('border-status-soon-border', 'bg-status-soon-bg', 'text-status-soon-text');
     } else {
-      statusEl.classList.add('border-red-200', 'bg-red-50', 'text-red-900');
+      statusEl.classList.add('border-status-error-border', 'bg-status-error-bg', 'text-status-error-text');
     }
     statusEl.innerHTML = html;
   };
@@ -315,8 +352,44 @@ const socialLinks = [
     const topic = String(formData.get('topic') ?? 'General').trim();
     const message = String(formData.get('message') ?? '').trim();
 
-    if (!name || !email || !message) {
-      setStatus('error', 'Please fill out your name, email address, and message before sending.');
+    // Reset prior validation state
+    nameInput?.removeAttribute('aria-invalid');
+    emailInput?.removeAttribute('aria-invalid');
+    messageInput?.removeAttribute('aria-invalid');
+
+    const errors: string[] = [];
+    let firstInvalidField: HTMLElement | null = null;
+
+    if (!name) {
+      nameInput?.setAttribute('aria-invalid', 'true');
+      firstInvalidField ??= nameInput;
+      errors.push('Please enter your name.');
+    }
+
+    if (!email) {
+      emailInput?.setAttribute('aria-invalid', 'true');
+      firstInvalidField ??= emailInput;
+      errors.push('Please enter your email address.');
+    } else if (!EMAIL_REGEX.test(email)) {
+      emailInput?.setAttribute('aria-invalid', 'true');
+      firstInvalidField ??= emailInput;
+      errors.push('Please enter a valid email address (for example, name@example.com).');
+    }
+
+    if (!message) {
+      messageInput?.setAttribute('aria-invalid', 'true');
+      firstInvalidField ??= messageInput;
+      errors.push('Please enter a message before sending.');
+    }
+
+    if (errors.length > 0) {
+      setStatus(
+        'error',
+        errors.length === 1
+          ? errors[0]
+          : `<strong>Please check the following:</strong><ul class="mt-1.5 list-disc pl-5 space-y-1">${errors.map((e) => `<li>${e}</li>`).join('')}</ul>`
+      );
+      firstInvalidField?.focus();
       return;
     }
 
@@ -335,8 +408,9 @@ const socialLinks = [
       const mailtoHref = buildMailtoHref();
       setStatus(
         'info',
-        `<strong>Direct email ready:</strong> Our online form relay is not yet connected. Click below to open your email client pre-addressed to <strong>${fallbackEmail}</strong>:<br /><a href="${mailtoHref}" class="mt-2 inline-block font-semibold text-maroon-900 underline">Open Pre-Filled Email to ${fallbackEmail} →</a>`
+        `<strong>Email draft ready:</strong> Your email app should open with your message pre-filled for <strong>${fallbackEmail}</strong>. If it didn’t open automatically, click below:<br /><a href="${mailtoHref}" class="mt-2 inline-block font-semibold text-maroon-900 underline">Open Pre-Filled Email to ${fallbackEmail} <span aria-hidden="true">→</span></a>`
       );
+      window.location.href = mailtoHref;
       return;
     }
 
@@ -365,12 +439,12 @@ const socialLinks = [
       const mailtoHref = buildMailtoHref();
       setStatus(
         'error',
-        `We couldn’t deliver your message automatically right now. Please send it directly via email:<br /><a href="${mailtoHref}" class="mt-2 inline-block font-semibold text-maroon-900 underline">Open Pre-Filled Email to ${fallbackEmail} →</a>`
+        `We couldn’t deliver your message automatically right now. Please send it directly via email:<br /><a href="${mailtoHref}" class="mt-2 inline-block font-semibold text-maroon-900 underline">Open Pre-Filled Email to ${fallbackEmail} <span aria-hidden="true">→</span></a>`
       );
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Send Message →';
+        submitBtn.innerHTML = 'Send Message <span aria-hidden="true">→</span>';
       }
     }
   });
