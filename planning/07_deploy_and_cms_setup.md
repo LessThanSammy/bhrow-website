@@ -31,7 +31,7 @@ This guide gets a **live shareable preview URL (`bhrow-website.pages.dev`)** onl
 2. In **Google Drive** (as `webmaster@bhrow.com`), share the **`BHROW Website`** root folder (`1_WJdeO-3aAWmgR3ZWaaz5l06aLOj2hIU`) with the service account email (`bhrow-website-reader@...iam.gserviceaccount.com`) as **Viewer (Read-Only)**.
 3. In **Cloudflare Pages / Workers → Settings → Environment variables** (Production + Preview), add:
    - `GOOGLE_SERVICE_ACCOUNT_JSON` *(paste the JSON key, mark as Secret)*
-   - `SHEET_ID_SITE_AND_NEWS` = `18RHoWSOqUFuuwwjWkfftUXSuleQqbrfPUBYKIKvwxJs` ([Open Sheet](https://docs.google.com/spreadsheets/d/18RHoWSOqUFuuwwjWkfftUXSuleQqbrfPUBYKIKvwxJs))
+   - `SHEET_ID_SITE_AND_NEWS` = `11wL3idLbYY4-XLUpSVvaE5mcb4GeVTl0lD8JjyhLdYc` ([Open Sheet](https://docs.google.com/spreadsheets/d/11wL3idLbYY4-XLUpSVvaE5mcb4GeVTl0lD8JjyhLdYc))
    - `SHEET_ID_PROGRAMS_AND_COACHES` = `1nhRwcMGF2GuEB4sf6Bt6BqvOLZOCsFy9eRTJdRTq2Gg` ([Open Sheet](https://docs.google.com/spreadsheets/d/1nhRwcMGF2GuEB4sf6Bt6BqvOLZOCsFy9eRTJdRTq2Gg))
    - `SHEET_ID_REGATTAS_AND_RESULTS` = `1JIIHQ9eHGAHSrl-s7x5bFETArRKkEFbW_jYDBrfompo` ([Open Sheet](https://docs.google.com/spreadsheets/d/1JIIHQ9eHGAHSrl-s7x5bFETArRKkEFbW_jYDBrfompo))
    - `SHEET_ID_SPONSORS_AND_SUPPORT` = `1TtnWBmA6XxkoI9plkz4I6y74Vjx81FLME_VbEhkUFOc` ([Open Sheet](https://docs.google.com/spreadsheets/d/1TtnWBmA6XxkoI9plkz4I6y74Vjx81FLME_VbEhkUFOc))
