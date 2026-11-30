@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getSiteAndNews, getSponsorsAndSupport } from '../lib/cms';
+import { findSyncedAsset, getSiteAndNews, getSponsorsAndSupport, getSyncedMedia } from '../lib/cms';
 import { isPlaceholderValue } from '../lib/format';
 
 const { siteConfig } = getSiteAndNews();
 const { sponsors, fundraisingEvents } = getSponsorsAndSupport();
+const syncedMedia = getSyncedMedia();
 
 const activeEvents = fundraisingEvents.filter((e) => e.active);
 const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order - b.order);
@@ -246,9 +247,23 @@ const venmoIsPlaceholder = isPlaceholderValue(siteConfig.venmo_handle);
       </div>
 
       <div class="mt-8 grid gap-6 md:grid-cols-2">
-        {activeSponsors.map((sp) => (
+        {activeSponsors.map((sp) => {
+          const logo = findSyncedAsset(syncedMedia.sponsors, (sp as { logo_file?: string }).logo_file, sp.name);
+          return (
           <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-7 shadow-xs">
             <div>
+              {logo && (
+                <div class="mb-4 flex h-12 items-center">
+                  <img
+                    src={logo}
+                    alt={`${sp.name} logo`}
+                    width="240"
+                    height="96"
+                    loading="lazy"
+                    class="max-h-12 w-auto object-contain"
+                  />
+                </div>
+              )}
               <h3 class="font-display text-3xl font-bold uppercase text-ink-900">
                 {sp.name}
               </h3>
@@ -282,7 +297,8 @@ const venmoIsPlaceholder = isPlaceholderValue(siteConfig.venmo_handle);
               </div>
             )}
           </div>
-        ))}
+          );
+        })}
 
         <!-- Dedicated Become a BHROW Sponsor Card -->
         <div class="flex flex-col justify-between rounded-xl bg-maroon-900 p-7 text-white shadow-sm">

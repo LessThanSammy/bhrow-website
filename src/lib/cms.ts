@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import siteAndNewsSeed from '../data/seed/site-and-news.json';
 import programsAndCoachesSeed from '../data/seed/programs-and-coaches.json';
 import regattasAndResultsSeed from '../data/seed/regattas-and-results.json';
@@ -13,15 +14,29 @@ export type SponsorsAndSupportData = typeof sponsorsAndSupportSeed;
 export interface MediaManifest {
   hero: string[];
   highlights: string[];
+  boathouse: string[];
+  coaches: Record<string, string>;
+  sponsors: Record<string, string>;
   regattas: Record<string, string[]>;
   athletes: Record<string, string[]>;
 }
 
-const LIVE_DIR = path.join(process.cwd(), 'src', 'data', 'live');
+const LIVE_DIR_CANDIDATES = [
+  path.join(process.cwd(), 'src', 'data', 'live'),
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'live'),
+];
+
+function resolveLivePath(filename: string): string | null {
+  for (const dir of LIVE_DIR_CANDIDATES) {
+    const candidate = path.join(dir, filename);
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return null;
+}
 
 function loadWithFallback<T>(filename: string, fallback: T): T {
-  const livePath = path.join(LIVE_DIR, filename);
-  if (fs.existsSync(livePath)) {
+  const livePath = resolveLivePath(filename);
+  if (livePath) {
     try {
       const parsed = JSON.parse(fs.readFileSync(livePath, 'utf8'));
       return { ...fallback, ...parsed };
@@ -30,6 +45,41 @@ function loadWithFallback<T>(filename: string, fallback: T): T {
     }
   }
   return fallback;
+}
+
+export function slugifyMediaKey(input?: string | null): string {
+  if (!input) return '';
+  return String(input)
+    .replace(/\.[a-z0-9]+$/i, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function findSyncedAsset(
+  map: Record<string, string>,
+  ...candidates: Array<string | undefined | null>
+): string | null {
+  for (const raw of candidates) {
+    if (!raw) continue;
+    if (map[raw]) return map[raw];
+    const key = slugifyMediaKey(raw);
+    if (key && map[key]) return map[key];
+  }
+  return null;
+}
+
+export function findSyncedGallery(
+  map: Record<string, string[]>,
+  ...candidates: Array<string | undefined | null>
+): string[] {
+  for (const raw of candidates) {
+    if (!raw) continue;
+    if (map[raw]?.length) return map[raw];
+    const key = slugifyMediaKey(raw);
+    if (key && map[key]?.length) return map[key];
+  }
+  return [];
 }
 
 export function getSiteAndNews(): SiteAndNewsData {
@@ -52,6 +102,9 @@ export function getSyncedMedia(): MediaManifest {
   return loadWithFallback<MediaManifest>('media-manifest.json', {
     hero: [],
     highlights: [],
+    boathouse: [],
+    coaches: {},
+    sponsors: {},
     regattas: {},
     athletes: {},
   });

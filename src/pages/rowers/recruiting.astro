@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getProgramsAndCoaches, getSiteAndNews } from '../../lib/cms';
+import { findSyncedGallery, getProgramsAndCoaches, getSiteAndNews, getSyncedMedia } from '../../lib/cms';
 
 const { recruitingAlumni } = getProgramsAndCoaches();
 const { siteConfig } = getSiteAndNews();
+const syncedMedia = getSyncedMedia();
 
 // Strictly enforce opt-in & active status — zero underclassmen rosters, zero personal contact info
 const allowedGroups = new Set(['Junior', 'Senior', 'Collegiate', 'Alumni', 'Olympian']);
@@ -115,9 +116,27 @@ const pathwayPillars = [
 
       {optInBios.length > 0 ? (
         <div class="mt-10 grid gap-6 md:grid-cols-2">
-          {optInBios.map((athlete) => (
+          {optInBios.map((athlete) => {
+            const photos = findSyncedGallery(
+              syncedMedia.athletes,
+              (athlete as { photo_folder_slug?: string }).photo_folder_slug,
+              athlete.name
+            );
+            return (
             <article class="flex flex-col justify-between rounded-xl border border-border bg-white p-6 shadow-xs sm:p-8">
               <div>
+                {photos[0] && (
+                  <div class="mb-5 aspect-[16/10] overflow-hidden rounded-lg border border-border bg-maroon-950">
+                    <img
+                      src={photos[0]}
+                      alt={`${athlete.name}, Burnt Hills Rowing Association`}
+                      width="1000"
+                      height="625"
+                      loading="lazy"
+                      class="h-full w-full object-cover"
+                    />
+                  </div>
+                )}
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class:list={['inline-flex rounded-md px-2.5 py-1 text-xs font-bold uppercase tracking-wider', groupBadgeStyle(athlete.group)]}>
                     {athlete.group}
@@ -149,7 +168,8 @@ const pathwayPillars = [
                 </blockquote>
               )}
             </article>
-          ))}
+            );
+          })}
         </div>
       ) : (
         <div class="mt-8 rounded-xl border border-border bg-white p-8 text-center">

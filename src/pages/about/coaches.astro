@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getProgramsAndCoaches, getSiteAndNews } from '../../lib/cms';
+import { findSyncedAsset, getProgramsAndCoaches, getSiteAndNews, getSyncedMedia } from '../../lib/cms';
 
 const { coachesBoard } = getProgramsAndCoaches();
 const { siteConfig } = getSiteAndNews();
+const syncedMedia = getSyncedMedia();
 
 const activePeople = coachesBoard.filter((p) => p.active);
 const coaches = activePeople
@@ -15,6 +16,9 @@ const officers = activePeople
 const directors = activePeople
   .filter((p) => p.group === 'Director')
   .sort((a, b) => a.order - b.order);
+
+const personPhoto = (person: { name: string; photo_file?: string }) =>
+  findSyncedAsset(syncedMedia.coaches, person.photo_file, person.name);
 
 const initials = (name: string) =>
   name
@@ -76,16 +80,29 @@ const philosophyPillars = [
       </div>
 
       <div class="mt-10 grid gap-6 md:grid-cols-2">
-        {coaches.map((coach) => (
+        {coaches.map((coach) => {
+          const photo = personPhoto(coach);
+          return (
           <article class="flex flex-col justify-between rounded-xl border border-border bg-surface p-7 shadow-xs">
             <div>
               <div class="flex items-center gap-4">
-                <div
-                  class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-maroon-900 font-display text-xl font-extrabold text-gold-400"
-                  aria-hidden="true"
-                >
-                  {initials(coach.name)}
-                </div>
+                {photo ? (
+                  <img
+                    src={photo}
+                    alt={`${coach.name}, ${coach.role}`}
+                    width="128"
+                    height="128"
+                    loading="lazy"
+                    class="h-16 w-16 shrink-0 rounded-full border border-border object-cover"
+                  />
+                ) : (
+                  <div
+                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-maroon-900 font-display text-xl font-extrabold text-gold-400"
+                    aria-hidden="true"
+                  >
+                    {initials(coach.name)}
+                  </div>
+                )}
                 <div>
                   <h3 class="font-display text-3xl font-bold uppercase text-ink-900">
                     {coach.name}
@@ -114,7 +131,8 @@ const philosophyPillars = [
               </div>
             )}
           </article>
-        ))}
+          );
+        })}
       </div>
     </div>
   </section>

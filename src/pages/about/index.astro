@@ -1,8 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getSiteAndNews } from '../../lib/cms';
+import { getSiteAndNews, getSyncedMedia } from '../../lib/cms';
 
 const { siteConfig, resources } = getSiteAndNews();
+const syncedMedia = getSyncedMedia();
+const boathouseMainPhoto = syncedMedia.boathouse[0] ?? '/images/boathouse-crew.webp';
+const boathouseExtraPhotos = syncedMedia.boathouse.slice(1, 4);
 const riverGauges = resources
   .filter((r) => r.active && r.category === 'River Conditions')
   .sort((a, b) => a.order - b.order);
@@ -78,14 +81,30 @@ const aboutHubCards = [
         <div class="lg:col-span-6">
           <div class="overflow-hidden rounded-xl border border-border bg-white shadow-lg">
             <img
-              src="/images/boathouse-crew.webp"
-              alt="Burnt Hills Rowing Association athletes carrying a racing shell out of the Alplaus Boathouse"
+              src={boathouseMainPhoto}
+              alt="Burnt Hills Rowing Association athletes and facilities at the Alplaus Boathouse"
               width="1200"
               height="900"
               loading="lazy"
               class="aspect-[4/3] h-full w-full object-cover"
             />
           </div>
+          {boathouseExtraPhotos.length > 0 && (
+            <div class="mt-3 grid grid-cols-3 gap-2.5">
+              {boathouseExtraPhotos.map((src, idx) => (
+                <div class="aspect-[4/3] overflow-hidden rounded-lg border border-border bg-maroon-950">
+                  <img
+                    src={src}
+                    alt={`Alplaus Boathouse & Mohawk River view ${idx + 2}`}
+                    width="600"
+                    height="450"
+                    loading="lazy"
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
           <p class="mt-3 text-xs font-medium text-ink-600">
             BHRA crews launching from the Alplaus Boathouse at {siteConfig.boathouse_address}.
           </p>

@@ -1,14 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
+  findSyncedGallery,
   getProgramsAndCoaches,
   getRegattasAndResults,
   getSiteAndNews,
+  getSyncedMedia,
 } from '../../lib/cms';
 
 const { recruitingAlumni } = getProgramsAndCoaches();
 const { medalists } = getRegattasAndResults();
 const { siteConfig } = getSiteAndNews();
+const syncedMedia = getSyncedMedia();
 
 const activeAlumni = recruitingAlumni.filter((a) => a.active && a.opt_in_confirmed);
 const olympians = activeAlumni.filter((a) => a.group === 'Olympian');
@@ -73,7 +76,13 @@ const medalBadgeClass = (medal: string) => {
         </h2>
 
         <div class="mt-8 space-y-6">
-          {olympians.map((athlete) => (
+          {olympians.map((athlete) => {
+            const photos = findSyncedGallery(
+              syncedMedia.athletes,
+              (athlete as { photo_folder_slug?: string }).photo_folder_slug,
+              athlete.name
+            );
+            return (
             <article class="overflow-hidden rounded-2xl border border-maroon-900/20 bg-maroon-900 text-white shadow-lg">
               <div class="grid gap-8 p-8 sm:p-10 lg:grid-cols-12 lg:items-center">
                 <div class="lg:col-span-7">
@@ -95,8 +104,20 @@ const medalBadgeClass = (medal: string) => {
                   </p>
                 </div>
 
-                {athlete.quote && (
-                  <div class="lg:col-span-5">
+                <div class="space-y-4 lg:col-span-5">
+                  {photos[0] && (
+                    <div class="aspect-[4/3] overflow-hidden rounded-xl border border-white/15 bg-maroon-950">
+                      <img
+                        src={photos[0]}
+                        alt={`${athlete.name}, Burnt Hills Rowing Association`}
+                        width="1000"
+                        height="750"
+                        loading="lazy"
+                        class="h-full w-full object-cover"
+                      />
+                    </div>
+                  )}
+                  {athlete.quote && (
                     <blockquote class="rounded-xl border border-white/15 bg-maroon-950/60 p-6">
                       <p class="font-display text-2xl font-bold leading-snug text-white">
                         “{athlete.quote}”
@@ -105,11 +126,12 @@ const medalBadgeClass = (medal: string) => {
                         — {athlete.name}
                       </footer>
                     </blockquote>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

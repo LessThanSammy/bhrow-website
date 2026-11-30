@@ -26,10 +26,13 @@ const DOCS_DIR = path.join(ROOT, 'public', 'docs');
 
 const SUPPORTED_IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 const PHOTO_CAPS = {
-  hero: { max: 5, maxWidth: 1600 },
+  hero: { max: 7, maxWidth: 1600 },
   regatta: { max: 16, maxWidth: 1400 },
   athlete: { max: 6, maxWidth: 1000 },
   highlights: { max: 12, maxWidth: 1200 },
+  boathouse: { max: 6, maxWidth: 1400 },
+  coaches: { max: 20, maxWidth: 600 },
+  sponsors: { max: 20, maxWidth: 600 },
   default: { max: 20, maxWidth: 1400 },
 };
 
@@ -199,9 +202,18 @@ async function driveListChildren(token, folderId) {
 
 async function driveDownloadBuffer(token, fileId) {
   const url = `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`;
-  const resp = await fetchWithRetry(url, { headers: { Authorization: `Bearer ${token}` } }, { timeoutMs: 45000 });
+  const resp = await fetchWithRetry(url, { headers: { Authorization: `Bearer ${token}` } }, { timeoutMs: 60000 });
   if (!resp.ok) throw new Error(`Drive download failed for ${fileId} (${resp.status})`);
   return Buffer.from(await resp.arrayBuffer());
+}
+
+function normalizePhotoSlug(filename) {
+  const ext = path.extname(filename).toLowerCase();
+  return path
+    .basename(filename, ext)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
 async function syncPhotoFolder(token, folderId, outSubdir, capKey) {
@@ -222,7 +234,7 @@ async function syncPhotoFolder(token, folderId, outSubdir, capKey) {
       console.warn(`[sync-cms] WARN: Folder ${outSubdir} hit cap of ${max} images; skipping "${f.name}".`);
       break;
     }
-    const base = path.basename(f.name, ext).replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
+    const base = normalizePhotoSlug(f.name) || `photo-${syncedPaths.length + 1}`;
     const outName = `${base}.webp`;
     const outPath = path.join(destDir, outName);
     const buf = await driveDownloadBuffer(token, f.id);
@@ -236,12 +248,30 @@ async function syncPhotoFolder(token, folderId, outSubdir, capKey) {
   return syncedPaths;
 }
 
+async function syncKeyedPhotoFolder(token, folderId, outSubdir, capKey) {
+  const paths = await syncPhotoFolder(token, folderId, outSubdir, capKey);
+  const keyed = {};
+  for (const p of paths) {
+    const slug = path.basename(p, '.webp');
+    keyed[slug] = p;
+  }
+  return keyed;
+}
+
 async function syncDriveAssets(token, rootFolderId) {
   const top = await driveListChildren(token, rootFolderId);
   const docsFolder = top.find((f) => f.name === 'documents');
   const photosFolder = top.find((f) => f.name === 'photos');
 
-  const manifest = { hero: [], highlights: [], regattas: {}, athletes: {} };
+  const manifest = {
+    hero: [],
+    highlights: [],
+    boathouse: [],
+    coaches: {},
+    sponsors: {},
+    regattas: {},
+    athletes: {},
+  };
 
   if (docsFolder) {
     fs.mkdirSync(DOCS_DIR, { recursive: true });
@@ -264,6 +294,15 @@ async function syncDriveAssets(token, rootFolderId) {
     if (byName.highlights) {
       manifest.highlights = await syncPhotoFolder(token, byName.highlights.id, 'highlights', 'highlights');
     }
+    if (byName.boathouse) {
+      manifest.boathouse = await syncPhotoFolder(token, byName.boathouse.id, 'boathouse', 'boathouse');
+    }
+    if (byName.coaches) {
+      manifest.coaches = await syncKeyedPhotoFolder(token, byName.coaches.id, 'coaches', 'coaches');
+    }
+    if (byName.sponsors) {
+      manifest.sponsors = await syncKeyedPhotoFolder(token, byName.sponsors.id, 'sponsors', 'sponsors');
+    }
     if (byName.regattas) {
       const regDirs = await driveListChildren(token, byName.regattas.id);
       for (const dir of regDirs) {
@@ -272,8 +311,12 @@ async function syncDriveAssets(token, rootFolderId) {
       }
     }
     if (byName.athletes) {
-      const athDirs = await driveListChildren(token, byName.athletes.id);
-      for (const dir of athDirs) {
+      const athItems = await driveListChildren(token, byName.athletes.id);
+      const directAthletes = await syncKeyedPhotoFolder(token, byName.athletes.id, 'athletes', 'athlete');
+      for (const [slug, url] of Object.entries(directAthletes)) {
+        manifest.athletes[slug] = [url];
+      }
+      for (const dir of athItems) {
         if (dir.mimeType !== 'application/vnd.google-apps.folder') continue;
         manifest.athletes[dir.name] = await syncPhotoFolder(token, dir.id, `athletes/${dir.name}`, 'athlete');
       }
@@ -282,7 +325,9 @@ async function syncDriveAssets(token, rootFolderId) {
 
   fs.mkdirSync(LIVE_DATA_DIR, { recursive: true });
   fs.writeFileSync(path.join(LIVE_DATA_DIR, 'media-manifest.json'), JSON.stringify(manifest, null, 2));
-  console.log('[sync-cms] Media sync complete.');
+  console.log(
+    `[sync-cms] Media sync complete: hero=${manifest.hero.length}, highlights=${manifest.highlights.length}, boathouse=${manifest.boathouse.length}, coaches=${Object.keys(manifest.coaches).length}, sponsors=${Object.keys(manifest.sponsors).length}, regattas=${Object.keys(manifest.regattas).length}, athletes=${Object.keys(manifest.athletes).length}`
+  );
 }
 
 // ---------------------------------------------------------------------------

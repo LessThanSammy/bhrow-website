@@ -56,7 +56,7 @@ const heroSlides =
 
 const highlightPhotos =
   syncedMedia.highlights.length >= 4
-    ? syncedMedia.highlights.slice(0, 4).map((src, idx) => ({
+    ? syncedMedia.highlights.slice(0, syncedMedia.highlights.length >= 8 ? 8 : 4).map((src, idx) => ({
         src,
         alt: `BHROW river highlight ${idx + 1}`,
         w: 720,
@@ -68,6 +68,8 @@ const highlightPhotos =
         { src: '/images/highlight-golden-pairs.webp', alt: 'Small-boat pairs practicing technique at golden hour', w: 720, h: 960 },
         { src: '/images/highlight-dusk-boathouse.webp', alt: 'Evening stillness along the boathouse docks at dusk', w: 720, h: 960 },
       ];
+
+const boathousePhoto = syncedMedia.boathouse[0] ?? '/images/boathouse-crew.webp';
 
 const badgeClass = (status: string) => {
   if (status === 'Open') return 'badge-open';
@@ -444,7 +446,7 @@ const badgeClass = (status: string) => {
         <div class="lg:col-span-6">
           <figure class="overflow-hidden rounded-xl border border-border bg-white shadow-md">
             <img
-              src="/images/boathouse-crew.webp"
+              src={boathousePhoto}
               alt="Burnt Hills Crew athletes carrying a racing shell out of the BHRA boathouse in Alplaus"
               width="1200"
               height="900"

@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getRegattasAndResults, getSiteAndNews } from '../../lib/cms';
+import { findSyncedGallery, getRegattasAndResults, getSiteAndNews, getSyncedMedia } from '../../lib/cms';
 import { formatDateRange } from '../../lib/format';
 
 const { regattas } = getRegattasAndResults();
 const { siteConfig } = getSiteAndNews();
+const syncedMedia = getSyncedMedia();
 
 const upcomingRegattas = regattas
   .filter((r) => r.active && r.status === 'Upcoming')
@@ -34,6 +35,24 @@ const curatedHighlightThumbs = [
     height: 900,
   },
 ];
+
+const getRegattaThumbs = (regatta: { slug: string; name: string; photo_folder_slug?: string }) => {
+  const synced = findSyncedGallery(
+    syncedMedia.regattas,
+    regatta.photo_folder_slug,
+    regatta.slug,
+    regatta.name
+  );
+  if (synced.length > 0) {
+    return synced.slice(0, 6).map((src, idx) => ({
+      src,
+      alt: `${regatta.name} highlight photo ${idx + 1}`,
+      width: 1400,
+      height: 1050,
+    }));
+  }
+  return curatedHighlightThumbs;
+};
 ---
 
 <BaseLayout
@@ -195,7 +214,9 @@ const curatedHighlightThumbs = [
 
       {completedRegattas.length > 0 ? (
         <div class="mt-8 space-y-6">
-          {completedRegattas.map((regatta) => (
+          {completedRegattas.map((regatta) => {
+            const thumbs = getRegattaThumbs(regatta);
+            return (
             <article class="rounded-xl border border-border bg-white p-6 shadow-xs sm:p-7">
               <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
                 <!-- Info & Links -->
@@ -264,7 +285,7 @@ const curatedHighlightThumbs = [
                     </span>
                   </div>
                   <div class="grid grid-cols-3 gap-2">
-                    {curatedHighlightThumbs.map((thumb) => (
+                    {thumbs.map((thumb) => (
                       <div class="aspect-[4/3] overflow-hidden rounded-md bg-maroon-950">
                         <img
                           src={thumb.src}
@@ -296,7 +317,8 @@ const curatedHighlightThumbs = [
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       ) : (
         <div class="mt-8 rounded-xl border border-border bg-white p-8 text-center">
