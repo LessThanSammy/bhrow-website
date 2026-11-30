@@ -110,10 +110,38 @@ function parseNum(val, defaultVal = 99) {
   return Number.isFinite(n) ? n : defaultVal;
 }
 
+const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+async function fetchWithRetry(url, options = {}, { attempts = 3, timeoutMs = 25000 } = {}) {
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      const resp = await fetch(url, {
+        ...options,
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (!RETRYABLE_STATUSES.has(resp.status) || attempt === attempts) {
+        return resp;
+      }
+      console.warn(
+        `[sync-cms] WARN: Transient HTTP ${resp.status} from Google API (attempt ${attempt}/${attempts}); retrying...`
+      );
+    } catch (err) {
+      lastError = err;
+      if (attempt === attempts) throw err;
+      console.warn(
+        `[sync-cms] WARN: Request error (${err.message || err}) on attempt ${attempt}/${attempts}; retrying...`
+      );
+    }
+    await new Promise((r) => setTimeout(r, 1500 * attempt));
+  }
+  throw lastError;
+}
+
 async function fetchSheetTab(token, spreadsheetId, tabName, requiredCols) {
   const range = encodeURIComponent(`${tabName}!A1:Z500`);
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}`;
-  const resp = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  const resp = await fetchWithRetry(url, { headers: { Authorization: `Bearer ${token}` } });
   if (!resp.ok) {
     const body = await resp.text();
     throw new Error(`MAJOR: Failed to read tab "${tabName}" in workbook ${spreadsheetId} (${resp.status}): ${body}`);
@@ -161,7 +189,7 @@ async function driveListChildren(token, folderId) {
   const q = encodeURIComponent(`'${folderId}' in parents and trashed = false`);
   const fields = encodeURIComponent('files(id,name,mimeType,size)');
   const url = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=${fields}&pageSize=200&orderBy=name`;
-  const resp = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  const resp = await fetchWithRetry(url, { headers: { Authorization: `Bearer ${token}` } });
   if (!resp.ok) {
     throw new Error(`Drive list failed for folder ${folderId} (${resp.status})`);
   }
@@ -171,7 +199,7 @@ async function driveListChildren(token, folderId) {
 
 async function driveDownloadBuffer(token, fileId) {
   const url = `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`;
-  const resp = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  const resp = await fetchWithRetry(url, { headers: { Authorization: `Bearer ${token}` } }, { timeoutMs: 45000 });
   if (!resp.ok) throw new Error(`Drive download failed for ${fileId} (${resp.status})`);
   return Buffer.from(await resp.arrayBuffer());
 }
