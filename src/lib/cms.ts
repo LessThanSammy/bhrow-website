@@ -1,6 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import siteAndNewsSeed from '../data/seed/site-and-news.json';
 import programsAndCoachesSeed from '../data/seed/programs-and-coaches.json';
 import regattasAndResultsSeed from '../data/seed/regattas-and-results.json';
@@ -21,28 +18,16 @@ export interface MediaManifest {
   athletes: Record<string, string[]>;
 }
 
-const LIVE_DIR_CANDIDATES = [
-  path.join(process.cwd(), 'src', 'data', 'live'),
-  path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'live'),
-];
-
-function resolveLivePath(filename: string): string | null {
-  for (const dir of LIVE_DIR_CANDIDATES) {
-    const candidate = path.join(dir, filename);
-    if (fs.existsSync(candidate)) return candidate;
-  }
-  return null;
-}
+const liveModules = import.meta.glob('../data/live/*.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, Record<string, unknown>>;
 
 function loadWithFallback<T>(filename: string, fallback: T): T {
-  const livePath = resolveLivePath(filename);
-  if (livePath) {
-    try {
-      const parsed = JSON.parse(fs.readFileSync(livePath, 'utf8'));
-      return { ...fallback, ...parsed };
-    } catch (err) {
-      console.warn(`[cms] Could not parse ${livePath}, using seed fallback:`, err);
-    }
+  const key = `../data/live/${filename}`;
+  const liveData = liveModules[key];
+  if (liveData && typeof liveData === 'object') {
+    return { ...fallback, ...(liveData as Partial<T>) };
   }
   return fallback;
 }
