@@ -54,9 +54,9 @@ const heroSlides =
       }))
     : fallbackHeroSlides;
 
-const highlightPhotos =
+const highlightPool =
   syncedMedia.highlights.length >= 4
-    ? syncedMedia.highlights.slice(0, syncedMedia.highlights.length >= 8 ? 8 : 4).map((src, idx) => ({
+    ? syncedMedia.highlights.map((src, idx) => ({
         src,
         alt: `BHROW river highlight ${idx + 1}`,
         w: 720,
@@ -68,6 +68,8 @@ const highlightPhotos =
         { src: '/images/highlight-golden-pairs.webp', alt: 'Small-boat pairs practicing technique at golden hour', w: 720, h: 960 },
         { src: '/images/highlight-dusk-boathouse.webp', alt: 'Evening stillness along the boathouse docks at dusk', w: 720, h: 960 },
       ];
+
+const highlightPhotos = highlightPool.slice(0, 4);
 
 const boathousePhoto = syncedMedia.boathouse[0] ?? '/images/boathouse-crew.webp';
 
@@ -539,7 +541,11 @@ const badgeClass = (status: string) => {
                 <script is:inline type="module" src="https://w.behold.so/widget.js"></script>
               </div>
             ) : (
-              <div class="mt-5 grid grid-cols-2 gap-3">
+              <div
+                id="highlights-grid"
+                data-highlight-pool={JSON.stringify(highlightPool.map((p) => p.src))}
+                class="mt-5 grid grid-cols-2 gap-3"
+              >
                 {highlightPhotos.map((photo) => (
                   <div class="aspect-square overflow-hidden rounded-lg border border-border bg-white">
                     <img
@@ -782,4 +788,25 @@ const badgeClass = (status: string) => {
       }
     });
   });
+
+  // Randomly pick 4 distinct highlight photos on each page load when pool > 4
+  const hlGrid = document.getElementById('highlights-grid');
+  const hlRaw = hlGrid?.getAttribute('data-highlight-pool');
+  if (hlGrid && hlRaw) {
+    try {
+      const pool: string[] = JSON.parse(hlRaw);
+      if (pool.length > 4) {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        const imgs = hlGrid.querySelectorAll('img');
+        imgs.forEach((img, idx) => {
+          if (pool[idx]) img.src = pool[idx];
+        });
+      }
+    } catch {
+      // Keep server-rendered default highlights
+    }
+  }
 </script>
