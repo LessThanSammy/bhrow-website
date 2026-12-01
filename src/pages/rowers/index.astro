@@ -24,6 +24,33 @@ const categories = [
 ];
 
 const uniformStoreLive = !isPlaceholderValue(siteConfig.uniform_store_url);
+const merchStoreLive = !isPlaceholderValue(siteConfig.merch_store_url);
+
+function resolveResourceUrl(res: { title: string; url_or_doc_file: string }): string {
+  const raw = (res.url_or_doc_file || '').trim();
+  if (!isPlaceholderValue(raw)) return raw;
+  const lowerUrl = raw.toLowerCase();
+  const lowerTitle = (res.title || '').toLowerCase();
+  if (merchStoreLive && (lowerUrl.includes('merch') || lowerTitle.includes('merch') || lowerTitle.includes('spirit'))) {
+    return siteConfig.merch_store_url;
+  }
+  if (uniformStoreLive && (lowerUrl.includes('uniform') || lowerTitle.includes('uniform'))) {
+    return siteConfig.uniform_store_url;
+  }
+  return raw;
+}
+
+const gearCardHref = uniformStoreLive
+  ? siteConfig.uniform_store_url
+  : merchStoreLive
+    ? siteConfig.merch_store_url
+    : '#gear';
+const gearCardCta = uniformStoreLive
+  ? 'Shop Uniforms'
+  : merchStoreLive
+    ? 'Shop BHROW Merch'
+    : 'View Gear & Store Info';
+const gearCardExternal = (uniformStoreLive || merchStoreLive) && isExternal(gearCardHref);
 
 const weeklyEssentials = [
   {
@@ -56,11 +83,11 @@ const weeklyEssentials = [
   {
     title: 'Team Gear & Uniforms',
     description: 'Order official Burnt Hills Spartan maroon & white racing unisuits, competition kit, and shoreline spirit wear.',
-    href: uniformStoreLive ? siteConfig.uniform_store_url : '#gear',
-    cta: uniformStoreLive ? 'Shop Uniforms' : 'View Gear & Store Info',
-    arrow: uniformStoreLive ? '↗' : '→',
-    external: uniformStoreLive && isExternal(siteConfig.uniform_store_url),
-    seasonal: !uniformStoreLive,
+    href: gearCardHref,
+    cta: gearCardCta,
+    arrow: gearCardExternal ? '↗' : '→',
+    external: gearCardExternal,
+    seasonal: !uniformStoreLive && !merchStoreLive,
   },
 ];
 
@@ -191,9 +218,10 @@ const categorySubtitles: Record<string, string> = {
 
               <ul class="mt-4 divide-y divide-border/70">
                 {items.map((res) => {
-                  const external = isExternal(res.url_or_doc_file);
-                  const isPdf = res.url_or_doc_file.toLowerCase().endsWith('.pdf');
-                  const tbd = isPlaceholderValue(res.url_or_doc_file);
+                  const resolvedUrl = resolveResourceUrl(res);
+                  const external = isExternal(resolvedUrl);
+                  const isPdf = resolvedUrl.toLowerCase().endsWith('.pdf');
+                  const tbd = isPlaceholderValue(resolvedUrl);
 
                   return (
                     <li class="py-4 first:pt-1 last:pb-0">
@@ -212,7 +240,7 @@ const categorySubtitles: Record<string, string> = {
                           </span>
                         ) : (
                           <a
-                            href={res.url_or_doc_file}
+                            href={resolvedUrl}
                             target={external || isPdf ? '_blank' : undefined}
                             rel={external || isPdf ? 'noopener noreferrer' : undefined}
                             class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-maroon-900 hover:underline"

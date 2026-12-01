@@ -328,6 +328,32 @@ async function syncDriveAssets(token, rootFolderId) {
   console.log(
     `[sync-cms] Media sync complete: hero=${manifest.hero.length}, highlights=${manifest.highlights.length}, boathouse=${manifest.boathouse.length}, coaches=${Object.keys(manifest.coaches).length}, sponsors=${Object.keys(manifest.sponsors).length}, regattas=${Object.keys(manifest.regattas).length}, athletes=${Object.keys(manifest.athletes).length}`
   );
+  return {
+    hero: manifest.hero.length,
+    highlights: manifest.highlights.length,
+    boathouse: manifest.boathouse.length,
+    coaches: Object.keys(manifest.coaches).length,
+    sponsors: Object.keys(manifest.sponsors).length,
+    regattas: Object.keys(manifest.regattas).length,
+    athletes: Object.keys(manifest.athletes).length,
+  };
+}
+
+function writeBuildInfo(info) {
+  const outPath = path.join(ROOT, 'public', 'build-info.json');
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(
+    outPath,
+    JSON.stringify(
+      {
+        published_at: new Date().toISOString(),
+        ...info,
+      },
+      null,
+      2
+    )
+  );
+  console.log(`[sync-cms] Wrote public/build-info.json (${info.source})`);
 }
 
 // ---------------------------------------------------------------------------
@@ -338,12 +364,14 @@ async function main() {
   const creds = loadServiceAccount();
   if (!creds) {
     console.log('[sync-cms] No GOOGLE_SERVICE_ACCOUNT_JSON set — skipping live sync (building from src/data/seed/).');
+    writeBuildInfo({ source: 'seed', sheets_synced: [], media: null });
     return;
   }
 
   console.log(`[sync-cms] Authenticating as ${creds.client_email}...`);
   const token = await getAccessToken(creds);
   fs.mkdirSync(LIVE_DATA_DIR, { recursive: true });
+  const sheetsSynced = [];
 
   // Workbook 1: Site & News
   if (process.env.SHEET_ID_SITE_AND_NEWS) {
@@ -369,6 +397,7 @@ async function main() {
       )
     );
     console.log('[sync-cms] Synced Workbook 1: site-and-news.json');
+    sheetsSynced.push('site-and-news');
   }
 
   // Workbook 2: Programs & Coaches
@@ -402,6 +431,7 @@ async function main() {
       )
     );
     console.log('[sync-cms] Synced Workbook 2: programs-and-coaches.json');
+    sheetsSynced.push('programs-and-coaches');
   }
 
   // Workbook 3: Regattas & Results
@@ -428,6 +458,7 @@ async function main() {
       )
     );
     console.log('[sync-cms] Synced Workbook 3: regattas-and-results.json');
+    sheetsSynced.push('regattas-and-results');
   }
 
   // Workbook 4: Sponsors & Support
@@ -448,12 +479,20 @@ async function main() {
       )
     );
     console.log('[sync-cms] Synced Workbook 4: sponsors-and-support.json');
+    sheetsSynced.push('sponsors-and-support');
   }
 
   // Drive Assets (PDFs + Photos)
+  let mediaCounts = null;
   if (process.env.DRIVE_ROOT_FOLDER_ID) {
-    await syncDriveAssets(token, process.env.DRIVE_ROOT_FOLDER_ID);
+    mediaCounts = await syncDriveAssets(token, process.env.DRIVE_ROOT_FOLDER_ID);
   }
+
+  writeBuildInfo({
+    source: 'live-cms',
+    sheets_synced: sheetsSynced,
+    media: mediaCounts,
+  });
 
   console.log('[sync-cms] All live CMS sync tasks completed successfully.');
 }

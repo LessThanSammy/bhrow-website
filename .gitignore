@@ -9,3 +9,4 @@ src/assets/drive/
 src/data/live/
 src/assets/wix/
 .impeccable/
+public/build-info.json

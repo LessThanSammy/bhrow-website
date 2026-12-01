@@ -42,10 +42,9 @@
 ## 3. Remaining Steps (Checklist to Launch)
 
 ### A. Publish Automation & Infrastructure (~15 min — One-Time Setup)
-- [ ] **Create Cloudflare Deploy Hook:** Cloudflare Dashboard → Workers & Pages → `bhrow-website` → **Settings → Builds → Deploy hooks** → Add `BHROW CMS Publish` on branch `main`, copy URL (`https://api.cloudflare.com/...`).
-- [ ] **Install `"BHROW Website → Publish Site Now"` Button in all 4 Sheets:** Open each Sheet in `BHROW Website/cms/` → **Extensions → Apps Script** → paste `scripts/apps-script/publish-site-now.gs`, paste your Deploy Hook URL on line 9, Save, and authorize once.
-- [ ] **Enable Weekly Automatic Publish:** GitHub (`LessThanSammy/bhrow-website`) → **Settings → Secrets and variables → Actions** → add secret `CLOUDFLARE_DEPLOY_HOOK_URL` with that same Deploy Hook URL (activates `.github/workflows/weekly-publish.yml` every Sunday night).
-- [ ] **Enable Cloudflare Web Analytics:** Turn on free privacy-first Web Analytics in Cloudflare Dashboard.
+- [x] **Create Cloudflare Deploy Hook:** Cloudflare Dashboard → Workers & Pages → `bhrow-website` → **Settings → Builds → Deploy hooks** → `BHROW CMS Publish` on branch `main`.
+- [x] **Install `"BHROW Website → Publish Site Now"` Button in all 4 Sheets:** Open each Sheet in `BHROW Website/cms/` → **Extensions → Apps Script** → paste `scripts/apps-script/publish-site-now.gs`, paste your Deploy Hook URL on line 9, Save, and authorize once.
+- [x] **Enable Weekly Automatic Publish:** Added `CLOUDFLARE_DEPLOY_HOOK_URL` secret on GitHub (`LessThanSammy/bhrow-website`) and verified `.github/workflows/weekly-publish.yml` via live test run.
 - [ ] *(Optional)* **Connect Native Contact Form Relay:** Deploy `scripts/apps-script/contact-form.gs` as a Google Apps Script Web App (`info@bhrow.com`) and paste the URL into `BHROW_Site_and_News → Site_Config → contact_apps_script_url`. *(Until then, `/contact` cleanly discloses direct-email mode and opens a pre-filled email.)*
 - [ ] **Tidy Drive Share List:** Remove the old typo `hrow-website-reader@stellar-depth-516323-r3.iam.gserviceaccount.com` and unused `bhrow-website-reader@bhrow.com` entries from the `BHROW Website` root folder.
 
@@ -69,5 +68,6 @@
 - [ ] **Board & Coach Preview QA:** Share `https://bhrow-website.lessthansammy.workers.dev/` with Board/Coaches; test on iPhone & Android.
 - [ ] **Locate `bhrow.com` Registrar Login** and **SNAPSHOT ALL EXISTING DNS / MX / SPF / DKIM / DMARC RECORDS** before changing anything *(CRITICAL: `@bhrow.com` Google Workspace email is confirmed active!)*.
 - [ ] **Attach Custom Domains in Cloudflare:** Add `bhrow.com` and `www.bhrow.com` to `bhrow-website` in Cloudflare, verify HTTPS certificate & canonical redirect.
+- [ ] **Enable Cloudflare Web Analytics:** Turn on free privacy-first Web Analytics in Cloudflare Dashboard once `bhrow.com` is on Cloudflare DNS.
 - [ ] **Verify Live 301 Redirects:** Test key legacy `bhrow.com` URLs from `public/_redirects` after DNS cutover.
 - [ ] **Cancel/Archive Legacy Wix & WordPress Hosting** once `bhrow.com` is confirmed stable for 48 hours.
