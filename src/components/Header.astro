@@ -4,7 +4,29 @@ import { getSiteAndNews } from '../lib/cms';
 const { siteConfig } = getSiteAndNews();
 const currentPath = Astro.url.pathname;
 
-const rowerLinks = [
+interface NavLink {
+  label: string;
+  href: string;
+  meta?: string;
+  featured?: boolean;
+  primary?: boolean;
+}
+
+interface NavGroup {
+  heading: string;
+  indented?: boolean;
+  links: NavLink[];
+}
+
+interface NavItem {
+  id: string;
+  label: string;
+  href: string;
+  wide?: boolean;
+  groups?: NavGroup[];
+}
+
+const rowerLinks: NavLink[] = [
   { label: 'Rowers & Families Hub', href: '/rowers' },
   { label: 'Boathouse Drop-Off & Pickup', href: '/rowers#boathouse-pickup' },
   { label: 'Regatta Schedule & Results', href: '/rowers/schedule' },
@@ -16,31 +38,33 @@ const rowerLinks = [
 ];
 
 // 5 top-level nav items + Join / Register CTA (Contact lives under About & Footer)
-const navItems = [
+const navItems: NavItem[] = [
   {
     id: 'programs',
     label: 'Programs',
     href: '/programs',
+    wide: true,
     groups: [
       {
         heading: 'Start Here',
         links: [
-          { label: 'All Programs Overview', href: '/programs' },
-          { label: 'Learn to Row (Youth & Masters)', href: '/programs/learn-to-row' },
+          { label: 'All Programs Overview', href: '/programs', featured: true },
+          { label: 'Learn to Row', href: '/programs/learn-to-row', meta: 'Youth & Masters', primary: true },
         ],
       },
       {
-        heading: 'Youth Seasons (Grades 7–12)',
+        heading: 'Youth Program · Grades 7–12',
+        indented: true,
         links: [
-          { label: 'Winter Indoor Training', href: '/programs/winter' },
-          { label: 'Spring Youth Racing (BH-BL)', href: '/programs/spring' },
-          { label: 'Summer Returning & Competitive', href: '/programs/summer' },
-          { label: 'Fall Youth Racing', href: '/programs/fall' },
+          { label: 'Winter Indoor Training', href: '/programs/winter', meta: 'Dec–Feb' },
+          { label: 'Spring Youth Racing', href: '/programs/spring', meta: 'Mar–Jun' },
+          { label: 'Summer Competitive', href: '/programs/summer', meta: 'Jul–Aug' },
+          { label: 'Fall Youth Racing', href: '/programs/fall', meta: 'Sep–Nov' },
         ],
       },
       {
-        heading: 'Masters (18+)',
-        links: [{ label: 'Masters Rowing', href: '/programs/adult' }],
+        heading: 'Masters · Adults 18+',
+        links: [{ label: 'Masters Rowing', href: '/programs/adult', meta: 'On-Water & Indoor', primary: true }],
       },
     ],
   },
@@ -142,28 +166,48 @@ const isActive = (href: string) =>
               </div>
               <div
                 data-dropdown-panel
-                class="invisible pointer-events-none absolute left-0 top-full z-50 w-72 pt-1.5 opacity-0 transition-all duration-150 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100"
+                class:list={[
+                  'invisible pointer-events-none absolute left-0 top-full z-50 pt-1.5 opacity-0 transition-all duration-150 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100',
+                  item.wide ? 'w-80' : 'w-72',
+                ]}
               >
                 <div class="space-y-3 rounded-lg border border-border bg-white p-3 shadow-xl">
-                  {item.groups.map((grp) => (
-                    <div>
-                      {item.groups.length > 1 && (
-                        <p class="px-2.5 pb-1 text-xs font-bold uppercase tracking-wider text-ink-600">
+                  {item.groups.map((grp, grpIdx) => (
+                    <div class:list={[grpIdx > 0 && 'border-t border-border pt-2.5']}>
+                      {item.groups!.length > 1 && (
+                        <p class="px-2.5 pb-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-maroon-700">
                           {grp.heading}
                         </p>
                       )}
-                      <div class="space-y-0.5">
+                      <div
+                        class:list={[
+                          'space-y-0.5',
+                          grp.indented && 'ml-2.5 border-l-2 border-maroon-900/15 pl-2.5',
+                        ]}
+                      >
                         {grp.links.map((child) => (
                           <a
                             href={child.href}
                             class:list={[
-                              'block rounded-md px-2.5 py-2 text-sm font-medium transition-colors',
+                              'flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-sm transition-colors',
                               currentPath === child.href
                                 ? 'bg-maroon-50 font-semibold text-maroon-900'
-                                : 'text-ink-700 hover:bg-surface hover:text-maroon-900',
+                                : child.featured
+                                  ? 'bg-surface font-semibold text-maroon-900 hover:bg-maroon-50'
+                                  : child.primary
+                                    ? 'font-semibold text-ink-900 hover:bg-surface hover:text-maroon-900'
+                                    : 'font-medium text-ink-700 hover:bg-surface hover:text-maroon-900',
                             ]}
                           >
-                            {child.label}
+                            <span>{child.label}</span>
+                            {child.featured && (
+                              <span class="text-xs font-bold text-maroon-700" aria-hidden="true">→</span>
+                            )}
+                            {child.meta && (
+                              <span class="shrink-0 text-xs font-normal text-ink-600 tabular-nums">
+                                {child.meta}
+                              </span>
+                            )}
                           </a>
                         ))}
                       </div>
@@ -233,20 +277,42 @@ const isActive = (href: string) =>
                 </svg>
               </summary>
               <div class="space-y-3 pb-3 pl-3 pr-1 pt-1">
-                {item.groups.map((grp) => (
-                  <div>
-                    {item.groups.length > 1 && (
-                      <p class="px-3 pb-1 text-xs font-bold uppercase tracking-wider text-ink-600">
+                {item.groups.map((grp, grpIdx) => (
+                  <div class:list={[grpIdx > 0 && 'border-t border-border/80 pt-2.5']}>
+                    {item.groups!.length > 1 && (
+                      <p class="px-3 pb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-maroon-700">
                         {grp.heading}
                       </p>
                     )}
-                    <div class="space-y-0.5">
+                    <div
+                      class:list={[
+                        'space-y-0.5',
+                        grp.indented && 'ml-3 border-l-2 border-maroon-900/15 pl-2.5',
+                      ]}
+                    >
                       {grp.links.map((child) => (
                         <a
                           href={child.href}
-                          class="flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-ink-700 hover:bg-surface hover:text-maroon-900"
+                          class:list={[
+                            'flex min-h-[44px] items-center justify-between gap-2 rounded-md px-3 py-2 text-sm transition-colors',
+                            currentPath === child.href
+                              ? 'bg-maroon-50 font-semibold text-maroon-900'
+                              : child.featured
+                                ? 'bg-surface font-semibold text-maroon-900 hover:bg-maroon-50'
+                                : child.primary
+                                  ? 'font-semibold text-ink-900 hover:bg-surface hover:text-maroon-900'
+                                  : 'font-medium text-ink-700 hover:bg-surface hover:text-maroon-900',
+                          ]}
                         >
-                          {child.label}
+                          <span>{child.label}</span>
+                          {child.featured && (
+                            <span class="text-xs font-bold text-maroon-700" aria-hidden="true">→</span>
+                          )}
+                          {child.meta && (
+                            <span class="shrink-0 text-xs font-normal text-ink-600 tabular-nums">
+                              {child.meta}
+                            </span>
+                          )}
                         </a>
                       ))}
                     </div>
