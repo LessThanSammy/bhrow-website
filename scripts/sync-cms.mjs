@@ -348,13 +348,24 @@ async function syncDriveAssets(token, rootFolderId) {
   };
 }
 
+function readSiteVersion() {
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+    return typeof pkg.version === 'string' ? pkg.version : '0.0.0';
+  } catch {
+    return '0.0.0';
+  }
+}
+
 function writeBuildInfo(info) {
   const outPath = path.join(ROOT, 'public', 'build-info.json');
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  const version = readSiteVersion();
   fs.writeFileSync(
     outPath,
     JSON.stringify(
       {
+        version,
         published_at: new Date().toISOString(),
         ...info,
       },
@@ -362,7 +373,7 @@ function writeBuildInfo(info) {
       2
     )
   );
-  console.log(`[sync-cms] Wrote public/build-info.json (${info.source})`);
+  console.log(`[sync-cms] Wrote public/build-info.json (v${version}, ${info.source})`);
 }
 
 // ---------------------------------------------------------------------------
