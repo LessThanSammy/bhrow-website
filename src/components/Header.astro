@@ -6,6 +6,7 @@ const currentPath = Astro.url.pathname;
 
 const rowerLinks = [
   { label: 'Rowers & Families Hub', href: '/rowers' },
+  { label: 'Boathouse Drop-Off & Pickup', href: '/rowers#boathouse-pickup' },
   { label: 'Regatta Schedule & Results', href: '/rowers/schedule' },
   { label: 'Live River Conditions', href: '/conditions' },
   { label: 'FAQs', href: '/rowers/faqs' },
@@ -43,7 +44,7 @@ const navItems = [
       },
     ],
   },
-  { id: 'regatta', label: 'Regatta', href: '/regatta' },
+  { id: 'regatta', label: 'Mohawk Classic Regatta', href: '/regatta' },
   {
     id: 'rowers',
     label: 'Rowers & Families',
@@ -63,7 +64,7 @@ const navItems = [
       {
         heading: 'Burnt Hills Rowing',
         links: [
-          { label: 'Boathouse & Pickup Guide', href: '/about' },
+          { label: 'About & Boathouse', href: '/about' },
           { label: 'Live River Conditions', href: '/conditions' },
           { label: 'Coaches & Board', href: '/about/coaches' },
           { label: 'History & 30th Anniversary', href: '/about/history' },
@@ -85,7 +86,7 @@ const isActive = (href: string) =>
 <header class="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur-md">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
     <!-- Brand -->
-    <a href="/" class="group flex items-center gap-3 py-0.5" aria-label="Burnt Hills Rowing Association Home">
+    <a href="/" class="group flex shrink-0 items-center gap-3 py-0.5" aria-label="Burnt Hills Rowing Association Home">
       <img
         src="/images/bhra-crest.webp"
         alt="BHRA Spartan Crest"
@@ -104,7 +105,7 @@ const isActive = (href: string) =>
     </a>
 
     <!-- Desktop Nav (5 items + CTA, full keyboard & focus-within accessible dropdowns) -->
-    <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary Navigation">
+    <nav class="hidden items-center gap-0.5 xl:gap-1 lg:flex" aria-label="Primary Navigation">
       {
         navItems.map((item) =>
           item.groups ? (
@@ -113,7 +114,7 @@ const isActive = (href: string) =>
                 <a
                   href={item.href}
                   class:list={[
-                    'rounded-l-md px-3 py-2 text-sm font-semibold transition-colors',
+                    'whitespace-nowrap rounded-l-md px-2 py-2 text-sm font-semibold transition-colors xl:px-3',
                     isActive(item.href)
                       ? 'bg-maroon-50 text-maroon-900'
                       : 'text-ink-900 hover:bg-surface hover:text-maroon-900',
@@ -128,7 +129,7 @@ const isActive = (href: string) =>
                   aria-haspopup="true"
                   aria-label={`Toggle ${item.label} menu`}
                   class:list={[
-                    'inline-flex h-9 w-7 items-center justify-center rounded-r-md transition-colors',
+                    'inline-flex h-9 w-6 items-center justify-center rounded-r-md transition-colors xl:w-7',
                     isActive(item.href)
                       ? 'bg-maroon-50 text-maroon-900'
                       : 'text-ink-700 hover:bg-surface hover:text-maroon-900',
@@ -175,7 +176,7 @@ const isActive = (href: string) =>
             <a
               href={item.href}
               class:list={[
-                'rounded-md px-3 py-2 text-sm font-semibold transition-colors',
+                'whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold transition-colors xl:px-3',
                 isActive(item.href)
                   ? 'bg-maroon-50 text-maroon-900'
                   : 'text-ink-900 hover:bg-surface hover:text-maroon-900',
@@ -186,7 +187,7 @@ const isActive = (href: string) =>
           )
         )
       }
-      <a href="/programs" class="btn-primary ml-3 px-5 py-2.5">
+      <a href="/programs" class="btn-primary ml-2 shrink-0 whitespace-nowrap px-4 py-2.5 xl:ml-3 xl:px-5">
         Join / Register
       </a>
     </nav>

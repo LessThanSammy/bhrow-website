@@ -209,7 +209,7 @@ async function driveDownloadBuffer(token, fileId) {
 }
 
 function normalizePhotoSlug(filename) {
-  const ext = path.extname(filename).toLowerCase();
+  const ext = path.extname(filename);
   return path
     .basename(filename, ext)
     .toLowerCase()
