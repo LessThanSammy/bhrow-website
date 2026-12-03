@@ -13,7 +13,11 @@ const slugify = (text: string) =>
     .replace(/(^-|-$)/g, '');
 
 const activeResources = resources
-  .filter((r) => r.active)
+  .filter(
+    (r) =>
+      r.active &&
+      !(r.url_or_doc_file || '').toLowerCase().includes('medical-treatment-of-minors')
+  )
   .sort((a, b) => a.order - b.order);
 
 const preferredCategoryOrder = ['Forms', 'River Conditions', 'Gear'];
@@ -55,7 +59,7 @@ const gearCardExternal = (uniformStoreLive || merchStoreLive) && isExternal(gear
 const weeklyEssentials = [
   {
     title: 'CrewLAB Portal',
-    description: 'Seasonal registration, dues & ACH payments, attendance, boat lineups, and SafeSport-compliant coach messaging.',
+    description: 'Seasonal registration, medical e-waivers, dues/ACH payments, attendance, boat lineups, and SafeSport-compliant coach messaging.',
     href: siteConfig.crewlab_url,
     cta: 'Open CrewLAB',
     arrow: '↗',
@@ -72,8 +76,8 @@ const weeklyEssentials = [
     seasonal: false,
   },
   {
-    title: 'Medical & Handbook Forms',
-    description: `Download the required Medical Treatment Form, BHRA Team Handbook, and USRowing registration (Club Code: ${siteConfig.usrowing_club_code}).`,
+    title: 'Handbook & USRowing',
+    description: `Download the BHRA Team Handbook and manage USRowing membership (Club Code: ${siteConfig.usrowing_club_code}). Medical waivers are e-signed inside CrewLAB.`,
     href: '#forms',
     cta: 'Jump to Forms',
     arrow: '→',
@@ -81,26 +85,66 @@ const weeklyEssentials = [
     seasonal: false,
   },
   {
-    title: 'Team Gear & Uniforms',
-    description: 'Order official Burnt Hills Spartan maroon & white racing unisuits, competition kit, and shoreline spirit wear.',
-    href: gearCardHref,
-    cta: gearCardCta,
-    arrow: gearCardExternal ? '↗' : '→',
-    external: gearCardExternal,
-    seasonal: !uniformStoreLive && !merchStoreLive,
+    title: 'Live River Conditions',
+    description: 'Bookmarkable USGS Freemans Bridge flow & gage height, live Alplaus wind speed & direction, and NWS Albany alerts.',
+    href: '/conditions',
+    cta: 'Check River & Wind',
+    arrow: '→',
+    external: false,
+    seasonal: false,
   },
 ];
 
+const crewlabCards = [
+  {
+    group: 'For Your Athlete',
+    title: 'Coaching That Finds Them',
+    body: 'Practice video is tagged to your rower with coach notes so technique feedback never gets lost in a group chat.',
+  },
+  {
+    group: 'For Your Athlete',
+    title: 'Wellness, Not Just Watts',
+    body: 'Daily check-ins on sleep, mood, and soreness give coaches early insight to prevent burnout or injury.',
+  },
+  {
+    group: 'For Your Athlete',
+    title: 'Accountability + Belonging',
+    body: 'Training journals, team feed, and shared workouts keep athletes connected on land days and breaks.',
+  },
+  {
+    group: 'For How We Run the Club',
+    title: 'One Place to Communicate',
+    body: 'Calendar, RSVPs, lineups, and time-critical weather or race-day updates live together — no chasing texts.',
+  },
+  {
+    group: 'For How We Run the Club',
+    title: 'SafeSport by Design',
+    body: 'SafeSport-aligned messaging with parent visibility, full audit trail, and no private coach-to-minor texts.',
+  },
+  {
+    group: 'For How We Run the Club',
+    title: 'Less Admin, More Coaching',
+    body: 'Registration, e-waivers, attendance, and payments in one platform so coaches stay focused on athletes.',
+  },
+];
+
+const clubCommittees = [
+  'Boathouse Committee',
+  'Merchandise Committee',
+  'Regatta Committee',
+  'Events & Fundraising Committee',
+];
+
 const categorySubtitles: Record<string, string> = {
-  Forms: 'Required athletic forms, club policies, and USRowing membership links.',
-  'River Conditions': 'Live USGS river flow and stage gauges near our Alplaus boathouse stretch.',
+  Forms: 'Team handbook and USRowing membership links (medical waivers are e-signed in CrewLAB).',
+  'River Conditions': 'Live Freemans Bridge USGS gauge and Alplaus wind/weather dashboard.',
   Gear: 'Official Spartan racing unisuits and BHROW apparel stores.',
 };
 ---
 
 <BaseLayout
   title="Rowers & Families Hub"
-  description="Weekly essentials and resource directory for Burnt Hills Rowing Association athletes and families — CrewLAB, regatta schedule, uniforms, forms, USRowing club code XA7BH, and river gauges."
+  description="Weekly essentials and resource directory for Burnt Hills Rowing Association athletes and families — CrewLAB, regatta schedule, uniforms, handbook, USRowing club code XA7BH, and live Mohawk River conditions."
 >
   <!-- HERO HEADER BAND -->
   <section class="bg-maroon-900 py-14 text-white sm:py-18">
@@ -110,7 +154,7 @@ const categorySubtitles: Record<string, string> = {
           Rowers &amp; Families Hub
         </h1>
         <p class="mt-4 text-base leading-relaxed text-white/85 sm:text-lg">
-          Your day-to-day command center for CrewLAB, regatta schedules, required paperwork, Mohawk River conditions, team uniforms, and family volunteer commitments.
+          Your day-to-day command center for CrewLAB, regatta schedules, handbook &amp; USRowing links, live Mohawk River conditions, boathouse pickup rules, team uniforms, and family volunteering.
         </p>
 
         <!-- Sub-section Nav Pills -->
@@ -118,12 +162,17 @@ const categorySubtitles: Record<string, string> = {
           <a href="/rowers/schedule" class="btn-on-dark px-4 py-2 text-xs">
             Regatta Schedule &amp; Results <span aria-hidden="true">→</span>
           </a>
+          <a href="/conditions" class="btn-ghost-on-dark px-4 py-2 text-xs">
+            Live River Conditions
+          </a>
           <a href="/rowers/faqs" class="btn-ghost-on-dark px-4 py-2 text-xs">
             FAQs
           </a>
-          <a href="/rowers/recruiting" class="btn-ghost-on-dark px-4 py-2 text-xs">
-            College Recruiting
-          </a>
+          {siteConfig.show_recruiting_page && (
+            <a href="/rowers/recruiting" class="btn-ghost-on-dark px-4 py-2 text-xs">
+              College Recruiting
+            </a>
+          )}
         </div>
       </div>
     </div>
@@ -132,13 +181,18 @@ const categorySubtitles: Record<string, string> = {
   <!-- WEEKLY ESSENTIALS -->
   <section class="bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
-          Weekly Essentials
-        </h2>
-        <p class="mt-2 text-sm text-ink-700 sm:text-base">
-          Direct access to the core tools, race schedules, forms, and gear BHRA families use every week.
-        </p>
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="max-w-2xl">
+          <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            Weekly Essentials
+          </h2>
+          <p class="mt-2 text-sm text-ink-700 sm:text-base">
+            Direct access to the core tools, race schedules, forms, and live conditions BHRA families use every week.
+          </p>
+        </div>
+        <a href="/about#boathouse-pickup" class="text-sm font-semibold text-maroon-900 hover:underline">
+          Boathouse Drop-Off &amp; Pickup Map <span aria-hidden="true">→</span>
+        </a>
       </div>
 
       <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -186,13 +240,23 @@ const categorySubtitles: Record<string, string> = {
   <!-- RESOURCE DIRECTORY (from CMS) -->
   <section id="resource-directory" class="scroll-mt-24 border-t border-border bg-surface py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
-          Resource Directory
-        </h2>
-        <p class="mt-2 text-sm text-ink-700 sm:text-base">
-          Organized forms, Mohawk River gauges, and seasonal gear links maintained by the BHRA coaching staff and board.
-        </p>
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="max-w-2xl">
+          <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            Resource Directory
+          </h2>
+          <p class="mt-2 text-sm text-ink-700 sm:text-base">
+            Organized handbook &amp; USRowing links, live Mohawk River gauges, and seasonal gear stores maintained by the BHRA coaching staff and board.
+          </p>
+        </div>
+        <a
+          href={gearCardHref}
+          target={gearCardExternal ? '_blank' : undefined}
+          rel={gearCardExternal ? 'noopener noreferrer' : undefined}
+          class="text-sm font-semibold text-maroon-900 hover:underline"
+        >
+          {gearCardCta} <span aria-hidden="true">{gearCardExternal ? '↗' : '→'}</span>
+        </a>
       </div>
 
       <div class="mt-10 grid gap-8 lg:grid-cols-3">
@@ -268,6 +332,83 @@ const categorySubtitles: Record<string, string> = {
             </div>
           );
         })}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CREWLAB (Slide 13) -->
+  <section class="border-t border-border bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+            Team Communications &amp; Training · CrewLAB
+          </p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            Why We Use CrewLAB
+          </h2>
+          <p class="mt-2 text-sm text-ink-700 sm:text-base">
+            Time-critical practice changes, race-day schedules, medical e-waivers, and technique coaching all live in CrewLAB.
+          </p>
+        </div>
+        <a
+          href={siteConfig.crewlab_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary shrink-0"
+        >
+          Open CrewLAB <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {crewlabCards.map((card) => (
+          <div class="rounded-xl border border-border bg-surface p-6">
+            <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+              {card.group}
+            </p>
+            <h3 class="mt-1.5 font-display text-2xl font-bold uppercase text-ink-900">
+              {card.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">
+              {card.body}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAMILY VOLUNTEERING & CLUB COMMITTEES (Slides 14–15) -->
+  <section class="bg-maroon-900 py-14 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <p class="text-xs font-bold uppercase tracking-wider text-gold-400">
+            Membership Is the Lifeblood of BHRA
+          </p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-white sm:text-4xl">
+            Get Involved — No Rowing Experience Needed
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
+            From regatta food tents, mowing the lawn (club riding mower provided), filling gas cans (reimbursed), and launch motor maintenance to Spring &amp; Fall boathouse clean-up days, parent volunteers make every season possible.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {clubCommittees.map((c) => (
+              <span class="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold text-white">
+                {c}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+          <a href="/about/coaches#committees" class="btn-on-dark">
+            Explore Committees <span aria-hidden="true">→</span>
+          </a>
+          <a href="/contact?topic=Regatta+Volunteering" class="btn-ghost-on-dark">
+            Volunteer With BHRA
+          </a>
+        </div>
       </div>
     </div>
   </section>

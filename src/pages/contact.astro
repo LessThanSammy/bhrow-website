@@ -9,7 +9,7 @@ const hasFormEndpoint = Boolean(siteConfig.contact_apps_script_url?.trim());
 const topics = [
   'Youth Programs',
   'Learn to Row',
-  'Adult Masters',
+  'Masters Rowing',
   'Mohawk Fall Classic',
   'Regatta Volunteering',
   'Sponsorship & Donations',
@@ -18,24 +18,29 @@ const topics = [
 
 const roleEmails = [
   {
+    label: 'Program Director (Sean Jackson)',
+    email: siteConfig.email_program_director,
+    note: 'Youth competitive & modified programs, seasonal schedules, coaching, and college recruiting inquiries.',
+  },
+  {
     label: 'General Club Inquiries',
     email: siteConfig.email_info,
-    note: 'Youth programs, Learn to Row, schedules, and general questions.',
+    note: 'Learn to Row, new family questions, and general club inquiries.',
   },
   {
-    label: 'Club President',
+    label: 'Club President (Martin Rodgers)',
     email: siteConfig.email_president,
-    note: 'Scholastic coordination, governance, and club leadership.',
+    note: 'Scholastic coordination, scholarships, governance, and club leadership.',
   },
   {
-    label: 'Treasurer',
+    label: 'Treasurer (Pavlo Zadarej)',
     email: siteConfig.email_treasurer,
     note: 'Dues, scholarships, 501(c)(3) tax receipts, and employer matching.',
   },
   {
-    label: 'Adult & Masters Rowing',
+    label: 'Masters Rowing (Larry Smith)',
     email: siteConfig.email_masters,
-    note: 'Adult Learn-to-Row and Masters rowing inquiries.',
+    note: 'Masters rowing (21+ USRowing; club open to adults 18+) and Adult Learn-to-Row inquiries.',
   },
 ];
 
@@ -49,7 +54,7 @@ const socialLinks = [
 
 <BaseLayout
   title="Contact Us"
-  description="Contact Burnt Hills Rowing Association (BHROW). Send an inquiry, find our Alplaus Boathouse and PO Box 248 mailing address, or reach club officers directly."
+  description="Contact Burnt Hills Rowing Association (BHROW). Reach Program Director Sean Jackson, club officers, or Masters Rowing, and find our Alplaus Boathouse and PO Box 248 mailing address."
 >
   <!-- Page Header -->
   <section class="bg-maroon-900 py-14 text-white sm:py-20">
@@ -58,7 +63,7 @@ const socialLinks = [
         Contact Burnt Hills Rowing
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-        Have a question about Learn to Row, youth competitive seasons, Adult Masters, the Mohawk Fall Classic, or supporting BHROW? Send us a message below or reach out to our team directly.
+        Have a question about Learn to Row, youth competitive seasons, Masters Rowing, the Mohawk Fall Classic, or supporting BHROW? Send us a message below or reach out to our team directly.
       </p>
     </div>
   </section>
@@ -290,13 +295,17 @@ const socialLinks = [
 
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  // Pre-select topic from ?topic= query string
+  // Pre-select topic from ?topic= query string (with legacy alias support)
   if (topicSelect) {
     const params = new URLSearchParams(window.location.search);
-    const requestedTopic = params.get('topic')?.trim();
-    if (requestedTopic) {
+    const rawRequestedTopic = params.get('topic')?.trim();
+    if (rawRequestedTopic) {
+      const normalizedTopic =
+        rawRequestedTopic.toLowerCase() === 'adult masters'
+          ? 'Masters Rowing'
+          : rawRequestedTopic;
       const matchedOption = Array.from(topicSelect.options).find(
-        (opt) => opt.value.toLowerCase() === requestedTopic.toLowerCase()
+        (opt) => opt.value.toLowerCase() === normalizedTopic.toLowerCase()
       );
       if (matchedOption) {
         topicSelect.value = matchedOption.value;

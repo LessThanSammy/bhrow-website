@@ -24,6 +24,14 @@
   --color-status-open-text: #065F46;
   --color-status-open-border: #A7F3D0;
 
+  --color-status-closing-bg: #FFF7ED;
+  --color-status-closing-text: #9A3412;
+  --color-status-closing-border: #FDBA74;
+
+  --color-status-in-progress-bg: #F3E8EA;
+  --color-status-in-progress-text: #551825;
+  --color-status-in-progress-border: #D4AAB3;
+
   --color-status-soon-bg: #FFFBEB;
   --color-status-soon-text: #92400E;
   --color-status-soon-border: #FDE68A;
@@ -133,6 +141,18 @@
   background-color: var(--color-status-open-bg);
   color: var(--color-status-open-text);
   border-color: var(--color-status-open-border);
+}
+
+.badge-closing {
+  background-color: var(--color-status-closing-bg);
+  color: var(--color-status-closing-text);
+  border-color: var(--color-status-closing-border);
+}
+
+.badge-in-progress {
+  background-color: var(--color-status-in-progress-bg);
+  color: var(--color-status-in-progress-text);
+  border-color: var(--color-status-in-progress-border);
 }
 
 .badge-soon {

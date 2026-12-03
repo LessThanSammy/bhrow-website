@@ -8,7 +8,13 @@ import {
   getNextUpcomingRegatta,
   getSyncedMedia,
 } from '../lib/cms';
-import { formatDateRange, formatDisplayDate } from '../lib/format';
+import {
+  formatDateRange,
+  formatDisplayDate,
+  formatSeasonMonthRange,
+  getProgramStatusBadgeClass,
+  sortProgramsChronologically,
+} from '../lib/format';
 
 const { siteConfig, news } = getSiteAndNews();
 const { programs } = getProgramsAndCoaches();
@@ -17,11 +23,17 @@ const { sponsors } = getSponsorsAndSupport();
 const syncedMedia = getSyncedMedia();
 
 const nextRegatta = getNextUpcomingRegatta();
-const upcomingRegattas = regattas.filter((r) => r.active && r.status === 'Upcoming').slice(0, 3);
-const recentResults = regattas.filter((r) => r.active && r.status === 'Completed').slice(0, 3);
+const upcomingRegattas = regattas
+  .filter((r) => r.active && r.status === 'Upcoming')
+  .sort((a, b) => a.start_date.localeCompare(b.start_date))
+  .slice(0, 3);
+const recentResults = regattas
+  .filter((r) => r.active && r.status === 'Completed')
+  .sort((a, b) => b.start_date.localeCompare(a.start_date))
+  .slice(0, 3);
 const latestNews = news.filter((n) => n.active).slice(0, 4);
 const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order - b.order);
-const allPrograms = programs.filter((p) => p.active).sort((a, b) => a.order - b.order);
+const allPrograms = sortProgramsChronologically(programs.filter((p) => p.active));
 
 const fallbackHeroSlides = [
   {
@@ -72,12 +84,6 @@ const highlightPool =
 const highlightPhotos = highlightPool.slice(0, 4);
 
 const boathousePhoto = syncedMedia.boathouse[0] ?? '/images/boathouse-crew.webp';
-
-const badgeClass = (status: string) => {
-  if (status === 'Open') return 'badge-open';
-  if (status === 'Coming Soon') return 'badge-soon';
-  return 'badge-closed';
-};
 ---
 
 <BaseLayout title="Home">
@@ -114,7 +120,7 @@ const badgeClass = (status: string) => {
           Excellence in Motion on the Mohawk River
         </h1>
         <p class="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
-          Burnt Hills Rowing Association has trained confident student-athletes in grades 7–12 since {siteConfig.stat_founded} — welcoming complete beginners and building crews ready for collegiate rowing.
+          Burnt Hills Rowing Association has trained Capital Region youth (grades 7–12) and Masters athletes since {siteConfig.stat_founded} — welcoming complete beginners, developing championship high school crews, and building a thriving Masters rowing community.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-4">
           <a href="/programs/learn-to-row" class="btn-on-dark">
@@ -122,7 +128,7 @@ const badgeClass = (status: string) => {
             <span aria-hidden="true">→</span>
           </a>
           <a href="/programs" class="btn-ghost-on-dark">
-            Explore All Programs
+            Explore Youth &amp; Masters
           </a>
         </div>
 
@@ -166,7 +172,7 @@ const badgeClass = (status: string) => {
     <div class="mx-auto grid max-w-7xl divide-y divide-border px-4 sm:px-6 md:grid-cols-3 md:divide-x md:divide-y-0 lg:px-8">
       <div class="py-5 md:pr-6">
         <p class="font-display text-lg font-bold uppercase tracking-wide text-maroon-900">No Experience or Gear Needed</p>
-        <p class="mt-1 text-sm text-ink-700">Most rowers start in 7th–10th grade. BHROW provides every boat, oar, and life jacket.</p>
+        <p class="mt-1 text-sm text-ink-700">Most rowers start in 7th–10th grade or Masters Learn-to-Row. BHROW provides every boat, oar, and life jacket.</p>
       </div>
       <div class="py-5 md:px-6">
         <p class="font-display text-lg font-bold uppercase tracking-wide text-maroon-900">Safety First on the Water</p>
@@ -174,12 +180,17 @@ const badgeClass = (status: string) => {
       </div>
       <div class="py-5 md:pl-6">
         <p class="font-display text-lg font-bold uppercase tracking-wide text-maroon-900">Scholarships Available</p>
-        <p class="mt-1 text-sm text-ink-700">Need-based support through the Judson Lee Rudgers Scholarship ensures finances never block an athlete.</p>
+        <p class="mt-1 text-sm text-ink-700">
+          Need-based Spring &amp; Fall support through the Judson Lee Rudgers Scholarship ensures finances never block an athlete.{' '}
+          <a href="/support#donate" class="font-semibold text-maroon-900 underline decoration-maroon-900/40 underline-offset-2 hover:text-maroon-700">
+            Learn more →
+          </a>
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- BAND 3: Clean 2-Path Split Funnel + Compact Year-Round Season Status Table -->
+  <!-- BAND 3: Youth & Masters Funnel + Chronological Year-Round Season Schedule -->
   <section class="bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
@@ -187,28 +198,35 @@ const badgeClass = (status: string) => {
           Find Your Seat in the Boat
         </h2>
         <p class="mt-3 text-base text-ink-700">
-          Choose your starting point below — whether your student has never held an oar or is training for spring championships.
+          Whether your student-athlete is trying crew for the first time, racing across four youth seasons, or you are an adult looking to join our Masters community on the Mohawk River.
         </p>
       </div>
 
-      <div class="mt-10 grid gap-6 lg:grid-cols-2">
-        <!-- Path 1: New to Rowing -->
-        <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-7 sm:p-8">
+      <div class="mt-10 grid gap-6 lg:grid-cols-12">
+        <!-- Primary Path (Left): Youth Rowing (Grades 7–12) -->
+        <div class="flex flex-col justify-between rounded-xl border border-maroon-900/20 bg-surface p-7 sm:p-8 lg:col-span-7">
           <div>
-            <span class="inline-flex items-center rounded-md bg-maroon-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-maroon-900">
-              Beginners Welcome · Grades 7–12 &amp; Adults
+            <span class="inline-flex items-center rounded-md bg-maroon-900 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+              Youth Rowing · Grades 7–12
             </span>
             <h3 class="mt-4 font-display text-3xl font-bold uppercase text-maroon-900">
-              New to Rowing?
+              Youth Beginners &amp; 4-Season Competitive Crew
             </h3>
             <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
-              We teach everything from scratch — boat handling, two-oar sculling, water safety, and teamwork — in a supportive, low-pressure environment.
+              We teach everything from scratch — boat handling, two-oar sculling, and water safety — and guide returning athletes across four seasons on 10 miles of Mohawk River water and inside our heated 4,500 sq ft strength gym.
             </p>
-            <ul class="mt-5 space-y-2 text-sm font-medium text-ink-900">
+            <ul class="mt-5 space-y-1.5 text-sm font-medium text-ink-900">
               <li>
                 <a href="/programs/learn-to-row" class="inline-flex min-h-[40px] items-center gap-2 text-maroon-900 hover:underline">
                   <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" aria-hidden="true"></span>
-                  <span>Summer Learn-to-Row Camps (Youth &amp; Adults 18+)</span>
+                  <span>New to Rowing? Summer Learn-to-Row Camps (Rising 7th Grade+)</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="/programs" class="inline-flex min-h-[40px] items-center gap-2 text-maroon-900 hover:underline">
+                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" aria-hidden="true"></span>
+                  <span>4-Season Youth Pathway (Winter, Spring, Summer &amp; Fall)</span>
                   <span aria-hidden="true">→</span>
                 </a>
               </li>
@@ -220,79 +238,102 @@ const badgeClass = (status: string) => {
                 </a>
               </li>
             </ul>
+            <p class="mt-4 text-xs font-semibold text-ink-600">
+              Spring Youth Racing is affiliated with BH-BL Schools (grades 7–12). Fall, Winter, Summer, and Learn to Row welcome youth from across the Capital Region.
+            </p>
           </div>
-          <div class="mt-6 border-t border-border pt-5">
-            <a href="/programs/learn-to-row" class="btn-primary w-full sm:w-auto">
+          <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-5">
+            <a href="/programs/learn-to-row" class="btn-primary">
               Start With Learn to Row
+            </a>
+            <a href="/programs" class="btn-secondary">
+              Explore Youth Seasons
             </a>
           </div>
         </div>
 
-        <!-- Path 2: Returning & Competitive -->
-        <div class="flex flex-col justify-between rounded-xl border border-maroon-900/20 bg-white p-7 sm:p-8">
+        <!-- Secondary Path (Right): Masters Rowing (Adults 18+ / USRowing 21+) -->
+        <div class="flex flex-col justify-between rounded-xl border border-border bg-white p-7 sm:p-8 lg:col-span-5">
           <div>
-            <span class="inline-flex items-center rounded-md bg-maroon-900 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
-              4-Season Competitive Path
+            <span class="inline-flex items-center rounded-md bg-maroon-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-maroon-900">
+              Masters Rowing · Adults 18+
             </span>
             <h3 class="mt-4 font-display text-3xl font-bold uppercase text-maroon-900">
-              Returning &amp; Experienced Rowers
+              Masters Rowing &amp; Adult Learn-to-Row
             </h3>
             <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
-              Train year-round on 12 miles of Mohawk River water and in our heated 4,500 sq ft indoor strength gym. Compete at NYS Championships, Head of the Fish, and Scholastic Nationals.
+              Join a welcoming community of adult rowers training on 10 miles of scenic Mohawk River water in summer/fall and indoors through winter — with optional local racing at the Aqueduct Hat Race, Head of the Hudson, and Mohawk Fall Classic.
             </p>
-            <p class="mt-4 text-xs font-semibold text-ink-600">
-              Note: Spring Scholastic racing is for BH-BL School District students (grades 7–12). Fall, Winter, Summer, and Adult Masters are open to all local communities.
+            <p class="mt-4 rounded-lg bg-surface px-4 py-3 text-xs leading-relaxed text-ink-700">
+              <strong class="text-ink-900">What is Masters?</strong> Masters is USRowing’s designation for rowers 21 and older, and BHRA welcomes adult club members 18+ — both experienced rowers and first-time beginners via Masters Learn-to-Row.
             </p>
           </div>
           <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-5">
-            <a href="/programs" class="btn-secondary">
-              Compare All 6 Programs
+            <a href="/programs/adult" class="btn-primary">
+              Explore Masters Rowing
             </a>
-            <a href="/rowers" class="inline-flex min-h-[44px] items-center gap-1 px-2 text-sm font-semibold text-maroon-900 hover:underline">
-              <span>Rowers &amp; Families Hub</span>
+            <a href="/programs/learn-to-row" class="inline-flex min-h-[44px] items-center gap-1 px-2 text-sm font-semibold text-maroon-900 hover:underline">
+              <span>Masters Learn-to-Row</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
       </div>
 
-      <!-- Compact Year-Round Season Directory (breaks card monoculture) -->
+      <!-- Compact Chronological Year-Round Season Directory (driven by CMS Sheet start/end dates) -->
       <div class="mt-12 border-t border-border pt-10">
         <div class="flex flex-wrap items-baseline justify-between gap-4">
-          <h3 class="font-display text-2xl font-extrabold uppercase text-ink-900 sm:text-3xl">
-            Season-by-Season Schedule &amp; Status
-          </h3>
+          <div>
+            <h3 class="font-display text-2xl font-extrabold uppercase text-ink-900 sm:text-3xl">
+              Season-by-Season Schedule &amp; Status
+            </h3>
+            <p class="mt-1 text-sm text-ink-600">
+              Ordered chronologically starting with our current and upcoming seasons across the annual rowing calendar.
+            </p>
+          </div>
           <a href="/programs" class="text-sm font-semibold text-maroon-900 hover:underline">
             <span>Full Program Details</span>
             <span aria-hidden="true"> →</span>
           </a>
         </div>
 
-        <div class="mt-5 divide-y divide-border border-y border-border">
-          {allPrograms.map((p) => (
-            <a
-              href={`/programs/${p.slug}`}
-              class="group grid items-center gap-3 py-4 transition-colors hover:bg-surface/70 sm:grid-cols-12 sm:px-3"
-            >
-              <div class="sm:col-span-4">
-                <span class="font-display text-xl font-bold uppercase text-ink-900 group-hover:text-maroon-900">
-                  {p.title}
-                </span>
-              </div>
-              <div class="text-sm text-ink-700 sm:col-span-4">
-                {p.grades_or_age}
-              </div>
-              <div class="flex items-center justify-between gap-3 sm:col-span-4 sm:justify-end">
-                <span class:list={['inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide', badgeClass(p.status)]}>
-                  {p.status}
-                </span>
-                <span class="text-sm font-semibold text-maroon-900">
-                  <span>Details</span>
-                  <span aria-hidden="true"> →</span>
-                </span>
-              </div>
-            </a>
-          ))}
+        <div class="mt-5 divide-y divide-border border-y border-border" data-season-schedule>
+          {allPrograms.map((p) => {
+            const monthRange = formatSeasonMonthRange(p.start_date, p.end_date, p.season_label);
+            return (
+              <a
+                href={`/programs/${p.slug}`}
+                data-program-slug={p.slug}
+                class="group grid items-center gap-3 py-4 transition-colors hover:bg-surface/70 sm:grid-cols-12 sm:px-3"
+              >
+                <div class="sm:col-span-2">
+                  <span class="inline-flex items-center rounded-md bg-maroon-50 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-maroon-900 tabular-nums">
+                    {monthRange}
+                  </span>
+                </div>
+                <div class="sm:col-span-4">
+                  <span class="block font-display text-xl font-bold uppercase text-ink-900 group-hover:text-maroon-900">
+                    {p.title}
+                  </span>
+                  <span class="mt-0.5 block text-xs text-ink-600">
+                    {p.dates_summary}
+                  </span>
+                </div>
+                <div class="text-sm text-ink-700 sm:col-span-3">
+                  {p.grades_or_age}
+                </div>
+                <div class="flex items-center justify-between gap-3 sm:col-span-3 sm:justify-end">
+                  <span class:list={['inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide', getProgramStatusBadgeClass(p.status)]}>
+                    {p.status}
+                  </span>
+                  <span class="text-sm font-semibold text-maroon-900">
+                    <span>Details</span>
+                    <span aria-hidden="true"> →</span>
+                  </span>
+                </div>
+              </a>
+            );
+          })}
         </div>
       </div>
     </div>
@@ -379,16 +420,60 @@ const badgeClass = (status: string) => {
           aria-labelledby="tab-upcoming"
           class="mt-6 grid divide-y divide-white/15 overflow-hidden rounded-lg border border-white/15 bg-maroon-950/50 md:grid-cols-3 md:divide-x md:divide-y-0"
         >
-          {upcomingRegattas.map((r) => (
-            <div class="p-5">
-              <p class="text-xs font-bold uppercase tracking-wider text-gold-400 tabular-nums">
-                {formatDateRange(r.start_date, r.end_date)} · {r.season}
-              </p>
-              <h3 class="mt-1.5 font-display text-2xl font-bold uppercase text-white">{r.name}</h3>
-              <p class="mt-1 text-xs text-white/80">{r.location}</p>
-              <p class="mt-3 text-sm leading-relaxed text-white/85">{r.summary_or_results}</p>
-            </div>
-          ))}
+          {upcomingRegattas.map((r) => {
+            const isHomeRegatta = r.slug.includes('mohawk-fall-classic');
+            return (
+              <div class="flex flex-col justify-between p-5">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-gold-400 tabular-nums">
+                    {formatDateRange(r.start_date, r.end_date)} · {r.season}
+                  </p>
+                  <h3 class="mt-1.5 font-display text-2xl font-bold uppercase text-white">
+                    <a
+                      href={isHomeRegatta ? '/regatta' : '/rowers/schedule#upcoming'}
+                      class="hover:text-gold-400 hover:underline"
+                    >
+                      {r.name}
+                    </a>
+                  </h3>
+                  <p class="mt-1 text-xs text-white/80">{r.location}</p>
+                  <p class="mt-3 text-sm leading-relaxed text-white/85">{r.summary_or_results}</p>
+                </div>
+                <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/15 pt-3 text-xs font-bold uppercase tracking-wider">
+                  {isHomeRegatta && (
+                    <a href="/regatta" class="text-gold-400 hover:underline">
+                      Regatta Hub <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                  {r.regatta_central_url && (
+                    <a
+                      href={r.regatta_central_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-white/90 hover:text-gold-400 hover:underline"
+                    >
+                      Regatta Central <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {r.results_url && (
+                    <a
+                      href={r.results_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-white/90 hover:text-gold-400 hover:underline"
+                    >
+                      Live Results <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {!isHomeRegatta && (
+                    <a href="/rowers/schedule#upcoming" class="text-gold-400 hover:underline">
+                      Schedule &amp; Details <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         <div
@@ -399,13 +484,49 @@ const badgeClass = (status: string) => {
           class="mt-6 grid divide-y divide-white/15 overflow-hidden rounded-lg border border-white/15 bg-maroon-950/50 md:grid-cols-3 md:divide-x md:divide-y-0"
         >
           {recentResults.map((r) => (
-            <div class="p-5">
-              <p class="text-xs font-bold uppercase tracking-wider text-gold-400 tabular-nums">
-                {formatDateRange(r.start_date, r.end_date)} · Final
-              </p>
-              <h3 class="mt-1.5 font-display text-2xl font-bold uppercase text-white">{r.name}</h3>
-              <p class="mt-1 text-xs text-white/80">{r.location}</p>
-              <p class="mt-3 text-sm leading-relaxed text-white/85">{r.summary_or_results}</p>
+            <div class="flex flex-col justify-between p-5">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-gold-400 tabular-nums">
+                  {formatDateRange(r.start_date, r.end_date)} · Final
+                </p>
+                <h3 class="mt-1.5 font-display text-2xl font-bold uppercase text-white">
+                  <a
+                    href={r.results_url || '/rowers/schedule#results'}
+                    target={r.results_url ? '_blank' : undefined}
+                    rel={r.results_url ? 'noopener noreferrer' : undefined}
+                    class="hover:text-gold-400 hover:underline"
+                  >
+                    {r.name}
+                  </a>
+                </h3>
+                <p class="mt-1 text-xs text-white/80">{r.location}</p>
+                <p class="mt-3 text-sm leading-relaxed text-white/85">{r.summary_or_results}</p>
+              </div>
+              <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/15 pt-3 text-xs font-bold uppercase tracking-wider">
+                {r.results_url && (
+                  <a
+                    href={r.results_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-gold-400 hover:underline"
+                  >
+                    Official Results <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {r.regatta_central_url && (
+                  <a
+                    href={r.regatta_central_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-white/90 hover:text-gold-400 hover:underline"
+                  >
+                    Regatta Central <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                <a href="/rowers/schedule#results" class="text-white/90 hover:text-gold-400 hover:underline">
+                  Schedule &amp; Photos <span aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
           ))}
         </div>
@@ -423,12 +544,12 @@ const badgeClass = (status: string) => {
             Our Boathouse &amp; Year-Round Indoor Gym on the Mohawk River
           </h2>
           <p class="mt-4 text-base leading-relaxed text-ink-700">
-            Located five minutes from BH-BL High School at {siteConfig.boathouse_address}, our boathouse sits on a calm, 12-mile stretch of the Mohawk River between Lock 7 and Lock 8 — paired with our heated 4,500 sq ft Patrick C. Breslin Strength Training Facility.
+            Located five minutes from BH-BL High School at {siteConfig.boathouse_address}, our 12,000 sq ft boathouse sits on a calm, 10-mile stretch of the Mohawk River between Lock 7 and Lock 8 — paired with our heated 4,500 sq ft Patrick C. Breslin Strength Training Facility.
           </p>
           <ul class="mt-6 space-y-3 text-sm text-ink-900">
             <li class="flex items-start gap-3">
               <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-maroon-900" aria-hidden="true"></span>
-              <span><strong>160+ Feet of Docks:</strong> Room to launch three full eight-rower boats simultaneously onto prime race water.</span>
+              <span><strong>200+ Feet of Docks:</strong> Room to launch three full eight-rower boats simultaneously onto prime race water.</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-maroon-900" aria-hidden="true"></span>
@@ -436,13 +557,23 @@ const badgeClass = (status: string) => {
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-maroon-900" aria-hidden="true"></span>
-              <span><strong>Collegiate Pathway:</strong> Preparing high school rowers to thrive in college programs — all the way to the Olympic stage.</span>
+              <span><strong>Collegiate &amp; Lifelong Pathway:</strong> Preparing high school rowers for college programs while welcoming Masters rowers for life.</span>
             </li>
           </ul>
-          <div class="mt-8 flex flex-wrap gap-4">
+          <div class="mt-8 flex flex-wrap items-center gap-4">
             <a href="/about" class="btn-primary">Explore the Boathouse</a>
-            <a href="/rowers/recruiting" class="btn-secondary">Collegiate &amp; Alumni Pathway</a>
+            {siteConfig.show_recruiting_page ? (
+              <a href="/rowers/recruiting" class="btn-secondary">Collegiate &amp; Alumni Pathway</a>
+            ) : (
+              <a href="/about/alumni" class="btn-secondary">Alumni &amp; Medalists</a>
+            )}
           </div>
+          <p class="mt-4 text-xs font-medium text-ink-600">
+            Heading to the docks?{' '}
+            <a href="/conditions" class="font-semibold text-maroon-900 underline decoration-maroon-900/35 underline-offset-2 hover:text-maroon-700">
+              Live Mohawk River Conditions &amp; Wind →
+            </a>
+          </p>
         </div>
 
         <div class="lg:col-span-6">

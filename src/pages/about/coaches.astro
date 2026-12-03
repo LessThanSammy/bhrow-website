@@ -35,7 +35,7 @@ const philosophyPillars = [
   },
   {
     title: 'Fundamentals Before Speed',
-    body: 'Middle schoolers build balance and boat feel in sculling shells before progressing into competitive sweep and sculling lineups in high school.',
+    body: 'Middle schoolers build balance and boat feel in sculling shells for two years before progressing into competitive sweep and sculling lineups in high school.',
   },
   {
     title: 'Teamwork & Sportsmanship',
@@ -43,14 +43,33 @@ const philosophyPillars = [
   },
   {
     title: 'Lifelong Athlete Development',
-    body: 'Whether an athlete rows for fitness, high school pride, or collegiate recruiting, our coaches support long-term growth in body and character.',
+    body: 'Whether an athlete rows for fitness, high school pride, collegiate rowing, or Masters camaraderie, our coaches support long-term growth in body and character.',
+  },
+];
+
+const clubCommittees = [
+  {
+    name: 'Boathouse Committee',
+    detail: 'Spring & Fall boathouse clean-up days, lawn mowing (club riding mower provided), dock upkeep, and launch maintenance.',
+  },
+  {
+    name: 'Merchandise Committee',
+    detail: 'Coordinate seasonal team uniform orders, spirit wear windows, and Mohawk Fall Classic apparel.',
+  },
+  {
+    name: 'Regatta Committee',
+    detail: 'Help plan and host our signature Mohawk Fall Classic and coordinate away-regatta hospitality & food tents.',
+  },
+  {
+    name: 'Events & Fundraising Committee',
+    detail: 'Organize the annual September Marathon Row celebration, community sponsorships, and family social events.',
   },
 ];
 ---
 
 <BaseLayout
   title="Coaches & Board of Directors"
-  description="Meet the Burnt Hills Rowing Association coaching staff, our coaching philosophy, and the volunteer Board of Directors."
+  description="Meet the Burnt Hills Rowing Association coaching staff, our coaching philosophy, the volunteer Board of Directors, and our four club committees."
 >
   <!-- Page Header -->
   <section class="bg-maroon-900 py-14 text-white sm:py-20">
@@ -62,7 +81,7 @@ const philosophyPillars = [
         Coaches &amp; Board of Directors
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-        BHRA is led by dedicated coaches on the water and an all-volunteer Board of Directors committed to growing competitive and recreational rowing in the Burnt Hills community.
+        BHRA is led by dedicated coaches on the water and an all-volunteer Board of Directors committed to growing competitive youth and Masters rowing in the Burnt Hills community.
       </p>
     </div>
   </section>
@@ -75,7 +94,7 @@ const philosophyPillars = [
           Coaching Staff
         </h2>
         <p class="mt-3 text-base text-ink-700">
-          Our coaches guide youth and adult crews across all four seasons, pairing technical instruction with smart conditioning and a welcoming boathouse culture.
+          Our coaches guide youth and Masters crews across all four seasons, pairing technical instruction with smart conditioning and a welcoming boathouse culture.
         </p>
       </div>
 
@@ -145,7 +164,7 @@ const philosophyPillars = [
           BHRA Coaching Philosophy
         </h2>
         <p class="mt-3 text-base leading-relaxed text-white/85">
-          Every practice at the Alplaus Boathouse reflects our club mission: empowering athletes to reach their full potential in a safe environment that celebrates teamwork, sportsmanship, and excellence.
+          Every practice at the Alplaus Boathouse reflects our club mission: empowering athletes, coaches, and board members to reach their full potential in a safe environment that celebrates teamwork, sportsmanship, and excellence.
         </p>
       </div>
 
@@ -209,8 +228,8 @@ const philosophyPillars = [
               Board Directors
             </h3>
           </div>
-          <a href="/contact" class="text-sm font-semibold text-maroon-900 hover:underline">
-            Interested in Volunteering or Joining a Committee? <span aria-hidden="true">→</span>
+          <a href="#committees" class="text-sm font-semibold text-maroon-900 hover:underline">
+            Explore Club Committees &amp; Volunteering <span aria-hidden="true">↓</span>
           </a>
         </div>
 
@@ -235,16 +254,44 @@ const philosophyPillars = [
           ))}
         </ul>
 
+        <!-- 5. Official Club Committees & Hands-On Volunteering (Slides 14–15) -->
+        <div id="committees" class="mt-10 scroll-mt-24 border-t border-border pt-8">
+          <div class="max-w-3xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+              Membership Is the Lifeblood of BHRA
+            </p>
+            <h3 class="mt-1 font-display text-2xl font-extrabold uppercase text-ink-900 sm:text-3xl">
+              Club Committees &amp; Family Volunteering
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">
+              No rowing experience is necessary! Families keep BHRA thriving through Spring &amp; Fall boathouse work parties, regatta food tents, mowing the lawn (club riding mower provided), filling launch gas cans (reimbursed), launch motor upkeep, and joining one of our four committees:
+            </p>
+          </div>
+
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {clubCommittees.map((committee) => (
+              <div class="rounded-lg border border-border bg-surface p-5">
+                <h4 class="font-display text-xl font-bold uppercase text-maroon-900">
+                  {committee.name}
+                </h4>
+                <p class="mt-2 text-xs leading-relaxed text-ink-700">
+                  {committee.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
           <p class="text-sm text-ink-700">
-            General club inquiries can be sent to{' '}
-            <a href={`mailto:${siteConfig.email_info}`} class="font-semibold text-maroon-900 hover:underline">
-              {siteConfig.email_info}
+            Interested in joining a committee or volunteering? Email{' '}
+            <a href={`mailto:${siteConfig.email_president}`} class="font-semibold text-maroon-900 hover:underline">
+              {siteConfig.email_president}
             </a>{' '}
-            or through our online contact form.
+            or reach out through our online contact form.
           </p>
-          <a href="/contact" class="btn-primary">
-            Contact BHROW
+          <a href="/contact?topic=Regatta+Volunteering" class="btn-primary">
+            Join a Committee or Volunteer
           </a>
         </div>
       </div>

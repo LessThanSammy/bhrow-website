@@ -4,6 +4,16 @@ import { getSiteAndNews } from '../lib/cms';
 const { siteConfig } = getSiteAndNews();
 const currentPath = Astro.url.pathname;
 
+const rowerLinks = [
+  { label: 'Rowers & Families Hub', href: '/rowers' },
+  { label: 'Regatta Schedule & Results', href: '/rowers/schedule' },
+  { label: 'Live River Conditions', href: '/conditions' },
+  { label: 'FAQs', href: '/rowers/faqs' },
+  ...(siteConfig.show_recruiting_page
+    ? [{ label: 'College Recruiting & Bios', href: '/rowers/recruiting' }]
+    : []),
+];
+
 // 5 top-level nav items + Join / Register CTA (Contact lives under About & Footer)
 const navItems = [
   {
@@ -15,21 +25,21 @@ const navItems = [
         heading: 'Start Here',
         links: [
           { label: 'All Programs Overview', href: '/programs' },
-          { label: 'Learn to Row (Beginners)', href: '/programs/learn-to-row' },
+          { label: 'Learn to Row (Youth & Masters)', href: '/programs/learn-to-row' },
         ],
       },
       {
         heading: 'Youth Seasons (Grades 7–12)',
         links: [
-          { label: 'Spring Scholastic Sprint (BH-BL)', href: '/programs/spring' },
-          { label: 'Fall Youth Club Racing', href: '/programs/fall' },
           { label: 'Winter Indoor Training', href: '/programs/winter' },
+          { label: 'Spring Youth Racing (BH-BL)', href: '/programs/spring' },
           { label: 'Summer Returning & Competitive', href: '/programs/summer' },
+          { label: 'Fall Youth Racing', href: '/programs/fall' },
         ],
       },
       {
-        heading: 'Adults (18+)',
-        links: [{ label: 'Adult / Masters Rowing', href: '/programs/adult' }],
+        heading: 'Masters (18+)',
+        links: [{ label: 'Masters Rowing', href: '/programs/adult' }],
       },
     ],
   },
@@ -41,12 +51,7 @@ const navItems = [
     groups: [
       {
         heading: 'Team Hub',
-        links: [
-          { label: 'Rowers & Families Hub', href: '/rowers' },
-          { label: 'Regatta Schedule & Results', href: '/rowers/schedule' },
-          { label: 'FAQs', href: '/rowers/faqs' },
-          { label: 'College Recruiting & Bios', href: '/rowers/recruiting' },
-        ],
+        links: rowerLinks,
       },
     ],
   },
@@ -58,7 +63,8 @@ const navItems = [
       {
         heading: 'Burnt Hills Rowing',
         links: [
-          { label: 'Boathouse & River Conditions', href: '/about' },
+          { label: 'Boathouse & Pickup Guide', href: '/about' },
+          { label: 'Live River Conditions', href: '/conditions' },
           { label: 'Coaches & Board', href: '/about/coaches' },
           { label: 'History & 30th Anniversary', href: '/about/history' },
           { label: 'Alumni & Medalists', href: '/about/alumni' },

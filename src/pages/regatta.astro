@@ -1,9 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getRegattasAndResults, getSiteAndNews } from '../lib/cms';
+import { findSyncedAsset, getRegattasAndResults, getSiteAndNews, getSyncedMedia } from '../lib/cms';
 
 const { mohawkFallClassic } = getRegattasAndResults();
 const { siteConfig } = getSiteAndNews();
+const syncedMedia = getSyncedMedia();
+
+const crewlabLogo = findSyncedAsset(syncedMedia.sponsors, 'crewlab', 'CrewLAB');
 
 const isExternal = (url: string) => /^https?:\/\//.test(url);
 const volunteerHref = isExternal(mohawkFallClassic.volunteer_signup_url || '')
@@ -48,15 +51,15 @@ const volunteerRoles = [
     detail: 'Staff our hospitality tents, bake sale, and official Mohawk Fall Classic apparel booth.',
   },
   {
-    title: 'Finish Line & Course Support',
-    detail: 'Assist regatta officials, spotters, and awards distribution in front of the stage.',
+    title: 'Friday/Saturday Setup & Course',
+    detail: 'Assist with pre-race setup (docks, tents, buoys) on Friday/Saturday plus finish-line support Sunday.',
   },
 ];
 ---
 
 <BaseLayout
   title={mohawkFallClassic.event_name}
-  description={`${mohawkFallClassic.event_name} (${mohawkFallClassic.former_name}) — ${mohawkFallClassic.course_length} hosted by Burnt Hills Rowing Association at ${mohawkFallClassic.venue}.`}
+  description={`${mohawkFallClassic.event_name} (${mohawkFallClassic.former_name}) — ${mohawkFallClassic.course_length} hosted by Burnt Hills Rowing Association and sponsored by CrewLAB at ${mohawkFallClassic.venue}.`}
 >
   <!-- HERO: Bold Spartan Maroon Regatta Banner -->
   <section class="relative isolate overflow-hidden bg-maroon-950 text-white">
@@ -75,6 +78,26 @@ const volunteerRoles = [
 
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8 lg:py-26">
       <div class="max-w-3xl">
+        <!-- CrewLAB 3-Year Event Sponsor Pill -->
+        <a
+          href={siteConfig.crewlab_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mb-5 inline-flex items-center gap-3 rounded-full border border-gold-400/40 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-gold-400 backdrop-blur-xs transition-colors hover:bg-white/20"
+        >
+          {crewlabLogo && (
+            <img
+              src={crewlabLogo}
+              alt="CrewLAB logo"
+              width="28"
+              height="28"
+              class="h-6 w-6 rounded-full bg-white object-contain p-0.5"
+            />
+          )}
+          <span>Sponsored by CrewLAB · 3-Year Event Sponsor</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
         <h1 class="font-display text-5xl font-extrabold uppercase leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl">
           {mohawkFallClassic.event_name}
         </h1>
@@ -375,10 +398,13 @@ const volunteerRoles = [
             Volunteers
           </h2>
           <p class="mt-4 text-base leading-relaxed text-white/85">
-            The Mohawk Fall Classic is BHRA’s largest annual club fundraiser — directly funding shell repairs, dock maintenance, youth equipment, and keeping rowing accessible for Capital Region families.
+            The Mohawk Fall Classic is a major fundraiser for BHRA’s equipment fund — directly funding shell repairs, dock maintenance, youth equipment, and keeping rowing accessible for Capital Region families.
           </p>
           <p class="mt-3 text-sm leading-relaxed text-white/80">
-            No prior rowing knowledge is needed! Every parent, alum, and community volunteer shift counts toward your seasonal family volunteer commitment.
+            Volunteers are needed on <strong>both Friday/Saturday setup and Sunday race day</strong>. No rowing experience is needed — we’ll teach you everything you need to know! Every shift counts toward your seasonal family volunteer commitment.
+          </p>
+          <p class="mt-2.5 text-xs font-semibold uppercase tracking-wider text-gold-400">
+            Regatta Director: Melissa Sargent
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <a

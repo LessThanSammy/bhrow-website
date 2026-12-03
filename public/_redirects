@@ -11,6 +11,10 @@
 /summer/ /programs/summer 301
 /adult /programs/adult 301
 /adult/ /programs/adult 301
+/masters /programs/adult 301
+/masters/ /programs/adult 301
+/programs/masters /programs/adult 301
+/programs/masters/ /programs/adult 301
 /learn-to-row /programs/learn-to-row 301
 /learn-to-row/ /programs/learn-to-row 301
 /faqs /rowers/faqs 301

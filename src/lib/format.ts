@@ -40,12 +40,244 @@ export function isPlaceholderValue(val: string | undefined | null): boolean {
   return /\btbd\b/i.test(clean);
 }
 
+interface IsoDateParts {
+  year: number;
+  month: number; // 1-12
+  day: number; // 1-31
+}
+
+function parseIsoDateParts(raw?: string | null): IsoDateParts | null {
+  if (!raw) return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw.trim());
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const check = new Date(Date.UTC(year, month - 1, day));
+  if (
+    check.getUTCFullYear() !== year ||
+    check.getUTCMonth() !== month - 1 ||
+    check.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return { year, month, day };
+}
+
+function utcDateClamped(year: number, month: number, day: number): number {
+  const lastDayOfMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return Date.UTC(year, month - 1, Math.min(day, lastDayOfMonth));
+}
+
 /**
- * Returns true when a program has an open registration window and a usable URL.
+ * Returns true if the URL is a valid http(s) registration link and,
+ * when hosted on crewlab.io, points to a specific program deep link
+ * rather than the bare crewlab.io root homepage.
  */
-export function hasLiveRegistrationUrl(status: string, url?: string): boolean {
-  if (status.trim().toLowerCase() !== 'open') return false;
-  if (!url) return false;
-  const clean = url.trim();
-  return clean.startsWith('http://') || clean.startsWith('https://');
+export function isCrewlabDeepLink(url?: string | null): boolean {
+  if (isPlaceholderValue(url)) return false;
+  const clean = url!.trim();
+  let parsed: URL;
+  try {
+    parsed = new URL(clean);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    return false;
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (host === 'crewlab.io' || host.endsWith('.crewlab.io')) {
+    const normalizedPath = parsed.pathname.replace(/\/+$/, '');
+    const hasPath = normalizedPath.length > 0;
+    const hasSearch = parsed.search.replace(/^\?/, '').length > 0;
+    const hasHash = parsed.hash.replace(/^#/, '').length > 0;
+    return hasPath || hasSearch || hasHash;
+  }
+  return true;
+}
+
+const LIVE_REGISTRATION_STATUSES = new Set(['open', 'closing soon']);
+
+/**
+ * Returns true when a program has an active registration window ("Open" or
+ * "Closing Soon") AND a usable deep-link registration URL.
+ */
+export function hasLiveRegistrationUrl(status: string, url?: string | null): boolean {
+  const normalized = (status ?? '').trim().toLowerCase();
+  if (!LIVE_REGISTRATION_STATUSES.has(normalized)) return false;
+  return isCrewlabDeepLink(url);
+}
+
+/**
+ * Maps all 5 supported program statuses to semantic badge CSS classes.
+ */
+export function getProgramStatusBadgeClass(status: string): string {
+  switch ((status ?? '').trim().toLowerCase()) {
+    case 'open':
+      return 'badge-open';
+    case 'closing soon':
+      return 'badge-closing';
+    case 'in progress':
+      return 'badge-in-progress';
+    case 'coming soon':
+      return 'badge-soon';
+    default:
+      return 'badge-closed';
+  }
+}
+
+export interface ProgramSortable {
+  slug: string;
+  start_date?: string;
+  end_date?: string;
+  order?: number;
+}
+
+const CANONICAL_SEASON_ANCHORS: Record<
+  string,
+  { startMonth: number; startDay: number; endMonth: number; endDay: number }
+> = {
+  winter: { startMonth: 12, startDay: 1, endMonth: 2, endDay: 20 },
+  spring: { startMonth: 3, startDay: 2, endMonth: 6, endDay: 1 },
+  adult: { startMonth: 7, startDay: 1, endMonth: 9, endDay: 30 },
+  'learn-to-row': { startMonth: 7, startDay: 6, endMonth: 8, endDay: 14 },
+  summer: { startMonth: 7, startDay: 6, endMonth: 8, endDay: 21 },
+  fall: { startMonth: 9, startDay: 1, endMonth: 11, endDay: 1 },
+};
+
+function resolveProgramWindow(
+  program: ProgramSortable,
+  todayYear: number,
+  todayMs: number
+): { bucket: number; startMs: number } {
+  const parsedStart = parseIsoDateParts(program.start_date);
+  const parsedEnd = parseIsoDateParts(program.end_date);
+
+  let startYear: number;
+  let startMonth: number;
+  let startDay: number;
+  let endYear: number;
+  let endMonth: number;
+  let endDay: number;
+
+  if (parsedStart) {
+    startYear = parsedStart.year;
+    startMonth = parsedStart.month;
+    startDay = parsedStart.day;
+    if (parsedEnd) {
+      endYear = parsedEnd.year;
+      endMonth = parsedEnd.month;
+      endDay = parsedEnd.day;
+    } else {
+      endYear = startYear;
+      endMonth = startMonth;
+      endDay = startDay;
+    }
+
+    let startMs = utcDateClamped(startYear, startMonth, startDay);
+    let endMs = utcDateClamped(endYear, endMonth, endDay);
+    if (endMs < startMs) {
+      if (endYear === startYear && endMonth < startMonth) {
+        endYear += 1;
+        endMs = utcDateClamped(endYear, endMonth, endDay);
+      } else {
+        endYear = startYear;
+        endMonth = startMonth;
+        endDay = startDay;
+        endMs = startMs;
+      }
+    }
+
+    if (endMs < todayMs) {
+      const yearDiff = Math.max(1, todayYear - endYear);
+      startYear += yearDiff;
+      endYear += yearDiff;
+      startMs = utcDateClamped(startYear, startMonth, startDay);
+      endMs = utcDateClamped(endYear, endMonth, endDay);
+      if (endMs < todayMs) {
+        startYear += 1;
+        endYear += 1;
+        startMs = utcDateClamped(startYear, startMonth, startDay);
+        endMs = utcDateClamped(endYear, endMonth, endDay);
+      }
+    }
+
+    const bucket = startMs <= todayMs && todayMs <= endMs ? 0 : 1;
+    return { bucket, startMs };
+  }
+
+  const anchor = CANONICAL_SEASON_ANCHORS[(program.slug ?? '').trim().toLowerCase()];
+  if (!anchor) {
+    return { bucket: 2, startMs: Number.MAX_SAFE_INTEGER };
+  }
+
+  const spansYear =
+    anchor.endMonth < anchor.startMonth ||
+    (anchor.endMonth === anchor.startMonth && anchor.endDay < anchor.startDay);
+
+  startYear = spansYear ? todayYear - 1 : todayYear;
+  endYear = todayYear;
+  let startMs = utcDateClamped(startYear, anchor.startMonth, anchor.startDay);
+  let endMs = utcDateClamped(endYear, anchor.endMonth, anchor.endDay);
+
+  if (endMs < todayMs) {
+    startYear += 1;
+    endYear += 1;
+    startMs = utcDateClamped(startYear, anchor.startMonth, anchor.startDay);
+    endMs = utcDateClamped(endYear, anchor.endMonth, anchor.endDay);
+  }
+
+  const bucket = startMs <= todayMs && todayMs <= endMs ? 0 : 1;
+  return { bucket, startMs };
+}
+
+/**
+ * Sorts programs chronologically starting from the currently active season,
+ * followed by the next upcoming seasons in rolling 12-month order.
+ * Falls back to canonical annual slug anchors if start_date/end_date are absent.
+ */
+export function sortProgramsChronologically<T extends ProgramSortable>(
+  programs: T[],
+  now: Date = new Date()
+): T[] {
+  const effectiveNow = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+  const todayYear = effectiveNow.getUTCFullYear();
+  const todayMs = Date.UTC(todayYear, effectiveNow.getUTCMonth(), effectiveNow.getUTCDate());
+
+  return programs
+    .map((item) => ({
+      item,
+      ...resolveProgramWindow(item, todayYear, todayMs),
+    }))
+    .sort((a, b) => {
+      if (a.bucket !== b.bucket) return a.bucket - b.bucket;
+      if (a.startMs !== b.startMs) return a.startMs - b.startMs;
+      const orderDiff = (a.item.order ?? 99) - (b.item.order ?? 99);
+      if (orderDiff !== 0) return orderDiff;
+      return a.item.slug.localeCompare(b.item.slug);
+    })
+    .map((entry) => entry.item);
+}
+
+/**
+ * Formats ISO start/end dates into a concise visual timeline label
+ * (e.g., "Dec – Feb", "Mar – Jun", "Jul – Aug", "Jul"), falling back cleanly.
+ */
+export function formatSeasonMonthRange(
+  startDate?: string,
+  endDate?: string,
+  fallback = ''
+): string {
+  const s = parseIsoDateParts(startDate);
+  if (!s) return (fallback ?? '').trim();
+  const startLabel = MONTHS[s.month - 1];
+  const e = parseIsoDateParts(endDate);
+  if (!e) return startLabel;
+  const endLabel = MONTHS[e.month - 1];
+  if (s.month === e.month) {
+    return s.year === e.year ? startLabel : `${startLabel} ${s.year} – ${endLabel} ${e.year}`;
+  }
+  return `${startLabel} – ${endLabel}`;
 }

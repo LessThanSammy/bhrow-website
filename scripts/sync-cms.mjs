@@ -33,6 +33,7 @@ const PHOTO_CAPS = {
   boathouse: { max: 6, maxWidth: 1400 },
   coaches: { max: 20, maxWidth: 600 },
   sponsors: { max: 20, maxWidth: 600 },
+  colleges: { max: 40, maxWidth: 400 },
   default: { max: 20, maxWidth: 1400 },
 };
 
@@ -269,6 +270,7 @@ async function syncDriveAssets(token, rootFolderId) {
     boathouse: [],
     coaches: {},
     sponsors: {},
+    colleges: {},
     regattas: {},
     athletes: {},
   };
@@ -303,6 +305,12 @@ async function syncDriveAssets(token, rootFolderId) {
     if (byName.sponsors) {
       manifest.sponsors = await syncKeyedPhotoFolder(token, byName.sponsors.id, 'sponsors', 'sponsors');
     }
+    const collegesFolder = [byName.colleges, byName.blades].find(
+      (f) => f && f.mimeType === 'application/vnd.google-apps.folder'
+    );
+    if (collegesFolder) {
+      manifest.colleges = await syncKeyedPhotoFolder(token, collegesFolder.id, 'colleges', 'colleges');
+    }
     if (byName.regattas) {
       const regDirs = await driveListChildren(token, byName.regattas.id);
       for (const dir of regDirs) {
@@ -326,7 +334,7 @@ async function syncDriveAssets(token, rootFolderId) {
   fs.mkdirSync(LIVE_DATA_DIR, { recursive: true });
   fs.writeFileSync(path.join(LIVE_DATA_DIR, 'media-manifest.json'), JSON.stringify(manifest, null, 2));
   console.log(
-    `[sync-cms] Media sync complete: hero=${manifest.hero.length}, highlights=${manifest.highlights.length}, boathouse=${manifest.boathouse.length}, coaches=${Object.keys(manifest.coaches).length}, sponsors=${Object.keys(manifest.sponsors).length}, regattas=${Object.keys(manifest.regattas).length}, athletes=${Object.keys(manifest.athletes).length}`
+    `[sync-cms] Media sync complete: hero=${manifest.hero.length}, highlights=${manifest.highlights.length}, boathouse=${manifest.boathouse.length}, coaches=${Object.keys(manifest.coaches).length}, sponsors=${Object.keys(manifest.sponsors).length}, colleges=${Object.keys(manifest.colleges).length}, regattas=${Object.keys(manifest.regattas).length}, athletes=${Object.keys(manifest.athletes).length}`
   );
   return {
     hero: manifest.hero.length,
@@ -334,6 +342,7 @@ async function syncDriveAssets(token, rootFolderId) {
     boathouse: manifest.boathouse.length,
     coaches: Object.keys(manifest.coaches).length,
     sponsors: Object.keys(manifest.sponsors).length,
+    colleges: Object.keys(manifest.colleges).length,
     regattas: Object.keys(manifest.regattas).length,
     athletes: Object.keys(manifest.athletes).length,
   };
@@ -382,6 +391,7 @@ async function main() {
     const resRows = await fetchSheetTab(token, id, 'Resources', ['category', 'title', 'url_or_doc_file']);
     const kv = rowsToKeyValue(cfgRows);
     kv.banner_active = parseBool(kv.banner_active, false);
+    kv.show_recruiting_page = parseBool(kv.show_recruiting_page, true);
 
     fs.writeFileSync(
       path.join(LIVE_DATA_DIR, 'site-and-news.json'),
@@ -414,6 +424,8 @@ async function main() {
         {
           programs: progRows.map((r) => ({
             ...r,
+            start_date: r.start_date || '',
+            end_date: r.end_date || '',
             requires_school_reg: parseBool(r.requires_school_reg, false),
             order: parseNum(r.order),
             active: parseBool(r.active, true),

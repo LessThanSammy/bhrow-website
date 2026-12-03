@@ -12,6 +12,33 @@ const optInBios = recruitingAlumni.filter(
   (athlete) => athlete.opt_in_confirmed && athlete.active && allowedGroups.has(athlete.group)
 );
 
+// Group opt-in bios by graduation year (descending numeric years first, then general alumni)
+const biosByYear = Array.from(
+  optInBios.reduce((map, athlete) => {
+    const key = athlete.grad_year?.trim() || 'BHRA Alumni';
+    const existing = map.get(key) ?? [];
+    existing.push(athlete);
+    map.set(key, existing);
+    return map;
+  }, new Map<string, typeof optInBios>())
+).sort(([a], [b]) => {
+  const numA = Number.parseInt(a, 10);
+  const numB = Number.parseInt(b, 10);
+  if (Number.isFinite(numA) && Number.isFinite(numB)) return numB - numA;
+  if (Number.isFinite(numA)) return -1;
+  if (Number.isFinite(numB)) return 1;
+  return a.localeCompare(b);
+});
+
+const collegeLogos = Object.entries(syncedMedia.colleges || {}).map(([slug, src]) => ({
+  slug,
+  src,
+  label: slug
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' '),
+}));
+
 const groupBadgeStyle = (group: string) => {
   if (group === 'Olympian') return 'bg-gold-400 text-maroon-950';
   if (group === 'Senior' || group === 'Junior') return 'bg-maroon-900 text-white';
@@ -22,7 +49,7 @@ const pathwayPillars = [
   {
     title: 'Year-Round Training & Erg Benchmarks',
     description:
-      'Athletes combine 12 miles of Mohawk River water time with structured winter conditioning inside our 4,500 sq ft heated Patrick C. Breslin Strength Training Facility, building the technical foundation and 2k/6k erg metrics college coaches look for.',
+      'Athletes combine 10 miles of Mohawk River water time with structured winter conditioning inside our 4,500 sq ft heated Patrick C. Breslin Strength Training Facility, building the technical foundation and 2k/6k erg metrics college coaches look for.',
   },
   {
     title: 'Championship & Regional Racing',
@@ -32,15 +59,42 @@ const pathwayPillars = [
   {
     title: 'Coach Guidance & Recruiting Support',
     description:
-      'During junior and senior years, BHRA coaches work individually with interested student-athletes and families on recruiting timelines, realistic program fit (Division I, II, III, and collegiate club), and college coach introductions.',
+      'For student-athletes interested in continuing to row in college, BHRA coaches work individually with juniors, seniors, and families on realistic timelines, program fit (Division I, II, III, and collegiate club), and college coach introductions.',
   },
 ];
 ---
 
 <BaseLayout
   title="College Recruiting & Athlete Pathways"
-  description="Burnt Hills Rowing Association's collegiate rowing pathway and opt-in upperclassmen, collegiate, and alumni athlete bios."
+  description="Burnt Hills Rowing Association's collegiate rowing pathway, alumni collegiate destinations, and opt-in upperclassmen and alumni athlete bios."
 >
+  {!siteConfig.show_recruiting_page ? (
+    <section class="bg-surface py-20 sm:py-28">
+      <div class="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+        <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+          Collegiate Rowing Pathway
+        </p>
+        <h1 class="mt-2 font-display text-4xl font-extrabold uppercase text-ink-900 sm:text-5xl">
+          Collegiate Pathway &amp; Alumni Bios Updating Soon
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-ink-700">
+          We are currently compiling updated collegiate destinations and opt-in athlete spotlights with our coaching staff. College coaches and prospective families are welcome to reach Program Director Sean Jackson directly at{' '}
+          <a href={`mailto:${siteConfig.email_program_director}`} class="font-semibold text-maroon-900 underline">
+            {siteConfig.email_program_director}
+          </a>.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a href="/about/alumni" class="btn-primary">
+            Explore Alumni &amp; Medalists <span aria-hidden="true">→</span>
+          </a>
+          <a href="/programs" class="btn-secondary">
+            Explore All Programs
+          </a>
+        </div>
+      </div>
+    </section>
+  ) : (
+  <>
   <!-- HEADER BAND -->
   <section class="bg-maroon-900 py-14 text-white sm:py-18">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -51,10 +105,10 @@ const pathwayPillars = [
       </nav>
       <div class="max-w-3xl">
         <h1 class="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
-          College Recruiting &amp; Athlete Bios
+          Collegiate Pathway &amp; Athlete Bios
         </h1>
         <p class="mt-4 text-base leading-relaxed text-white/85 sm:text-lg">
-          Rowing opens extraordinary doors to collegiate athletics, scholarships, and lifelong teamwork. Explore how BHRA prepares student-athletes for college rowing and meet our opt-in upperclassmen and alumni.
+          Many BHRA rowers discover a love of crew that carries straight into college boathouses — whether at Division I, Division III, IRA, or competitive collegiate club programs. Every athlete’s path is different, and our coaches support interested juniors and seniors at their own pace.
         </p>
       </div>
     </div>
@@ -68,7 +122,7 @@ const pathwayPillars = [
           Preparing Rowers for Collegiate Boathouses
         </h2>
         <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
-          Whether an athlete aims for NCAA Division I, Division III, IRA men’s rowing, or competitive collegiate club programs, our coaching staff helps connect hard work on the Mohawk River to opportunities after graduation.
+          First and foremost, we focus on helping student-athletes grow in confidence, teamwork, and speed on the Mohawk River. For those who want to keep pulling an oar in college, our staff helps navigate program fit and coach outreach.
         </p>
       </div>
 
@@ -89,21 +143,68 @@ const pathwayPillars = [
       <div class="mt-10 flex flex-col justify-between gap-4 rounded-xl border border-maroon-900/20 bg-maroon-50/70 p-6 sm:flex-row sm:items-center">
         <div>
           <h3 class="font-display text-2xl font-bold uppercase text-ink-900">
-            Inquiring About a BHRA Student-Athlete?
+            College Coach Inquiring About a BHRA Student-Athlete?
           </h3>
           <p class="mt-1 text-sm text-ink-700">
-            To protect student privacy, we never publish personal athlete contact details. College coaches may reach our coaching staff directly at <a href={`mailto:${siteConfig.email_info}`} class="font-semibold text-maroon-900 hover:underline">{siteConfig.email_info}</a>.
+            To protect student privacy, we never publish personal athlete contact details. College coaches may reach Program Director <strong>Sean Jackson</strong> directly at{' '}
+            <a href={`mailto:${siteConfig.email_program_director}`} class="font-semibold text-maroon-900 hover:underline">
+              {siteConfig.email_program_director}
+            </a>.
           </p>
         </div>
-        <a href="/contact" class="btn-primary shrink-0">
-          Contact Coaching Staff <span aria-hidden="true">→</span>
+        <a href={`mailto:${siteConfig.email_program_director}?subject=BHRA%20College%20Recruiting%20Inquiry`} class="btn-primary shrink-0">
+          Email Program Director <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- OPT-IN UPPERCLASSMEN, COLLEGIATE & ALUMNI BIOS -->
-  <section class="border-y border-border bg-surface py-16 sm:py-20">
+  <!-- WHERE BHRA ALUMNI ROW (Collegiate Blades / University Logos Wall) -->
+  <section id="collegiate-destinations" class="scroll-mt-24 border-t border-border bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+          Collegiate Destinations
+        </p>
+        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          Where BHRA Alumni Row
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-700 sm:text-base">
+          Over 33 years on the Mohawk River, Burnt Hills athletes have gone on to row and cox at collegiate programs across the Northeast and nationwide.
+        </p>
+      </div>
+
+      {collegeLogos.length > 0 ? (
+        <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          {collegeLogos.map((college) => (
+            <div class="flex flex-col items-center justify-center rounded-xl border border-border bg-white p-4 text-center shadow-xs">
+              <img
+                src={college.src}
+                alt={`${college.label} rowing`}
+                width="160"
+                height="96"
+                loading="lazy"
+                class="max-h-14 w-auto object-contain"
+              />
+              <span class="mt-2 text-xs font-semibold text-ink-700">{college.label}</span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="mt-8 rounded-xl border border-dashed border-maroon-900/25 bg-white p-7">
+          <p class="text-sm leading-relaxed text-ink-700">
+            Our digital collegiate blade &amp; university showcase — mirroring the alumni college wall inside the Alplaus Boathouse — is being digitized and added right here. Are you a BHRA alum currently rowing in college? Let Coach Sean know at{' '}
+            <a href={`mailto:${siteConfig.email_program_director}`} class="font-semibold text-maroon-900 hover:underline">
+              {siteConfig.email_program_director}
+            </a>!
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- OPT-IN UPPERCLASSMEN, COLLEGIATE & ALUMNI BIOS (Grouped by Graduation Year) -->
+  <section class="border-y border-border bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
         <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
@@ -114,65 +215,88 @@ const pathwayPillars = [
         </p>
       </div>
 
-      {optInBios.length > 0 ? (
-        <div class="mt-10 grid gap-6 md:grid-cols-2">
-          {optInBios.map((athlete) => {
-            const photos = findSyncedGallery(
-              syncedMedia.athletes,
-              (athlete as { photo_folder_slug?: string }).photo_folder_slug,
-              athlete.name
-            );
-            return (
-            <article class="flex flex-col justify-between rounded-xl border border-border bg-white p-6 shadow-xs sm:p-8">
-              <div>
-                {photos[0] && (
-                  <div class="mb-5 aspect-[16/10] overflow-hidden rounded-lg border border-border bg-maroon-950">
-                    <img
-                      src={photos[0]}
-                      alt={`${athlete.name}, Burnt Hills Rowing Association`}
-                      width="1000"
-                      height="625"
-                      loading="lazy"
-                      class="h-full w-full object-cover"
-                    />
-                  </div>
-                )}
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class:list={['inline-flex rounded-md px-2.5 py-1 text-xs font-bold uppercase tracking-wider', groupBadgeStyle(athlete.group)]}>
-                    {athlete.group}
+      {biosByYear.length > 0 ? (
+        <div class="mt-10 space-y-8">
+          {biosByYear.map(([yearLabel, athletes], groupIdx) => (
+            <details open={groupIdx < 2} class="group rounded-xl border border-border bg-surface p-5 sm:p-6">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                <div class="flex items-center gap-3">
+                  <h3 class="font-display text-2xl font-extrabold uppercase text-maroon-900 sm:text-3xl tabular-nums">
+                    {/^\d{4}$/.test(yearLabel) ? `Class of ${yearLabel}` : yearLabel}
+                  </h3>
+                  <span class="rounded-full bg-maroon-100 px-2.5 py-0.5 text-xs font-bold text-maroon-900 tabular-nums">
+                    {athletes.length} {athletes.length === 1 ? 'Profile' : 'Profiles'}
                   </span>
-                  {athlete.grad_year && (
-                    <span class="text-xs font-semibold uppercase tracking-wider text-ink-600 tabular-nums">
-                      {athlete.grad_year}
-                    </span>
-                  )}
                 </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-maroon-900 group-open:hidden">
+                  Expand ↓
+                </span>
+                <span class="hidden text-xs font-bold uppercase tracking-wider text-maroon-900 group-open:inline">
+                  Collapse ↑
+                </span>
+              </summary>
 
-                <h3 class="mt-4 font-display text-3xl font-extrabold uppercase text-ink-900">
-                  {athlete.name}
-                </h3>
-                {athlete.college_team && (
-                  <p class="mt-1 text-sm font-bold text-maroon-700">
-                    {athlete.college_team}
-                  </p>
-                )}
+              <div class="mt-6 grid gap-6 md:grid-cols-2">
+                {athletes.map((athlete) => {
+                  const photos = findSyncedGallery(
+                    syncedMedia.athletes,
+                    athlete.photo_folder_slug,
+                    athlete.name
+                  );
+                  return (
+                    <article class="flex flex-col justify-between rounded-xl border border-border bg-white p-6 shadow-xs sm:p-8">
+                      <div>
+                        {photos[0] && (
+                          <div class="mb-5 aspect-[16/10] overflow-hidden rounded-lg border border-border bg-maroon-950">
+                            <img
+                              src={photos[0]}
+                              alt={`${athlete.name}, Burnt Hills Rowing Association`}
+                              width="1000"
+                              height="625"
+                              loading="lazy"
+                              class="h-full w-full object-cover"
+                            />
+                          </div>
+                        )}
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <span class:list={['inline-flex rounded-md px-2.5 py-1 text-xs font-bold uppercase tracking-wider', groupBadgeStyle(athlete.group)]}>
+                            {athlete.group}
+                          </span>
+                          {athlete.grad_year && (
+                            <span class="text-xs font-semibold uppercase tracking-wider text-ink-600 tabular-nums">
+                              {athlete.grad_year}
+                            </span>
+                          )}
+                        </div>
 
-                <p class="mt-4 text-sm leading-relaxed text-ink-700 sm:text-base">
-                  {athlete.bio}
-                </p>
+                        <h4 class="mt-4 font-display text-3xl font-extrabold uppercase text-ink-900">
+                          {athlete.name}
+                        </h4>
+                        {athlete.college_team && (
+                          <p class="mt-1 text-sm font-bold text-maroon-700">
+                            {athlete.college_team}
+                          </p>
+                        )}
+
+                        <p class="mt-4 text-sm leading-relaxed text-ink-700 sm:text-base">
+                          {athlete.bio}
+                        </p>
+                      </div>
+
+                      {athlete.quote && (
+                        <blockquote class="mt-6 border-l-3 border-gold-500 bg-surface px-4 py-3 text-sm italic leading-relaxed text-ink-700">
+                          “{athlete.quote}”
+                        </blockquote>
+                      )}
+                    </article>
+                  );
+                })}
               </div>
-
-              {athlete.quote && (
-                <blockquote class="mt-6 border-l-3 border-gold-500 bg-surface px-4 py-3 text-sm italic leading-relaxed text-ink-700">
-                  “{athlete.quote}”
-                </blockquote>
-              )}
-            </article>
-            );
-          })}
+            </details>
+          ))}
         </div>
       ) : (
-        <div class="mt-8 rounded-xl border border-border bg-white p-8 text-center">
+        <div class="mt-8 rounded-xl border border-border bg-surface p-8 text-center">
           <p class="text-sm text-ink-700">
             Opt-in upperclassmen and collegiate alumni spotlights are updated each season.
           </p>
@@ -181,22 +305,30 @@ const pathwayPillars = [
     </div>
   </section>
 
-  <!-- OPT-IN NOTE FOR UPPERCLASSMEN & FAMILIES -->
-  <section class="bg-white py-16 sm:py-20">
+  <!-- OPT-IN PRIVACY NOTE FOR UPPERCLASSMEN & FAMILIES -->
+  <section class="bg-surface py-16 sm:py-20">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <div class="rounded-2xl border border-border bg-surface p-8 sm:p-10">
+      <div class="rounded-2xl border border-border bg-white p-8 sm:p-10">
         <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900">
-          Want to Be Featured? Opt In with the Coaches
+          Athlete Privacy &amp; Coach-Curated Spotlights
         </h2>
         <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
-          Out of respect for youth athlete privacy, BHRA <strong>never</strong> publishes underclassmen rosters or personal student contact information. Athlete bios on this page are strictly <strong>opt-in</strong> for Juniors, Seniors, and Collegiate/Alumni rowers with family confirmation.
+          Out of respect for youth athlete privacy, BHRA <strong>never</strong> publishes underclassmen rosters or personal student contact information. Athlete bios on this page are strictly <strong>opt-in</strong> and curated directly by our coaching staff with athlete and family confirmation.
         </p>
         <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
-          If you are a BHRA Junior, Senior, or Collegiate Alum who would like to share a Senior Spotlight or college rowing update, message your coach in CrewLAB or send us a note.
+          If you are a BHRA Junior, Senior, or Collegiate Alum who would like to opt in for a spotlight or share a college rowing update, message Coach Sean in <strong>CrewLAB</strong> or email{' '}
+          <a href={`mailto:${siteConfig.email_program_director}`} class="font-semibold text-maroon-900 hover:underline">
+            {siteConfig.email_program_director}
+          </a>.
         </p>
         <div class="mt-6 flex flex-wrap items-center gap-3">
-          <a href="/contact" class="btn-primary">
-            Submit an Opt-In Bio Update <span aria-hidden="true">→</span>
+          <a
+            href={siteConfig.crewlab_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            Message Coaches in CrewLAB <span aria-hidden="true">↗</span>
           </a>
           <a href="/about/alumni" class="btn-secondary">
             Explore Alumni &amp; Medalists
@@ -205,4 +337,6 @@ const pathwayPillars = [
       </div>
     </div>
   </section>
+  </>
+  )}
 </BaseLayout>

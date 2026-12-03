@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getProgramsAndCoaches, getSiteAndNews } from '../lib/cms';
-import { hasLiveRegistrationUrl } from '../lib/format';
+import {
+  formatSeasonMonthRange,
+  getProgramStatusBadgeClass,
+  hasLiveRegistrationUrl,
+} from '../lib/format';
 
 interface Props {
   programSlug: string;
@@ -20,22 +24,30 @@ const tiers = programTiers
   .filter((t) => t.program_slug === programSlug && t.active)
   .sort((a, b) => a.order - b.order);
 
-const statusBadgeClass = (status: string) => {
-  if (status === 'Open') return 'badge-open';
-  if (status === 'Coming Soon') return 'badge-soon';
-  return 'badge-closed';
-};
+const isMastersProgram =
+  program.slug === 'adult' ||
+  program.audience === 'Adult' ||
+  program.audience === 'Masters';
 
-const contactTopic =
-  program.audience === 'Adult'
-    ? 'Adult Masters'
-    : program.slug === 'learn-to-row'
-      ? 'Learn to Row'
-      : 'Youth Programs';
+const isScholarshipSeason = program.slug === 'spring' || program.slug === 'fall';
+
+const contactTopic = isMastersProgram
+  ? 'Masters Rowing'
+  : program.slug === 'learn-to-row'
+    ? 'Learn to Row'
+    : 'Youth Programs';
 const notifyHref = `/contact?topic=${encodeURIComponent(contactTopic)}`;
 
-const primaryCrewlabUrl = tiers[0]?.crewlab_url || siteConfig.crewlab_url;
+const primaryCrewlabUrl = tiers[0]?.crewlab_url || '';
 const hasOpenCrewlabRegistration = hasLiveRegistrationUrl(program.status, primaryCrewlabUrl);
+const seasonMonthRange = formatSeasonMonthRange(program.start_date, program.end_date, '');
+
+const pendingButtonLabel = (status: string) => {
+  const s = status.trim().toLowerCase();
+  if (s === 'closed') return 'Registration Closed';
+  if (s === 'in progress') return 'Season In Progress';
+  return 'Registration Opens Soon on CrewLAB';
+};
 
 interface ChecklistStep {
   step: number;
@@ -63,15 +75,16 @@ const checklistSteps: ChecklistStep[] = program.requires_school_reg
       },
       {
         step: 2,
-        title: 'CrewLAB Club Registration & Payment',
+        title: 'CrewLAB Registration, E-Waivers & Dues',
         description:
-          'Register for your seasonal tier on CrewLAB to complete club dues (ACH or card), emergency contacts, and SafeSport-compliant team communications.',
+          'Register for your seasonal tier on CrewLAB to complete club dues (ACH or card), e-sign required medical treatment & club waivers, add emergency contacts, and join SafeSport-compliant team messaging.',
         actionLabel: hasOpenCrewlabRegistration
           ? 'Register on CrewLAB'
           : 'Get Notified When Registration Opens',
         actionArrow: hasOpenCrewlabRegistration ? '↗' : '→',
         actionHref: hasOpenCrewlabRegistration ? primaryCrewlabUrl : notifyHref,
         external: hasOpenCrewlabRegistration,
+        badge: 'Includes Medical E-Waiver',
       },
       {
         step: 3,
@@ -83,28 +96,20 @@ const checklistSteps: ChecklistStep[] = program.requires_school_reg
         external: true,
         badge: `Club Code: ${siteConfig.usrowing_club_code}`,
       },
-      {
-        step: 4,
-        title: 'Paper Authorization for Medical Treatment of Minors',
-        description:
-          'Download, print, and sign the Medical Treatment of Minors form with an original parent/guardian signature. Hand the paper copy directly to your coach on Day 1.',
-        actionLabel: 'Download Medical Form (PDF)',
-        actionHref: '/docs/medical-treatment-of-minors.pdf',
-        external: false,
-      },
     ]
   : [
       {
         step: 1,
-        title: 'CrewLAB Club Registration & Payment',
+        title: 'CrewLAB Registration, E-Waivers & Dues',
         description:
-          'Select your session or tier on CrewLAB to submit seasonal registration, dues (ACH or card), emergency contacts, and join official coach & team announcements.',
+          'Select your session or tier on CrewLAB to complete seasonal registration, dues (ACH or card), e-sign medical treatment & club waivers, and join official coach & team communications.',
         actionLabel: hasOpenCrewlabRegistration
           ? 'Register on CrewLAB'
           : 'Get Notified When Registration Opens',
         actionArrow: hasOpenCrewlabRegistration ? '↗' : '→',
         actionHref: hasOpenCrewlabRegistration ? primaryCrewlabUrl : notifyHref,
         external: hasOpenCrewlabRegistration,
+        badge: 'Includes Medical E-Waiver',
       },
       {
         step: 2,
@@ -115,17 +120,6 @@ const checklistSteps: ChecklistStep[] = program.requires_school_reg
         actionHref: siteConfig.usrowing_url,
         external: true,
         badge: `Club Code: ${siteConfig.usrowing_club_code}`,
-      },
-      {
-        step: 3,
-        title: 'Paper Authorization for Medical Treatment of Minors',
-        description:
-          program.audience === 'Adult'
-            ? 'Required for all youth/minor athletes under 18 (print, sign with original parent/guardian signature, and hand to coach on Day 1). Adult rowers (18+) complete waivers electronically via USRowing & CrewLAB.'
-            : 'Download, print, and sign the Medical Treatment of Minors form with an original parent/guardian signature. Hand the paper copy directly to your coach on Day 1.',
-        actionLabel: 'Download Medical Form (PDF)',
-        actionHref: '/docs/medical-treatment-of-minors.pdf',
-        external: false,
       },
     ];
 ---
@@ -155,12 +149,14 @@ const checklistSteps: ChecklistStep[] = program.requires_school_reg
         <span
           class:list={[
             'inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-bold uppercase tracking-wider',
-            statusBadgeClass(program.status),
+            getProgramStatusBadgeClass(program.status),
           ]}
         >
           {program.status}
         </span>
-        <span class="text-sm font-semibold text-gold-400">{program.season_label}</span>
+        <span class="text-sm font-semibold text-gold-400">
+          {program.season_label}{seasonMonthRange ? ` · ${seasonMonthRange}` : ''}
+        </span>
       </div>
 
       <!-- Eligibility Callout -->
@@ -208,7 +204,7 @@ const checklistSteps: ChecklistStep[] = program.requires_school_reg
             Program Tiers &amp; Registration
           </h3>
           <p class="text-xs font-medium text-ink-600">
-            Powered by <span class="font-semibold text-maroon-900">CrewLAB</span> · Dues, schedules &amp; SafeSport messaging
+            Powered by <span class="font-semibold text-maroon-900">CrewLAB</span> · Registration, e-waivers, dues &amp; SafeSport messaging
           </p>
         </div>
 
@@ -225,20 +221,12 @@ const checklistSteps: ChecklistStep[] = program.requires_school_reg
               )}
               <li class="inline-flex items-center gap-1.5">
                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-maroon-900" aria-hidden="true" />
-                <span>CrewLAB</span>
+                <span>CrewLAB Registration &amp; E-Waivers</span>
               </li>
               <li class="inline-flex items-center gap-1.5">
                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-maroon-900" aria-hidden="true" />
                 <span>
                   USRowing Club Code <strong class="font-semibold text-maroon-900">{siteConfig.usrowing_club_code}</strong>
-                </span>
-              </li>
-              <li class="inline-flex items-center gap-1.5">
-                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-maroon-900" aria-hidden="true" />
-                <span>
-                  {program.audience === 'Adult'
-                    ? 'Electronic Waivers (Paper Medical PDF under 18)'
-                    : 'Paper Medical PDF'}
                 </span>
               </li>
             </ul>
@@ -312,16 +300,24 @@ const checklistSteps: ChecklistStep[] = program.requires_school_reg
                         Register on CrewLAB <span aria-hidden="true">↗</span>
                       </a>
                       <p class="mt-2.5 text-center text-xs text-ink-600">
-                        Powered by CrewLAB · Secure registration &amp; ACH/card dues
+                        Powered by CrewLAB · Secure registration, e-waivers &amp; ACH/card dues
                       </p>
                     </>
                   ) : (
                     <>
-                      <a href={notifyHref} class="btn-secondary w-full">
-                        Get Notified When Registration Opens <span aria-hidden="true">→</span>
-                      </a>
+                      <button
+                        type="button"
+                        disabled
+                        aria-disabled="true"
+                        class="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-md border border-border bg-white/80 px-5 py-3 text-sm font-semibold text-ink-600"
+                      >
+                        {pendingButtonLabel(program.status)}
+                      </button>
                       <p class="mt-2.5 text-center text-xs text-ink-600">
-                        Seasonal registration opens in CrewLAB when the season window starts.
+                        Seasonal registration links activate in CrewLAB when the window opens.{' '}
+                        <a href={notifyHref} class="font-semibold text-maroon-900 hover:underline">
+                          Get notified →
+                        </a>
                       </p>
                     </>
                   )}
@@ -330,6 +326,37 @@ const checklistSteps: ChecklistStep[] = program.requires_school_reg
             );
           })}
         </div>
+
+        {/* Confidential Scholarship Callout for Spring & Fall Seasons */}
+        {isScholarshipSeason && (
+          <div class="mt-8 rounded-xl border border-maroon-900/20 bg-maroon-50/70 p-6 sm:p-7">
+            <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+              <div class="max-w-2xl">
+                <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+                  Financial Accessibility · Judson Lee Rudgers Scholarship
+                </p>
+                <h4 class="mt-1 font-display text-2xl font-bold uppercase text-ink-900">
+                  Need-Based Scholarships Available for Spring &amp; Fall
+                </h4>
+                <p class="mt-2 text-sm leading-relaxed text-ink-700">
+                  BHRA is committed to keeping rowing accessible for Capital Region families. Need-based financial assistance is available primarily for our Spring and Fall seasons through the Judson Lee Rudgers Scholarship. All inquiries are handled confidentially by Club President Martin Rodgers at{' '}
+                  <a
+                    href={`mailto:${siteConfig.email_president}?subject=BHRA%20Scholarship%20Inquiry`}
+                    class="font-semibold text-maroon-900 underline"
+                  >
+                    {siteConfig.email_president}
+                  </a>.
+                </p>
+              </div>
+              <a
+                href={`mailto:${siteConfig.email_president}?subject=BHRA%20Scholarship%20Inquiry`}
+                class="btn-secondary shrink-0"
+              >
+                Confidential Scholarship Inquiry
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   </section>
@@ -343,20 +370,20 @@ const checklistSteps: ChecklistStep[] = program.requires_school_reg
       <div class="max-w-3xl">
         <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
           {program.requires_school_reg
-            ? '4-Step Registration Checklist'
-            : '3-Step Registration Checklist'}
+            ? '3-Step Registration Checklist'
+            : '2-Step Registration Checklist'}
         </h2>
         <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
           {program.requires_school_reg
-            ? 'Because Spring is a BH-BL scholastic sport, athletes must complete all four steps below before stepping into a boat.'
-            : 'Complete each step below prior to Day 1 so your athlete is cleared for water and boathouse training.'}
+            ? 'Because Spring is a BH-BL scholastic sport, athletes must complete all three steps below before stepping into a boat. Medical treatment waivers are e-signed directly inside CrewLAB.'
+            : 'Complete both steps below prior to Day 1 so you are cleared for water and boathouse training. Medical treatment waivers are e-signed directly inside CrewLAB.'}
         </p>
       </div>
 
       <ol
         class:list={[
           'mt-10 grid gap-6',
-          checklistSteps.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3',
+          checklistSteps.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 max-w-4xl',
         ]}
       >
         {checklistSteps.map((item) => (

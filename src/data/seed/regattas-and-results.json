@@ -50,16 +50,48 @@
     },
     {
       "slug": "2026-head-of-the-fish",
-      "start_date": "2026-10-25",
+      "start_date": "2026-10-24",
       "end_date": "2026-10-25",
       "name": "Head of the Fish",
       "location": "Fish Creek · Saratoga Springs, NY",
       "season": "Fall 2026",
       "status": "Completed",
-      "summary_or_results": "Full team participation closing out the fall head-racing season with strong varsity and modified times.",
+      "summary_or_results": "Full-team participation closing out the Fall 2026 head-racing season on Fish Creek with strong varsity and modified times.",
       "regatta_central_url": "https://www.regattacentral.com/",
       "results_url": "https://www.crewtimer.com/",
       "photo_folder_slug": "2026-head-of-the-fish",
+      "google_photos_album_url": "",
+      "volunteers_needed": false,
+      "active": true
+    },
+    {
+      "slug": "2026-head-of-the-charles",
+      "start_date": "2026-10-18",
+      "end_date": "2026-10-18",
+      "name": "Head of the Charles Regatta",
+      "location": "Charles River · Boston, MA",
+      "season": "Fall 2026",
+      "status": "Completed",
+      "summary_or_results": "Select BHRA varsity athletes competed along the 3-mile Charles River course against top national and international crews.",
+      "regatta_central_url": "https://www.regattacentral.com/",
+      "results_url": "https://www.hocr.org/",
+      "photo_folder_slug": "2026-head-of-the-charles",
+      "google_photos_album_url": "",
+      "volunteers_needed": false,
+      "active": true
+    },
+    {
+      "slug": "2026-head-of-the-genesee",
+      "start_date": "2026-10-11",
+      "end_date": "2026-10-11",
+      "name": "Head of the Genesee",
+      "location": "Genesee River · Rochester, NY",
+      "season": "Fall 2026",
+      "status": "Completed",
+      "summary_or_results": "High school away travel regatta on the 5,000m Genesee River course against strong Western NY and Northeast competition.",
+      "regatta_central_url": "https://www.regattacentral.com/",
+      "results_url": "",
+      "photo_folder_slug": "2026-head-of-the-genesee",
       "google_photos_album_url": "",
       "volunteers_needed": false,
       "active": true
@@ -76,6 +108,22 @@
       "regatta_central_url": "https://www.regattacentral.com/",
       "results_url": "https://rowtown.org/",
       "photo_folder_slug": "2026-mohawk-fall-classic",
+      "google_photos_album_url": "",
+      "volunteers_needed": false,
+      "active": true
+    },
+    {
+      "slug": "2026-head-of-the-hudson",
+      "start_date": "2026-09-20",
+      "end_date": "2026-09-20",
+      "name": "Head of the Hudson",
+      "location": "Hudson River · Albany, NY",
+      "season": "Fall 2026",
+      "status": "Completed",
+      "summary_or_results": "Fall 2026 high school season opener on the Hudson River in Albany against Capital Region and Northeast crews.",
+      "regatta_central_url": "https://www.regattacentral.com/",
+      "results_url": "",
+      "photo_folder_slug": "2026-head-of-the-hudson",
       "google_photos_album_url": "",
       "volunteers_needed": false,
       "active": true
@@ -103,7 +151,7 @@
       "event_boat": "Varsity & Modified Crews",
       "medal": "Gold",
       "notes": "Update with official 2026–2027 podium crews in BHROW_Regattas_and_Results.",
-      "active": true
+      "active": false
     }
   ]
 }

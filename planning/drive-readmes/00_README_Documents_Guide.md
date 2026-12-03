@@ -23,13 +23,16 @@ These exact filenames are already linked across the Registration Checklists, Row
 | Filename in `documents/` | Live Website URL | Where It Is Linked |
 | :--- | :--- | :--- |
 | **`bhra-handbook.pdf`** | `/docs/bhra-handbook.pdf` | Rowers Hub, FAQs, Resources |
-| **`medical-treatment-of-minors.pdf`** | `/docs/medical-treatment-of-minors.pdf` | All Youth Program Checklists (Step 3/4), Rowers Hub, Resources |
+
+### Retired Forms (No Longer Linked)
+
+> **`medical-treatment-of-minors.pdf` — Retired:** Medical treatment authorization and participation waivers are now **e-signed directly inside CrewLAB** during seasonal registration. This paper PDF has been removed from the 3-step/2-step Registration Checklists and `/rowers#forms` Resource Directory and no longer needs to be updated or handed in on paper.
 
 ---
 
 ## How to Update an Existing PDF (Zero Broken Links!)
 
-When a new season's handbook or medical form comes out:
+When a new season's handbook or regatta map comes out:
 1. Keep the **exact same filename** (e.g., `bhra-handbook.pdf`).
 2. Either use Google Drive's **"Manage versions → Upload new version"** on the existing file, **or** move the old file to Trash and upload the new PDF with the exact same name.
 3. Publish the site (or wait for Sunday night's automatic publish) — every link on `bhrow.com` updates automatically!
@@ -44,7 +47,7 @@ When a new season's handbook or medical form comes out:
 2. Drop the `.pdf` into this `documents/` folder.
 3. Add its path (`/docs/mfc-course-map.pdf`) to the appropriate Google Sheet:
    * General club forms/handbooks → `BHROW_Site_and_News` → **`Resources`** tab (`url_or_doc_file` column)
-   * Mohawk Fall Classic maps → `BHROW_Regattas_and_Results` → **`Mohawk_Fall_Classic`** tab (`course_map_pdf_url` / `site_map_pdf_url`)
+   * Mohawk Fall Classic maps → `BHROW_Regattas_and_Results` → **`Mohawk_Fall_Classic`** tab (`course_map_pdf` / `site_map_pdf`)
 4. Publish the site!
 
 ---

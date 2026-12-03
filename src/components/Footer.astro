@@ -64,6 +64,7 @@ const year = new Date().getFullYear();
           <li><a href="/regatta" class="inline-block py-1.5 transition-colors hover:text-white">Mohawk Fall Classic Regatta</a></li>
           <li><a href="/rowers" class="inline-block py-1.5 transition-colors hover:text-white">Rowers &amp; Families Hub</a></li>
           <li><a href="/rowers/schedule" class="inline-block py-1.5 transition-colors hover:text-white">Regatta Schedule &amp; Results</a></li>
+          <li><a href="/conditions" class="inline-block py-1.5 transition-colors hover:text-white">Live River Conditions</a></li>
           <li><a href="/support" class="inline-block py-1.5 transition-colors hover:text-white">Donate &amp; Sponsors</a></li>
           <li><a href="/contact" class="inline-block py-1.5 transition-colors hover:text-white">Contact Us</a></li>
         </ul>
@@ -90,6 +91,9 @@ const year = new Date().getFullYear();
               </a>
             </p>
             <p class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-white/80">
+              <a href={`mailto:${siteConfig.email_program_director}`} class="inline-block py-1 underline decoration-white/30 underline-offset-4 hover:text-gold-400">
+                Program Director ({siteConfig.email_program_director})
+              </a>
               <a href={`mailto:${siteConfig.email_president}`} class="inline-block py-1 underline decoration-white/30 underline-offset-4 hover:text-gold-400">
                 President ({siteConfig.email_president})
               </a>

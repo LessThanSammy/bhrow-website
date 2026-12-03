@@ -1,0 +1,719 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteAndNews } from '../lib/cms';
+
+const { siteConfig } = getSiteAndNews();
+
+const USGS_STATION_URL = 'https://waterdata.usgs.gov/monitoring-location/USGS-01354500/';
+const NWS_POINT_URL = 'https://forecast.weather.gov/MapClick.php?lat=42.8481&lon=-73.9116';
+const NWS_ALBANY_URL = 'https://www.weather.gov/aly/';
+---
+
+<BaseLayout
+  title="Live Mohawk River Conditions"
+  description="Bookmarkable live Mohawk River conditions for Burnt Hills Rowing Association coaches and athletes — USGS Freemans Bridge gauge (01354500), Alplaus wind speed & direction, hourly wind outlook, and NWS weather alerts."
+>
+  <!-- Page Header -->
+  <section class="bg-maroon-900 py-12 text-white sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-gold-400">
+            Alplaus Boathouse · Lock 7–Lock 8 Stretch (10 Miles)
+          </p>
+          <h1 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Live Mohawk River Conditions
+          </h1>
+          <p class="mt-3 text-base leading-relaxed text-white/85 sm:text-lg">
+            Real-time river stage, flow, and velocity from the USGS Freemans Bridge gauge paired with live wind speed, gusts, compass direction, and National Weather Service alerts at the BHRA Boathouse.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            id="conditions-refresh-btn"
+            type="button"
+            class="btn-on-dark cursor-pointer"
+          >
+            Refresh Live Data
+          </button>
+          <a
+            href={USGS_STATION_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-ghost-on-dark"
+          >
+            USGS Chart <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <p id="conditions-last-checked" class="mt-5 text-xs font-medium text-white/75 tabular-nums">
+        Fetching latest telemetry from USGS, Open-Meteo, and NWS Albany…
+      </p>
+    </div>
+  </section>
+
+  <!-- NWS Active Weather Alerts Banner -->
+  <section class="border-b border-border bg-surface py-5" aria-label="National Weather Service Alerts">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div
+        id="nws-alerts-panel"
+        role="status"
+        aria-live="polite"
+        class="rounded-xl border border-border bg-white px-5 py-4 text-sm text-ink-700"
+      >
+        Checking active National Weather Service alerts for Alplaus / Scotia (NWS Albany)…
+      </div>
+    </div>
+  </section>
+
+  <!-- Primary Telemetry Grid: USGS River Gauge + Alplaus Wind & Weather -->
+  <section class="bg-white py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-12">
+        <!-- Card 1: USGS Freemans Bridge Gauge (01354500) -->
+        <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 shadow-xs sm:p-8 lg:col-span-6">
+          <div>
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+                  USGS Station 01354500 · Primary Club Gauge
+                </p>
+                <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900">
+                  Mohawk River at Freemans Bridge
+                </h2>
+              </div>
+              <span
+                id="usgs-status-badge"
+                class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide badge-soon"
+              >
+                Loading…
+              </span>
+            </div>
+
+            <dl class="mt-6 grid gap-4 sm:grid-cols-3" id="usgs-metrics">
+              <div class="rounded-lg border border-border bg-white p-4">
+                <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Gage Height</dt>
+                <dd id="usgs-gage-height" class="mt-2 font-display text-4xl font-extrabold text-maroon-900 tabular-nums">
+                  --
+                </dd>
+                <p id="usgs-gage-meta" class="mt-1 text-xs text-ink-600">ft above datum</p>
+              </div>
+
+              <div class="rounded-lg border border-border bg-white p-4">
+                <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Streamflow</dt>
+                <dd id="usgs-discharge" class="mt-2 font-display text-4xl font-extrabold text-maroon-900 tabular-nums">
+                  --
+                </dd>
+                <p id="usgs-discharge-meta" class="mt-1 text-xs text-ink-600">ft³/s (cfs)</p>
+              </div>
+
+              <div class="rounded-lg border border-border bg-white p-4">
+                <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Mean Velocity</dt>
+                <dd id="usgs-velocity" class="mt-2 font-display text-4xl font-extrabold text-maroon-900 tabular-nums">
+                  --
+                </dd>
+                <p id="usgs-velocity-meta" class="mt-1 text-xs text-ink-600">ft/s current</p>
+              </div>
+            </dl>
+
+            <div
+              id="usgs-notice"
+              class="mt-5 hidden rounded-lg border border-status-soon-border bg-status-soon-bg px-4 py-3 text-xs leading-relaxed text-status-soon-text"
+            ></div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-xs text-ink-600">
+            <span id="usgs-timestamp" class="tabular-nums">Waiting for USGS observation timestamp…</span>
+            <a
+              href={USGS_STATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-bold uppercase tracking-wider text-maroon-900 hover:underline"
+            >
+              Official USGS Station <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: Live Wind & Weather at Alplaus Boathouse -->
+        <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 shadow-xs sm:p-8 lg:col-span-6">
+          <div>
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+                  Alplaus Boathouse · 42.85°N, 73.91°W
+                </p>
+                <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900">
+                  Wind Speed, Direction &amp; Weather
+                </h2>
+              </div>
+              <span
+                id="weather-status-badge"
+                class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide badge-soon"
+              >
+                Loading…
+              </span>
+            </div>
+
+            <dl class="mt-6 grid gap-4 sm:grid-cols-3" id="weather-metrics">
+              <div class="rounded-lg border border-border bg-white p-4">
+                <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Wind Speed</dt>
+                <dd id="wx-wind-speed" class="mt-2 font-display text-4xl font-extrabold text-maroon-900 tabular-nums">
+                  --
+                </dd>
+                <p id="wx-wind-gusts" class="mt-1 text-xs text-ink-600 tabular-nums">Gusts: -- mph</p>
+              </div>
+
+              <div class="rounded-lg border border-border bg-white p-4">
+                <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Wind From</dt>
+                <dd class="mt-2 flex items-center gap-2 font-display text-4xl font-extrabold text-maroon-900 tabular-nums">
+                  <span id="wx-wind-compass">--</span>
+                  <span
+                    id="wx-wind-arrow"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-maroon-50 text-base text-maroon-900 transition-transform"
+                    aria-hidden="true"
+                  >
+                    ↓
+                  </span>
+                </dd>
+                <p id="wx-wind-deg" class="mt-1 text-xs text-ink-600 tabular-nums">Bearing: --°</p>
+              </div>
+
+              <div class="rounded-lg border border-border bg-white p-4">
+                <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Air Temp</dt>
+                <dd id="wx-temp" class="mt-2 font-display text-4xl font-extrabold text-maroon-900 tabular-nums">
+                  --
+                </dd>
+                <p id="wx-feels-like" class="mt-1 text-xs text-ink-600 tabular-nums">Feels like --°F</p>
+              </div>
+            </dl>
+
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 rounded-lg bg-white px-4 py-3 text-xs text-ink-700">
+              <span><strong class="text-ink-900">Sky:</strong> <span id="wx-condition">--</span></span>
+              <span><strong class="text-ink-900">Humidity:</strong> <span id="wx-humidity" class="tabular-nums">--%</span></span>
+              <span><strong class="text-ink-900">Precip:</strong> <span id="wx-precip" class="tabular-nums">-- in</span></span>
+            </div>
+
+            <div
+              id="weather-notice"
+              class="mt-4 hidden rounded-lg border border-status-soon-border bg-status-soon-bg px-4 py-3 text-xs leading-relaxed text-status-soon-text"
+            ></div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-xs text-ink-600">
+            <span id="weather-timestamp" class="tabular-nums">Waiting for Open-Meteo observation…</span>
+            <a
+              href={NWS_POINT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-bold uppercase tracking-wider text-maroon-900 hover:underline"
+            >
+              NWS Point Forecast <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Hourly Wind Outlook -->
+      <div class="mt-10 rounded-xl border border-border bg-surface p-6 sm:p-8">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display text-2xl font-extrabold uppercase text-ink-900 sm:text-3xl">
+              Today’s Boathouse Wind Outlook
+            </h2>
+            <p class="mt-1 text-sm text-ink-600">
+              Upcoming hourly wind speed, gusts, direction, and temperature at 801 Maritime Center Dr (Eastern Time).
+            </p>
+          </div>
+          <a
+            href={NWS_ALBANY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-bold uppercase tracking-wider text-maroon-900 hover:underline"
+          >
+            NWS Albany Office <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div id="hourly-wind-grid" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div class="col-span-full rounded-lg border border-border bg-white px-4 py-5 text-center text-sm text-ink-600">
+            Loading today’s hourly wind forecast…
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Verification Links & Safety Notice -->
+  <section class="border-t border-border bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="rounded-xl border border-border bg-white p-6 sm:p-7 lg:col-span-7">
+          <h2 class="font-display text-2xl font-extrabold uppercase text-ink-900 sm:text-3xl">
+            Official Verification Sources
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-700">
+            Bookmark this page for quick pre-practice checks, or open the primary government dashboards directly for full multi-day hydrographs and radar:
+          </p>
+          <ul class="mt-5 divide-y divide-border border-t border-border text-sm">
+            <li class="py-3.5">
+              <a
+                href={USGS_STATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between gap-3 font-semibold text-maroon-900 hover:underline"
+              >
+                <span>USGS Mohawk River at Freemans Bridge (01354500)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="py-3.5">
+              <a
+                href={NWS_POINT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between gap-3 font-semibold text-maroon-900 hover:underline"
+              >
+                <span>National Weather Service — Alplaus / Scotia Point Forecast</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="py-3.5">
+              <a
+                href={NWS_ALBANY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between gap-3 font-semibold text-maroon-900 hover:underline"
+              >
+                <span>NWS Albany, NY Regional Office &amp; Advisories</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-xl bg-maroon-900 p-6 text-white sm:p-7 lg:col-span-5">
+          <div>
+            <h2 class="font-display text-2xl font-extrabold uppercase text-gold-400 sm:text-3xl">
+              Practice &amp; Launch Decisions
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-white/85">
+              This page is an informational reference for coaches, Masters rowers, and families. Official practice cancellations, indoor erg moves, and race-day weather calls are always announced directly by BHRA coaches in <strong>CrewLAB</strong>.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-3 border-t border-white/15 pt-5">
+            <a
+              href={siteConfig.crewlab_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-on-dark"
+            >
+              Open CrewLAB <span aria-hidden="true">↗</span>
+            </a>
+            <a href="/about#boathouse-pickup" class="btn-ghost-on-dark">
+              Boathouse &amp; Pickup Guide
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const USGS_API_URL =
+    'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01354500&parameter_code=00065,00060,72255';
+  const OPEN_METEO_URL =
+    'https://api.open-meteo.com/v1/forecast?latitude=42.8481&longitude=-73.9116&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,weather_code&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=1';
+  const NWS_ALERTS_URL =
+    'https://api.weather.gov/alerts/active?point=42.8481,-73.9116';
+
+  const COMPASS_16 = [
+    'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
+    'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW',
+  ];
+
+  const WMO_LABELS: Record<number, string> = {
+    0: 'Clear sky',
+    1: 'Mainly clear',
+    2: 'Partly cloudy',
+    3: 'Overcast',
+    45: 'Fog',
+    48: 'Freezing fog',
+    51: 'Light drizzle',
+    53: 'Moderate drizzle',
+    55: 'Dense drizzle',
+    56: 'Light freezing drizzle',
+    57: 'Freezing drizzle',
+    61: 'Light rain',
+    63: 'Moderate rain',
+    65: 'Heavy rain',
+    66: 'Light freezing rain',
+    67: 'Freezing rain',
+    71: 'Light snow',
+    73: 'Moderate snow',
+    75: 'Heavy snow',
+    77: 'Snow grains',
+    80: 'Light showers',
+    81: 'Rain showers',
+    82: 'Heavy showers',
+    85: 'Snow showers',
+    86: 'Heavy snow showers',
+    95: 'Thunderstorm',
+    96: 'Thunderstorm w/ hail',
+    99: 'Severe thunderstorm',
+  };
+
+  function degreesToCompass(deg: number): string {
+    const normalized = ((deg % 360) + 360) % 360;
+    return COMPASS_16[Math.round(normalized / 22.5) % 16];
+  }
+
+  function formatEasternTimestamp(isoUtc: string): string {
+    const dt = new Date(isoUtc);
+    if (Number.isNaN(dt.getTime())) return isoUtc;
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZoneName: 'short',
+    }).format(dt);
+  }
+
+  function formatLocalHourLabel(localIso: string): string {
+    const m = /T(\d{2}):(\d{2})/.exec(localIso);
+    if (!m) return localIso;
+    const h = Number(m[1]);
+    const suffix = h >= 12 ? 'PM' : 'AM';
+    const hour12 = h % 12 === 0 ? 12 : h % 12;
+    return `${hour12}:00 ${suffix}`;
+  }
+
+  function formatLocalTime(localIso: string): string {
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(localIso);
+    if (!m) return `${localIso} ET`;
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const h = Number(m[4]);
+    const suffix = h >= 12 ? 'PM' : 'AM';
+    const hour12 = h % 12 === 0 ? 12 : h % 12;
+    return `${months[Number(m[2]) - 1]} ${Number(m[3])}, ${hour12}:${m[5]} ${suffix} ET`;
+  }
+
+  function setBadge(el: HTMLElement | null, text: string, variant: 'open' | 'soon' | 'closed' | 'closing') {
+    if (!el) return;
+    el.textContent = text;
+    el.classList.remove('badge-open', 'badge-soon', 'badge-closed', 'badge-closing');
+    el.classList.add(`badge-${variant}`);
+  }
+
+  function escapeHtml(raw: string): string {
+    return raw
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function parseUsgsNumeric(raw: unknown): number | null {
+    if (raw === null || raw === undefined || raw === '') return null;
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n <= -9999) return null;
+    return n;
+  }
+
+  async function loadUsgs() {
+    const badge = document.getElementById('usgs-status-badge');
+    const heightEl = document.getElementById('usgs-gage-height');
+    const heightMeta = document.getElementById('usgs-gage-meta');
+    const flowEl = document.getElementById('usgs-discharge');
+    const flowMeta = document.getElementById('usgs-discharge-meta');
+    const velEl = document.getElementById('usgs-velocity');
+    const velMeta = document.getElementById('usgs-velocity-meta');
+    const tsEl = document.getElementById('usgs-timestamp');
+    const noticeEl = document.getElementById('usgs-notice');
+
+    try {
+      const resp = await fetch(USGS_API_URL, { headers: { Accept: 'application/json' } });
+      if (!resp.ok) throw new Error(`USGS HTTP ${resp.status}`);
+      const data = await resp.json();
+      const features: Array<{ properties?: Record<string, unknown> }> = Array.isArray(data?.features)
+        ? data.features
+        : [];
+
+      const byCode = new Map<string, Record<string, unknown>>();
+      for (const f of features) {
+        const props = f?.properties;
+        const code = typeof props?.parameter_code === 'string' ? props.parameter_code : '';
+        if (code) byCode.set(code, props!);
+      }
+
+      const qualifiers: string[] = [];
+      let latestTimeMs = 0;
+      let latestTimeIso = '';
+
+      const recordReading = (
+        code: string,
+        valEl: HTMLElement | null,
+        metaEl: HTMLElement | null,
+        unitText: string,
+        decimals: number,
+        useCommas = false
+      ) => {
+        const p = byCode.get(code);
+        if (!p) {
+          if (valEl) valEl.textContent = 'N/A';
+          if (metaEl) metaEl.textContent = 'Not currently reported';
+          return false;
+        }
+        const qual = typeof p.qualifier === 'string' ? p.qualifier.trim() : '';
+        if (qual) qualifiers.push(qual);
+        const t = typeof p.time === 'string' ? p.time : '';
+        if (t) {
+          const ms = Date.parse(t);
+          if (Number.isFinite(ms) && ms > latestTimeMs) {
+            latestTimeMs = ms;
+            latestTimeIso = t;
+          }
+        }
+        const num = parseUsgsNumeric(p.value);
+        if (num === null) {
+          if (valEl) valEl.textContent = qual ? qual : 'N/A';
+          if (metaEl) metaEl.textContent = qual ? `Gauge status: ${qual}` : 'Temporarily unavailable';
+          return false;
+        }
+        const formatted = useCommas
+          ? Math.round(num).toLocaleString('en-US')
+          : num.toFixed(decimals);
+        if (valEl) valEl.textContent = formatted;
+        if (metaEl) metaEl.textContent = qual ? `${unitText} · ${qual}` : unitText;
+        return true;
+      };
+
+      const gotHeight = recordReading('00065', heightEl, heightMeta, 'ft (gage height)', 2);
+      const gotFlow = recordReading('00060', flowEl, flowMeta, 'ft³/s (cfs)', 0, true);
+      const gotVel = recordReading('72255', velEl, velMeta, 'ft/s mean velocity', 2);
+
+      if (!gotHeight && !gotFlow && !gotVel) {
+        setBadge(badge, 'Unavailable', 'soon');
+        if (noticeEl) {
+          noticeEl.classList.remove('hidden');
+          noticeEl.textContent =
+            qualifiers.length > 0
+              ? `USGS sensor readings are currently marked (${Array.from(new Set(qualifiers)).join(', ')}). Check the official USGS station link below for full gauge details.`
+              : 'Live USGS readings are temporarily unavailable. Use the official USGS station link below.';
+        }
+      } else {
+        setBadge(badge, qualifiers.length > 0 ? 'Provisional · Notice' : 'Live · Provisional', 'open');
+        if (noticeEl) {
+          if (qualifiers.length > 0) {
+            noticeEl.classList.remove('hidden');
+            noticeEl.textContent = `USGS sensor qualifier reported: ${Array.from(new Set(qualifiers)).join(', ')} (e.g., seasonal ice or maintenance). Always verify conditions visually at the dock.`;
+          } else {
+            noticeEl.classList.add('hidden');
+          }
+        }
+      }
+
+      if (tsEl) {
+        tsEl.textContent = latestTimeIso
+          ? `Observed: ${formatEasternTimestamp(latestTimeIso)}`
+          : 'USGS observation timestamp unavailable';
+      }
+    } catch {
+      setBadge(badge, 'Fallback', 'closed');
+      if (heightEl) heightEl.textContent = '--';
+      if (flowEl) flowEl.textContent = '--';
+      if (velEl) velEl.textContent = '--';
+      if (tsEl) tsEl.textContent = 'Unable to reach USGS OGC API directly.';
+      if (noticeEl) {
+        noticeEl.classList.remove('hidden');
+        noticeEl.innerHTML =
+          'Could not load live USGS Freemans Bridge telemetry in this browser. View live readings directly on <a href="https://waterdata.usgs.gov/monitoring-location/USGS-01354500/" target="_blank" rel="noopener noreferrer" class="font-bold underline">USGS Station 01354500 ↗</a>.';
+      }
+    }
+  }
+
+  async function loadWeather() {
+    const badge = document.getElementById('weather-status-badge');
+    const windSpeedEl = document.getElementById('wx-wind-speed');
+    const windGustsEl = document.getElementById('wx-wind-gusts');
+    const windCompassEl = document.getElementById('wx-wind-compass');
+    const windArrowEl = document.getElementById('wx-wind-arrow');
+    const windDegEl = document.getElementById('wx-wind-deg');
+    const tempEl = document.getElementById('wx-temp');
+    const feelsEl = document.getElementById('wx-feels-like');
+    const condEl = document.getElementById('wx-condition');
+    const humEl = document.getElementById('wx-humidity');
+    const precipEl = document.getElementById('wx-precip');
+    const tsEl = document.getElementById('weather-timestamp');
+    const noticeEl = document.getElementById('weather-notice');
+    const hourlyGrid = document.getElementById('hourly-wind-grid');
+
+    try {
+      const resp = await fetch(OPEN_METEO_URL);
+      if (!resp.ok) throw new Error(`Open-Meteo HTTP ${resp.status}`);
+      const data = await resp.json();
+      const cur = data?.current;
+      if (!cur) throw new Error('Missing current weather payload');
+
+      const windSpeed = Number(cur.wind_speed_10m);
+      const windGusts = Number(cur.wind_gusts_10m);
+      const windDir = Number(cur.wind_direction_10m);
+      const temp = Number(cur.temperature_2m);
+      const feels = Number(cur.apparent_temperature);
+      const humidity = Number(cur.relative_humidity_2m);
+      const precip = Number(cur.precipitation);
+      const wmo = Number(cur.weather_code);
+
+      if (windSpeedEl) windSpeedEl.textContent = Number.isFinite(windSpeed) ? `${Math.round(windSpeed)} mph` : '--';
+      if (windGustsEl) windGustsEl.textContent = Number.isFinite(windGusts) ? `Gusts: ${Math.round(windGusts)} mph` : 'Gusts: -- mph';
+
+      if (Number.isFinite(windDir)) {
+        const compass = degreesToCompass(windDir);
+        if (windCompassEl) windCompassEl.textContent = compass;
+        if (windDegEl) windDegEl.textContent = `From ${Math.round(windDir)}°`;
+        if (windArrowEl) {
+          // Arrow "↓" points south (0° = from N blowing S); rotate by meteorological bearing
+          windArrowEl.style.transform = `rotate(${Math.round(windDir)}deg)`;
+        }
+      }
+
+      if (tempEl) tempEl.textContent = Number.isFinite(temp) ? `${Math.round(temp)}°F` : '--';
+      if (feelsEl) feelsEl.textContent = Number.isFinite(feels) ? `Feels like ${Math.round(feels)}°F` : 'Feels like --°F';
+      if (condEl) condEl.textContent = WMO_LABELS[wmo] ?? `Weather code ${wmo}`;
+      if (humEl) humEl.textContent = Number.isFinite(humidity) ? `${Math.round(humidity)}%` : '--%';
+      if (precipEl) precipEl.textContent = Number.isFinite(precip) ? `${precip.toFixed(2)} in` : '-- in';
+
+      const isBreezy = Number.isFinite(windSpeed) && (windSpeed >= 15 || windGusts >= 22);
+      setBadge(badge, isBreezy ? 'Breezy / Gusty' : 'Live', isBreezy ? 'closing' : 'open');
+      if (tsEl && typeof cur.time === 'string') {
+        tsEl.textContent = `Observed: ${formatLocalTime(cur.time)}`;
+      }
+      noticeEl?.classList.add('hidden');
+
+      // Render next 6 hours from today's hourly outlook
+      const hourly = data?.hourly;
+      if (hourlyGrid && Array.isArray(hourly?.time)) {
+        const times: string[] = hourly.time;
+        const currentHourPrefix = typeof cur.time === 'string' ? cur.time.slice(0, 13) : '';
+        let startIdx = times.findIndex((t) => t.startsWith(currentHourPrefix));
+        if (startIdx < 0) startIdx = 0;
+        const sliceIndices = Array.from(
+          { length: Math.min(6, times.length - startIdx) },
+          (_, i) => startIdx + i
+        );
+
+        hourlyGrid.innerHTML = sliceIndices
+          .map((idx) => {
+            const label = formatLocalHourLabel(times[idx]);
+            const ws = Math.round(Number(hourly.wind_speed_10m?.[idx] ?? 0));
+            const wg = Math.round(Number(hourly.wind_gusts_10m?.[idx] ?? 0));
+            const wd = Number(hourly.wind_direction_10m?.[idx] ?? 0);
+            const wt = Math.round(Number(hourly.temperature_2m?.[idx] ?? 0));
+            const comp = degreesToCompass(wd);
+            return `
+              <div class="rounded-lg border border-border bg-white p-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-maroon-700 tabular-nums">${escapeHtml(label)}</p>
+                <p class="mt-2 font-display text-2xl font-extrabold text-ink-900 tabular-nums">${ws} mph ${escapeHtml(comp)}</p>
+                <p class="mt-0.5 text-xs text-ink-600 tabular-nums">Gusts ${wg} mph · ${wt}°F</p>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    } catch {
+      setBadge(badge, 'Fallback', 'closed');
+      if (tsEl) tsEl.textContent = 'Unable to reach Open-Meteo directly.';
+      if (noticeEl) {
+        noticeEl.classList.remove('hidden');
+        noticeEl.innerHTML =
+          'Could not load live wind &amp; weather data in this browser. Check the <a href="https://forecast.weather.gov/MapClick.php?lat=42.8481&lon=-73.9116" target="_blank" rel="noopener noreferrer" class="font-bold underline">NWS Alplaus/Scotia Forecast ↗</a>.';
+      }
+      if (hourlyGrid) {
+        hourlyGrid.innerHTML =
+          '<div class="col-span-full rounded-lg border border-border bg-white px-4 py-5 text-center text-sm text-ink-600">Hourly wind outlook temporarily unavailable — use the NWS Albany link above.</div>';
+      }
+    }
+  }
+
+  async function loadNwsAlerts() {
+    const panel = document.getElementById('nws-alerts-panel');
+    if (!panel) return;
+
+    try {
+      const resp = await fetch(NWS_ALERTS_URL, { headers: { Accept: 'application/geo+json' } });
+      if (!resp.ok) throw new Error(`NWS HTTP ${resp.status}`);
+      const data = await resp.json();
+      const features: Array<{ properties?: Record<string, unknown> }> = Array.isArray(data?.features)
+        ? data.features
+        : [];
+
+      if (features.length === 0) {
+        panel.className =
+          'flex flex-wrap items-center justify-between gap-3 rounded-xl border border-status-open-border bg-status-open-bg px-5 py-4 text-sm text-status-open-text';
+        panel.innerHTML = `
+          <div>
+            <strong class="font-bold uppercase tracking-wider">No Active NWS Alerts</strong>
+            <span class="ml-2">No active National Weather Service watches, warnings, or advisories for the Alplaus / Scotia boathouse area.</span>
+          </div>
+          <a href="https://www.weather.gov/aly/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold uppercase tracking-wider underline">NWS Albany ↗</a>
+        `;
+        return;
+      }
+
+      panel.className =
+        'space-y-3 rounded-xl border border-status-error-border bg-status-error-bg px-5 py-4 text-sm text-status-error-text';
+      panel.innerHTML = features
+        .map((f) => {
+          const p = f.properties ?? {};
+          const event = escapeHtml(String(p.event ?? 'Weather Alert'));
+          const severity = escapeHtml(String(p.severity ?? 'Advisory'));
+          const headline = escapeHtml(String(p.headline ?? 'Check NWS Albany for full advisory details.'));
+          const expires =
+            typeof p.expires === 'string' ? `Expires ${formatEasternTimestamp(p.expires)}` : '';
+          return `
+            <div class="border-b border-status-error-border/60 pb-3 last:border-b-0 last:pb-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded bg-status-error-text px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">${severity}</span>
+                <strong class="font-display text-xl font-bold uppercase">${event}</strong>
+                ${expires ? `<span class="text-xs font-medium tabular-nums">· ${escapeHtml(expires)}</span>` : ''}
+              </div>
+              <p class="mt-1 text-sm">${headline}</p>
+            </div>
+          `;
+        })
+        .join('');
+    } catch {
+      panel.className =
+        'flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-white px-5 py-4 text-sm text-ink-700';
+      panel.innerHTML = `
+        <span>Live NWS alert feed could not be reached right now. Verify advisories directly at <a href="https://forecast.weather.gov/MapClick.php?lat=42.8481&lon=-73.9116" target="_blank" rel="noopener noreferrer" class="font-semibold text-maroon-900 underline">NWS Alplaus/Scotia Forecast ↗</a>.</span>
+      `;
+    }
+  }
+
+  async function refreshAllConditions() {
+    const btn = document.getElementById('conditions-refresh-btn') as HTMLButtonElement | null;
+    const lastEl = document.getElementById('conditions-last-checked');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Refreshing…';
+    }
+    await Promise.all([loadUsgs(), loadWeather(), loadNwsAlerts()]);
+    if (lastEl) {
+      lastEl.textContent = `Last refreshed: ${formatEasternTimestamp(new Date().toISOString())}`;
+    }
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Refresh Live Data';
+    }
+  }
+
+  document.getElementById('conditions-refresh-btn')?.addEventListener('click', refreshAllConditions);
+  refreshAllConditions();
+</script>
