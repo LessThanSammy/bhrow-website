@@ -6,6 +6,18 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
+## [Unreleased]
+
+### Added
+- **Boathouse, Gym & Marathon Row Photography:** Added optimized WebP photography from the BHRA promo deck for the Alplaus Boathouse shell bay (`boathouse-shell-bay.webp`), the Patrick C. Breslin Strength Training Facility (`breslin-strength-facility.webp`), and the Marathon Row at Erie Canal Lock 12 (`marathon-row-lock-12.webp`) across `/about`, `/programs/winter`, and `/support`.
+
+### Changed
+- **Facility & Fleet Specs:** Added concrete specs across `/`, `/about`, `/programs/winter`, and FAQs — **3-bay, 12,000 sq ft** boathouse, **50+ rowing shells**, **150+ oars**, **200+ ft launch docks**, **28 Concept2 rowing machines**, **8 stationary bikes**, **4 Olympic barbell platforms**, and free weights.
+- **Boathouse Drive Time:** Updated drive time from BH-BL schools to **10–15 minutes** site-wide.
+- **Marathon Row Put-In:** Added the **Schoharie Crossing** put-in location to `/programs/fall` and `/support`.
+
+---
+
 ## [0.2.0] — 2026-12-03 *(Beta — Head Coach Walkthrough & Fall Kickoff Update)*
 
 ### Added

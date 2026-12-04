@@ -4,8 +4,13 @@ import { getSiteAndNews, getSyncedMedia } from '../../lib/cms';
 
 const { siteConfig, resources } = getSiteAndNews();
 const syncedMedia = getSyncedMedia();
-const boathouseMainPhoto = syncedMedia.boathouse[0] ?? '/images/boathouse-crew.webp';
-const boathouseExtraPhotos = syncedMedia.boathouse.slice(1, 4);
+const boathouseMainPhoto = syncedMedia.boathouse[0] ?? '/images/boathouse-shell-bay.webp';
+const boathouseExtraPhotos =
+  syncedMedia.boathouse.length > 1
+    ? syncedMedia.boathouse.slice(1, 4)
+    : ['/images/boathouse-crew.webp', '/images/breslin-strength-facility.webp'];
+const breslinGymPhoto =
+  syncedMedia.boathouse.find((p) => p.includes('breslin')) ?? '/images/breslin-strength-facility.webp';
 const riverGauges = resources
   .filter((r) => r.active && r.category === 'River Conditions')
   .sort((a, b) => a.order - b.order);
@@ -115,8 +120,8 @@ const aboutHubCards = [
             10 Miles of Calm Mohawk River Water
           </h2>
           <p class="mt-4 text-base leading-relaxed text-ink-700">
-            Located just five minutes from Burnt Hills-Ballston Lake High School at{' '}
-            <strong class="text-ink-900">{siteConfig.boathouse_address}</strong>, our 12,000 square foot Alplaus Boathouse sits on a sheltered, 10-mile stretch of the Mohawk River between Lock 7 in Vischer Ferry and Lock 8 in Glenville.
+            Located 10–15 minutes from Burnt Hills-Ballston Lake schools at{' '}
+            <strong class="text-ink-900">{siteConfig.boathouse_address}</strong>, our 3-bay, 12,000 square foot Alplaus Boathouse stores over <strong class="text-ink-900">50 rowing shells and 150+ oars</strong> on a sheltered, 10-mile stretch of the Mohawk River between Lock 7 in Vischer Ferry and Lock 8 in Glenville.
           </p>
 
           <dl class="mt-6 grid gap-4 sm:grid-cols-2">
@@ -129,6 +134,16 @@ const aboutHubCards = [
               <dt class="text-xs font-bold uppercase tracking-wider text-maroon-700">Launch Docks</dt>
               <dd class="mt-1 font-display text-2xl font-bold text-ink-900">200+ Feet</dd>
               <p class="mt-1 text-xs text-ink-600">Expansive dock space capable of launching three eights simultaneously.</p>
+            </div>
+            <div class="rounded-lg border border-border bg-white p-4">
+              <dt class="text-xs font-bold uppercase tracking-wider text-maroon-700">3-Bay Fleet</dt>
+              <dd class="mt-1 font-display text-2xl font-bold text-ink-900">50+ Rowing Shells</dd>
+              <p class="mt-1 text-xs text-ink-600">Full range of singles, doubles, pairs, quads, fours, and eights plus 150+ oars.</p>
+            </div>
+            <div class="rounded-lg border border-border bg-white p-4">
+              <dt class="text-xs font-bold uppercase tracking-wider text-maroon-700">Boathouse Space</dt>
+              <dd class="mt-1 font-display text-2xl font-bold text-ink-900">12,000 sq ft</dd>
+              <p class="mt-1 text-xs text-ink-600">10–15 minute drive from BH-BL schools with attached heated indoor gym.</p>
             </div>
           </dl>
 
@@ -161,20 +176,30 @@ const aboutHubCards = [
               Patrick C. Breslin Strength Training Facility
             </h2>
             <p class="mt-4 text-base leading-relaxed text-ink-700">
-              Built in 2007 and attached directly to the Alplaus Boathouse, our <strong class="text-ink-900">4,500 square foot heated indoor training facility</strong> allows BHRA youth and Masters athletes to train safely and productively all winter long.
+              Built in 2007 and directly attached to the Alplaus Boathouse, our <strong class="text-ink-900">4,500 square foot heated indoor training facility</strong> is where BHRA youth and Masters athletes do winter training and on-land fitness building year-round.
             </p>
+            <figure class="mt-5 overflow-hidden rounded-xl border border-border bg-surface">
+              <img
+                src={breslinGymPhoto}
+                alt="Inside the Patrick C. Breslin Strength Training Facility showing four Spartan Olympic barbell platforms, free weights, and NY State Championship banners"
+                width="1600"
+                height="1350"
+                loading="lazy"
+                class="aspect-[16/10] w-full object-cover"
+              />
+            </figure>
             <ul class="mt-6 space-y-3 text-sm text-ink-900">
               <li class="flex items-start gap-3">
                 <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-maroon-900" aria-hidden="true"></span>
-                <span><strong>Concept2 Ergometer Fleet:</strong> Full team rows, winter racing prep, and technique drills indoors.</span>
+                <span><strong>28 Concept2 Rowing Machines &amp; 8 Stationary Bikes:</strong> Full team indoor rows, aerobic cross-training, and winter erg race prep.</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-maroon-900" aria-hidden="true"></span>
-                <span><strong>Strength &amp; Conditioning:</strong> Free weights, racks, and circuit equipment tailored to rowing mechanics and injury prevention.</span>
+                <span><strong>4 Olympic Barbell Platforms &amp; Free Weights:</strong> Dedicated lifting platforms, racks, and dumbbells tailored to rowing power and injury prevention.</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-maroon-900" aria-hidden="true"></span>
-                <span><strong>Video Review &amp; Team Space:</strong> On-site classroom and video analysis so crews hit the water ready every spring.</span>
+                <span><strong>Video Review &amp; Championship Heritage:</strong> On-site video analysis surrounded by BHRA’s New York State Championship banners.</span>
               </li>
             </ul>
           </div>

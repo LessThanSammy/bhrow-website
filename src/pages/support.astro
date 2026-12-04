@@ -196,21 +196,37 @@ const venmoIsPlaceholder = isPlaceholderValue(siteConfig.venmo_handle);
       </div>
 
       <div class="mt-8 grid gap-6 md:grid-cols-3">
-        {activeEvents.map((event) => (
-          <article class="flex flex-col justify-between rounded-xl border border-border bg-white p-7 shadow-xs">
+        {activeEvents.map((event) => {
+          const isMarathonRow = event.name.toLowerCase().includes('marathon row');
+          return (
+          <article class="flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-white shadow-xs">
             <div>
-              <h3 class="font-display text-2xl font-bold uppercase text-ink-900">
-                {event.name}
-              </h3>
-              <p class="mt-1.5 inline-block rounded bg-maroon-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-maroon-900">
-                {event.season_or_date}
-              </p>
-              <p class="mt-3 text-sm leading-relaxed text-ink-700">
-                {event.description}
-              </p>
+              {isMarathonRow && (
+                <div class="aspect-[16/10] overflow-hidden border-b border-border bg-maroon-950">
+                  <img
+                    src="/images/marathon-row-lock-12.webp"
+                    alt="BHRA rowing shells lined up inside Erie Canal Lock 12 during the annual 26.2-mile Marathon Row fundraiser"
+                    width="1200"
+                    height="1600"
+                    loading="lazy"
+                    class="h-full w-full object-cover object-center"
+                  />
+                </div>
+              )}
+              <div class="p-7 pb-0">
+                <h3 class="font-display text-2xl font-bold uppercase text-ink-900">
+                  {event.name}
+                </h3>
+                <p class="mt-1.5 inline-block rounded bg-maroon-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-maroon-900">
+                  {event.season_or_date}
+                </p>
+                <p class="mt-3 text-sm leading-relaxed text-ink-700">
+                  {event.description}
+                </p>
+              </div>
             </div>
             {event.venmo_or_link && (
-              <div class="mt-6 border-t border-border/70 pt-4">
+              <div class="mx-7 mt-6 border-t border-border/70 pb-7 pt-4">
                 <a
                   href={event.venmo_or_link}
                   class="text-sm font-semibold text-maroon-900 hover:underline"
@@ -224,7 +240,8 @@ const venmoIsPlaceholder = isPlaceholderValue(siteConfig.venmo_handle);
               </div>
             )}
           </article>
-        ))}
+          );
+        })}
       </div>
     </div>
   </section>
