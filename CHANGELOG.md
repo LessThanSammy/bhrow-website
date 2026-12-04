@@ -6,6 +6,14 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
+## [0.4.0] — 2026-12-04 *(Beta — Promo Deck Tier A/B Photography & National Racing Reach)*
+
+### Added
+- **Program & Championship Photography (`public/images/`):** Added 6 optimized WebP photos from the BHRA promo deck across `/programs/learn-to-row` (`ltr-carrying-shell.webp`, `youth-rower-shoulder.webp`), `/programs/summer` (`sculler-bhra-blades.webp`, `henley-boys-2x.webp`), and `/programs/spring` (`nys-medalists-boathouse.webp`, `bhra-crew-sign-oar.webp`).
+- **National & International Racing Proof Points (`/about`, `/programs/spring`, `/programs/summer`, `/rowers/recruiting`):** Added **USRowing Youth National Championships (Sarasota, FL)** and **Royal Canadian Henley (St. Catharines, ON)** alongside **35+ New York State Championships** and **Scholastic Nationals**.
+
+---
+
 ## [0.3.3] — 2026-12-04 *(Beta — Athletes & Alumni Directory Across 26 Class Years)*
 
 ### Added
