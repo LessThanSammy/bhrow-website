@@ -1,0 +1,793 @@
+---
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/barlow-condensed/latin-800.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-700.css';
+import '../styles/global.css';
+import QRCode from 'qrcode';
+
+const siteUrl = (Astro.site?.toString() ?? 'https://www.bhrow.com').replace(/\/$/, '');
+const defaultQrUrl = `${siteUrl}/contact?topic=Website%20Feedback`;
+const defaultQrDisplayUrl = 'bhrow.com/contact';
+
+const defaultQrSvg = await QRCode.toString(defaultQrUrl, {
+  type: 'svg',
+  margin: 1,
+  errorCorrectionLevel: 'M',
+  color: {
+    dark: '#3A0E18',
+    light: '#FFFFFF',
+  },
+});
+
+const defaultPlaylist = [
+  { path: '/', label: 'Home' },
+  { path: '/about', label: 'About BHROW' },
+  { path: '/about/history', label: 'Club History' },
+  { path: '/about/coaches', label: 'Coaches & Staff' },
+  { path: '/about/alumni', label: 'Alumni & Collegiate Rowing' },
+  { path: '/programs', label: 'Rowing Programs' },
+  { path: '/regatta', label: 'Mohawk Fall Classic' },
+  { path: '/rowers/recruiting', label: 'College Recruiting' },
+  { path: '/support', label: 'Support BHROW' },
+];
+---
+
+<!doctype html>
+<html lang="en" class="h-full overflow-hidden bg-maroon-950">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Banquet Showcase | Burnt Hills Rowing Association (BHROW)</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: #3a0e18;
+      }
+
+      body.hud-hidden {
+        cursor: none;
+      }
+
+      .stage-frame {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        border: 0;
+        background: #ffffff;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 750ms ease-in-out;
+        will-change: opacity;
+      }
+
+      .stage-frame.is-active {
+        opacity: 1;
+        z-index: 2;
+      }
+
+      .stage-frame.is-standby {
+        opacity: 0;
+        z-index: 1;
+      }
+
+      #hud-bar {
+        transition: opacity 350ms ease, transform 350ms ease;
+      }
+
+      body.hud-hidden #hud-bar {
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+      }
+
+      #qr-card {
+        transition: opacity 300ms ease, transform 300ms ease;
+      }
+
+      #qr-card.is-hidden {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+        pointer-events: none;
+      }
+
+      #qr-svg-wrap svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body class="relative h-full w-full overflow-hidden bg-maroon-950 font-sans text-ink-900 select-none">
+    <!-- Top subtle broadcast progress bar -->
+    <div
+      class="fixed inset-x-0 top-0 z-40 h-1 bg-maroon-950/35 backdrop-blur-xs"
+      aria-hidden="true"
+    >
+      <div
+        id="scroll-progress"
+        class="h-full w-0 bg-gradient-to-r from-maroon-700 via-gold-400 to-gold-500 transition-[width] duration-100 ease-linear"
+      ></div>
+    </div>
+
+    <!-- Double-buffered full-viewport iframes -->
+    <iframe
+      id="stage-a"
+      class="stage-frame is-active"
+      title="BHROW Site Tour Frame A"
+      tabindex="-1"
+    ></iframe>
+    <iframe
+      id="stage-b"
+      class="stage-frame is-standby"
+      title="BHROW Site Tour Frame B"
+      tabindex="-1"
+    ></iframe>
+
+    <!-- Persistent QR Code Feedback Card (Bottom-Right) -->
+    <aside
+      id="qr-card"
+      aria-label="Scan QR code to explore the website and share feedback"
+      class="fixed bottom-5 right-5 z-30 w-[290px] overflow-hidden rounded-xl border border-maroon-900/20 bg-white/96 shadow-2xl ring-1 ring-black/10 backdrop-blur-md"
+    >
+      <div class="spartan-blade-rule w-full" aria-hidden="true"></div>
+      <div class="flex items-center gap-3.5 p-3.5">
+        <div
+          id="qr-svg-wrap"
+          class="h-[108px] w-[108px] shrink-0 overflow-hidden rounded-lg border border-border bg-white p-1.5 shadow-2xs"
+          set:html={defaultQrSvg}
+        />
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <img
+              src="/images/bhra-crest.webp"
+              alt=""
+              width="20"
+              height="20"
+              class="h-5 w-5 shrink-0 object-contain"
+            />
+            <span class="font-display text-[11px] font-bold uppercase tracking-widest text-maroon-700">
+              New Website
+            </span>
+          </div>
+          <h2
+            id="qr-title"
+            class="mt-1 font-display text-xl leading-tight font-extrabold uppercase tracking-tight text-maroon-950"
+          >
+            Share Your Feedback
+          </h2>
+          <p
+            id="qr-subtitle"
+            class="mt-1 text-xs leading-snug text-ink-700"
+          >
+            Scan to explore the site &amp; tell us what you think!
+          </p>
+          <p
+            id="qr-url-label"
+            class="mt-2 truncate rounded bg-maroon-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-maroon-900"
+          >
+            {defaultQrDisplayUrl}
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Auto-Hiding Presenter HUD (Bottom-Left) -->
+    <div
+      id="hud-bar"
+      class="fixed bottom-5 left-5 z-30 flex flex-wrap items-center gap-1.5 rounded-xl border border-white/15 bg-maroon-950/90 px-3 py-2 text-white shadow-2xl backdrop-blur-md"
+      role="region"
+      aria-label="Banquet tour controls"
+    >
+      <!-- Slide indicator & jump selector -->
+      <div class="flex items-center gap-2 pr-1">
+        <span
+          id="slide-counter"
+          class="tabular-nums rounded bg-white/12 px-2 py-0.5 font-mono text-xs font-semibold text-gold-400"
+        >
+          1 / {defaultPlaylist.length}
+        </span>
+        <select
+          id="slide-select"
+          aria-label="Jump to page"
+          class="cursor-pointer rounded-md bg-white/10 px-2 py-1 text-xs font-semibold text-white outline-none hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-gold-400"
+        >
+          {defaultPlaylist.map((item, idx) => (
+            <option value={idx} class="bg-maroon-950 text-white">
+              {item.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div class="h-5 w-px bg-white/15" aria-hidden="true"></div>
+
+      <!-- Prev / Play-Pause / Next -->
+      <button
+        id="btn-prev"
+        type="button"
+        title="Previous page (Left Arrow)"
+        class="cursor-pointer rounded-md px-2 py-1 text-xs font-semibold text-white/90 transition hover:bg-white/15 hover:text-white"
+      >
+        ← Prev
+      </button>
+      <button
+        id="btn-play-pause"
+        type="button"
+        title="Play / Pause (Space)"
+        class="cursor-pointer rounded-md bg-gold-400 px-2.5 py-1 text-xs font-bold text-maroon-950 transition hover:bg-gold-500"
+      >
+        Pause
+      </button>
+      <button
+        id="btn-next"
+        type="button"
+        title="Next page (Right Arrow)"
+        class="cursor-pointer rounded-md px-2 py-1 text-xs font-semibold text-white/90 transition hover:bg-white/15 hover:text-white"
+      >
+        Next →
+      </button>
+
+      <div class="h-5 w-px bg-white/15" aria-hidden="true"></div>
+
+      <!-- Speed selector -->
+      <div class="flex items-center gap-0.5 rounded-md bg-white/10 p-0.5 text-[11px] font-semibold">
+        <button
+          type="button"
+          data-speed="slow"
+          class="speed-btn cursor-pointer rounded px-2 py-0.5 text-white/80 transition hover:text-white"
+          title="Slow scroll (1)"
+        >
+          Slow
+        </button>
+        <button
+          type="button"
+          data-speed="normal"
+          class="speed-btn cursor-pointer rounded bg-white/20 px-2 py-0.5 text-white transition"
+          title="Normal scroll (2)"
+        >
+          Normal
+        </button>
+        <button
+          type="button"
+          data-speed="fast"
+          class="speed-btn cursor-pointer rounded px-2 py-0.5 text-white/80 transition hover:text-white"
+          title="Fast scroll (3)"
+        >
+          Fast
+        </button>
+      </div>
+
+      <div class="h-5 w-px bg-white/15" aria-hidden="true"></div>
+
+      <!-- QR Toggle & Fullscreen -->
+      <button
+        id="btn-qr"
+        type="button"
+        title="Toggle QR feedback card (Q)"
+        class="cursor-pointer rounded-md bg-white/15 px-2 py-1 text-xs font-semibold text-white transition hover:bg-white/25"
+      >
+        QR: On
+      </button>
+      <button
+        id="btn-fullscreen"
+        type="button"
+        title="Toggle fullscreen (F)"
+        class="cursor-pointer rounded-md px-2 py-1 text-xs font-semibold text-white/90 transition hover:bg-white/15 hover:text-white"
+      >
+        Fullscreen
+      </button>
+    </div>
+
+    <script
+      id="banquet-config"
+      type="application/json"
+      set:html={JSON.stringify({ defaultPlaylist, defaultQrUrl })}
+    />
+
+    <script>
+      import QRCode from 'qrcode';
+
+      interface SlideItem {
+        path: string;
+        label: string;
+      }
+
+      type SpeedKey = 'slow' | 'normal' | 'fast';
+
+      const SPEEDS: Record<SpeedKey, number> = {
+        slow: 38,
+        normal: 58,
+        fast: 92,
+      };
+
+      const TOP_DWELL_MS = 3000;
+      const BOTTOM_DWELL_MS = 2600;
+      const MIN_SHORT_PAGE_MS = 6500;
+      const HUD_HIDE_DELAY_MS = 3500;
+      const LOAD_TIMEOUT_MS = 6000;
+
+      const configEl = document.getElementById('banquet-config');
+      const parsedConfig = configEl
+        ? (JSON.parse(configEl.textContent || '{}') as {
+            defaultPlaylist: SlideItem[];
+            defaultQrUrl: string;
+          })
+        : { defaultPlaylist: [{ path: '/', label: 'Home' }], defaultQrUrl: '' };
+
+      const params = new URLSearchParams(window.location.search);
+
+      // Build playlist (supports ?pages=/,/about/history,/about/alumni)
+      const labelByPath = new Map(
+        parsedConfig.defaultPlaylist.map((item) => [item.path.replace(/\/+$/, '') || '/', item.label])
+      );
+
+      let playlist: SlideItem[] = [...parsedConfig.defaultPlaylist];
+      const customPagesParam = params.get('pages');
+      if (customPagesParam) {
+        const customSlides = customPagesParam
+          .split(',')
+          .map((raw) => raw.trim())
+          .filter(Boolean)
+          .map((raw) => {
+            const normalized = raw.startsWith('/') ? raw : `/${raw}`;
+            const key = normalized.replace(/\/+$/, '') || '/';
+            const fallbackLabel =
+              key === '/'
+                ? 'Home'
+                : key
+                    .split('/')
+                    .filter(Boolean)
+                    .pop()!
+                    .replace(/-/g, ' ')
+                    .replace(/\b\w/g, (c) => c.toUpperCase());
+            return {
+              path: key,
+              label: labelByPath.get(key) ?? fallbackLabel,
+            };
+          });
+        if (customSlides.length > 0) {
+          playlist = customSlides;
+        }
+      }
+
+      // DOM refs
+      const stageA = document.getElementById('stage-a') as HTMLIFrameElement;
+      const stageB = document.getElementById('stage-b') as HTMLIFrameElement;
+      const progressBar = document.getElementById('scroll-progress') as HTMLDivElement;
+      const slideCounter = document.getElementById('slide-counter') as HTMLSpanElement;
+      const slideSelect = document.getElementById('slide-select') as HTMLSelectElement;
+      const btnPrev = document.getElementById('btn-prev') as HTMLButtonElement;
+      const btnPlayPause = document.getElementById('btn-play-pause') as HTMLButtonElement;
+      const btnNext = document.getElementById('btn-next') as HTMLButtonElement;
+      const btnQr = document.getElementById('btn-qr') as HTMLButtonElement;
+      const btnFullscreen = document.getElementById('btn-fullscreen') as HTMLButtonElement;
+      const speedButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.speed-btn'));
+      const qrCard = document.getElementById('qr-card') as HTMLElement;
+      const qrSvgWrap = document.getElementById('qr-svg-wrap') as HTMLDivElement;
+      const qrTitleEl = document.getElementById('qr-title') as HTMLElement;
+      const qrSubtitleEl = document.getElementById('qr-subtitle') as HTMLElement;
+      const qrUrlLabelEl = document.getElementById('qr-url-label') as HTMLElement;
+
+      // Sync dropdown if custom pages were supplied
+      if (customPagesParam) {
+        slideSelect.innerHTML = playlist
+          .map(
+            (item, idx) =>
+              `<option value="${idx}" class="bg-maroon-950 text-white">${item.label}</option>`
+          )
+          .join('');
+      }
+
+      // QR customization via query params (?qr=off | ?qr=https://... | ?qrTitle=... | ?qrSub=...)
+      let qrVisible = true;
+      const qrParam = params.get('qr');
+      const qrTitleParam = params.get('qrTitle');
+      const qrSubParam = params.get('qrSub');
+
+      if (qrTitleParam) qrTitleEl.textContent = qrTitleParam;
+      if (qrSubParam) qrSubtitleEl.textContent = qrSubParam;
+
+      const updateQrVisibility = () => {
+        qrCard.classList.toggle('is-hidden', !qrVisible);
+        btnQr.textContent = qrVisible ? 'QR: On' : 'QR: Off';
+        btnQr.classList.toggle('bg-white/15', qrVisible);
+      };
+
+      if (qrParam && qrParam.toLowerCase() === 'off') {
+        qrVisible = false;
+        updateQrVisibility();
+      } else if (qrParam && /^https?:\/\//i.test(qrParam)) {
+        QRCode.toString(qrParam, {
+          type: 'svg',
+          margin: 1,
+          errorCorrectionLevel: 'M',
+          color: { dark: '#3A0E18', light: '#FFFFFF' },
+        })
+          .then((svg) => {
+            qrSvgWrap.innerHTML = svg;
+            try {
+              const parsed = new URL(qrParam);
+              qrUrlLabelEl.textContent =
+                parsed.hostname.replace(/^www\./, '') + (parsed.pathname === '/' ? '' : parsed.pathname);
+            } catch {
+              qrUrlLabelEl.textContent = qrParam;
+            }
+          })
+          .catch(() => {
+            // Keep default SVG if custom QR fails
+          });
+      }
+
+      // Speed initialization (?speed=slow|normal|fast)
+      const requestedSpeed = (params.get('speed') ?? 'normal').toLowerCase() as SpeedKey;
+      let currentSpeed: SpeedKey = requestedSpeed in SPEEDS ? requestedSpeed : 'normal';
+
+      const syncSpeedButtons = () => {
+        for (const btn of speedButtons) {
+          const isSelected = btn.dataset.speed === currentSpeed;
+          btn.classList.toggle('bg-white/20', isSelected);
+          btn.classList.toggle('text-white', isSelected);
+          btn.classList.toggle('text-white/80', !isSelected);
+        }
+      };
+      syncSpeedButtons();
+
+      // Kiosk playback state
+      let activeFrame: HTMLIFrameElement = stageA;
+      let standbyFrame: HTMLIFrameElement = stageB;
+      let currentIndex = 0;
+      let preloadedIndex: number | null = null;
+      let preloadedReady = false;
+      let isPlaying = true;
+      let isTransitioning = false;
+
+      type Phase = 'top-dwell' | 'scrolling' | 'bottom-dwell';
+      let phase: Phase = 'top-dwell';
+      let phaseElapsedMs = 0;
+      let scrollElapsedMs = 0;
+      let currentScrollY = 0;
+      let lastTickTime = performance.now();
+
+      // Prepare an iframe after it loads (disable CSS smooth scroll, hide scrollbars, eager-load images)
+      const prepareFrameDocument = (frame: HTMLIFrameElement) => {
+        try {
+          const win = frame.contentWindow;
+          const doc = frame.contentDocument;
+          if (!win || !doc) return;
+
+          const existingStyle = doc.getElementById('bhrow-banquet-style');
+          if (!existingStyle && doc.head) {
+            const style = doc.createElement('style');
+            style.id = 'bhrow-banquet-style';
+            style.textContent = `
+              html, body {
+                scroll-behavior: auto !important;
+                scrollbar-width: none !important;
+                -ms-overflow-style: none !important;
+              }
+              html::-webkit-scrollbar, body::-webkit-scrollbar {
+                display: none !important;
+              }
+            `;
+            doc.head.appendChild(style);
+          }
+
+          doc.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+            img.setAttribute('loading', 'eager');
+          });
+
+          win.scrollTo(0, 0);
+        } catch {
+          // Ignore cross-origin errors (should not occur for same-origin pages)
+        }
+      };
+
+      const loadFrame = (frame: HTMLIFrameElement, path: string): Promise<void> => {
+        return new Promise((resolve) => {
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timer);
+            frame.removeEventListener('load', onLoad);
+            prepareFrameDocument(frame);
+            resolve();
+          };
+          const onLoad = () => finish();
+          const timer = window.setTimeout(finish, LOAD_TIMEOUT_MS);
+          frame.addEventListener('load', onLoad, { once: true });
+          frame.src = path;
+        });
+      };
+
+      const updateHudSlide = () => {
+        slideCounter.textContent = `${currentIndex + 1} / ${playlist.length}`;
+        slideSelect.value = String(currentIndex);
+      };
+
+      const preloadNext = () => {
+        if (playlist.length <= 1) return;
+        const nextIdx = (currentIndex + 1) % playlist.length;
+        if (preloadedIndex === nextIdx && preloadedReady) return;
+        preloadedIndex = nextIdx;
+        preloadedReady = false;
+        loadFrame(standbyFrame, playlist[nextIdx].path).then(() => {
+          if (preloadedIndex === nextIdx) {
+            preloadedReady = true;
+          }
+        });
+      };
+
+      const resetSlideScrollState = () => {
+        phase = 'top-dwell';
+        phaseElapsedMs = 0;
+        scrollElapsedMs = 0;
+        currentScrollY = 0;
+        progressBar.style.width = '0%';
+      };
+
+      const goToSlide = async (targetIndex: number) => {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        const normalizedIndex = ((targetIndex % playlist.length) + playlist.length) % playlist.length;
+
+        if (preloadedIndex !== normalizedIndex || !preloadedReady) {
+          await loadFrame(standbyFrame, playlist[normalizedIndex].path);
+        } else {
+          prepareFrameDocument(standbyFrame);
+        }
+
+        // Cross-fade frames
+        standbyFrame.classList.remove('is-standby');
+        standbyFrame.classList.add('is-active');
+        activeFrame.classList.remove('is-active');
+        activeFrame.classList.add('is-standby');
+
+        const oldActive = activeFrame;
+        activeFrame = standbyFrame;
+        standbyFrame = oldActive;
+
+        currentIndex = normalizedIndex;
+        preloadedIndex = null;
+        preloadedReady = false;
+        updateHudSlide();
+        resetSlideScrollState();
+
+        // Wait for fade-out before preloading the next slide into the hidden frame
+        window.setTimeout(() => {
+          isTransitioning = false;
+          preloadNext();
+        }, 780);
+      };
+
+      // Main 60fps animation loop
+      const tick = (now: number) => {
+        const dt = Math.min(now - lastTickTime, 100);
+        lastTickTime = now;
+
+        if (isPlaying && !isTransitioning) {
+          let win: Window | null = null;
+          let doc: Document | null = null;
+          try {
+            win = activeFrame.contentWindow;
+            doc = activeFrame.contentDocument;
+          } catch {
+            // Ignore
+          }
+
+          if (win && doc && doc.documentElement) {
+            const maxScroll = Math.max(0, doc.documentElement.scrollHeight - win.innerHeight);
+
+            if (phase === 'top-dwell') {
+              phaseElapsedMs += dt;
+              const dwellTarget = maxScroll < 80 ? MIN_SHORT_PAGE_MS : TOP_DWELL_MS;
+              if (maxScroll < 80) {
+                progressBar.style.width = `${Math.min(100, (phaseElapsedMs / dwellTarget) * 100)}%`;
+              }
+              if (phaseElapsedMs >= dwellTarget) {
+                if (maxScroll < 80) {
+                  if (playlist.length > 1) {
+                    void goToSlide(currentIndex + 1);
+                  } else {
+                    resetSlideScrollState();
+                  }
+                } else {
+                  phase = 'scrolling';
+                  phaseElapsedMs = 0;
+                  scrollElapsedMs = 0;
+                }
+              }
+            } else if (phase === 'scrolling') {
+              scrollElapsedMs += dt;
+              const basePxPerSec = SPEEDS[currentSpeed];
+
+              // Gentle ease-in over first 1.2s and ease-out over final 160px
+              const rampIn = Math.min(1, scrollElapsedMs / 1200);
+              const easedIn = rampIn * rampIn * (3 - 2 * rampIn);
+              const remaining = Math.max(0, maxScroll - currentScrollY);
+              const rampOut = remaining < 160 ? Math.max(0.22, remaining / 160) : 1;
+
+              const deltaPx = basePxPerSec * Math.max(0.15, easedIn) * rampOut * (dt / 1000);
+              currentScrollY = Math.min(maxScroll, currentScrollY + deltaPx);
+              win.scrollTo(0, Math.round(currentScrollY));
+
+              const pct = maxScroll > 0 ? Math.min(100, (currentScrollY / maxScroll) * 100) : 100;
+              progressBar.style.width = `${pct.toFixed(2)}%`;
+
+              if (currentScrollY >= maxScroll - 1) {
+                phase = 'bottom-dwell';
+                phaseElapsedMs = 0;
+              }
+            } else if (phase === 'bottom-dwell') {
+              phaseElapsedMs += dt;
+              progressBar.style.width = '100%';
+              if (phaseElapsedMs >= BOTTOM_DWELL_MS) {
+                if (playlist.length > 1) {
+                  void goToSlide(currentIndex + 1);
+                } else {
+                  // Single-page loop: scroll smoothly back to top
+                  win.scrollTo(0, 0);
+                  resetSlideScrollState();
+                }
+              }
+            }
+          }
+        }
+
+        requestAnimationFrame(tick);
+      };
+
+      // HUD auto-hide
+      let hudTimer: number | undefined;
+      const showHud = () => {
+        document.body.classList.remove('hud-hidden');
+        window.clearTimeout(hudTimer);
+        hudTimer = window.setTimeout(() => {
+          if (isPlaying && document.activeElement !== slideSelect) {
+            document.body.classList.add('hud-hidden');
+          }
+        }, HUD_HIDE_DELAY_MS);
+      };
+
+      ['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, showHud, { passive: true });
+      });
+
+      // Screen Wake Lock (keeps laptop/TV awake during banquet)
+      let wakeLock: { release: () => Promise<void> } | null = null;
+      const requestWakeLock = async () => {
+        try {
+          if ('wakeLock' in navigator && isPlaying) {
+            wakeLock = await (
+              navigator as Navigator & {
+                wakeLock: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
+              }
+            ).wakeLock.request('screen');
+          }
+        } catch {
+          // Ignore if blocked or unsupported
+        }
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && isPlaying) {
+          void requestWakeLock();
+        }
+      });
+
+      // Controls wiring
+      const togglePlay = () => {
+        isPlaying = !isPlaying;
+        btnPlayPause.textContent = isPlaying ? 'Pause' : 'Play';
+        if (isPlaying) {
+          lastTickTime = performance.now();
+          void requestWakeLock();
+          showHud();
+        } else {
+          document.body.classList.remove('hud-hidden');
+          window.clearTimeout(hudTimer);
+          void wakeLock?.release().catch(() => {});
+        }
+      };
+
+      const toggleFullscreen = async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch {
+          // Ignore fullscreen errors
+        }
+      };
+
+      document.addEventListener('fullscreenchange', () => {
+        btnFullscreen.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen';
+      });
+
+      btnPlayPause.addEventListener('click', togglePlay);
+      btnPrev.addEventListener('click', () => void goToSlide(currentIndex - 1));
+      btnNext.addEventListener('click', () => void goToSlide(currentIndex + 1));
+      slideSelect.addEventListener('change', () => {
+        const idx = Number(slideSelect.value);
+        if (!Number.isNaN(idx)) {
+          void goToSlide(idx);
+        }
+      });
+
+      speedButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const speed = btn.dataset.speed as SpeedKey | undefined;
+          if (speed && speed in SPEEDS) {
+            currentSpeed = speed;
+            syncSpeedButtons();
+          }
+        });
+      });
+
+      btnQr.addEventListener('click', () => {
+        qrVisible = !qrVisible;
+        updateQrVisibility();
+      });
+
+      btnFullscreen.addEventListener('click', () => void toggleFullscreen());
+
+      // Keyboard shortcuts
+      window.addEventListener('keydown', (e) => {
+        if (e.target instanceof HTMLSelectElement) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          togglePlay();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          void goToSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          void goToSlide(currentIndex - 1);
+        } else if (e.key === '1') {
+          currentSpeed = 'slow';
+          syncSpeedButtons();
+        } else if (e.key === '2') {
+          currentSpeed = 'normal';
+          syncSpeedButtons();
+        } else if (e.key === '3') {
+          currentSpeed = 'fast';
+          syncSpeedButtons();
+        } else if (e.key.toLowerCase() === 'q') {
+          qrVisible = !qrVisible;
+          updateQrVisibility();
+        } else if (e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          void toggleFullscreen();
+        }
+      });
+
+      // Boot sequence
+      const start = async () => {
+        updateHudSlide();
+        await loadFrame(activeFrame, playlist[0].path);
+        preloadNext();
+        lastTickTime = performance.now();
+        showHud();
+        void requestWakeLock();
+        requestAnimationFrame(tick);
+      };
+
+      void start();
+    </script>
+  </body>
+</html>
