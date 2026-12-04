@@ -6,6 +6,13 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
+## [0.4.2] — 2026-12-04 *(Beta — CrewLAB Sponsor Copy Cleanup)*
+
+### Changed
+- **CrewLAB Sponsor Copy (`/regatta` & `sponsors-and-support.json`):** Removed `"3-Year Event Sponsor"` / `"3-year sponsor"` wording from CrewLAB sponsor copy.
+
+---
+
 ## [0.4.1] — 2026-12-04 *(Beta — 100% Authentic BHROW Photography & Regatta Archives)*
 
 ### Changed
