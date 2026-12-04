@@ -37,22 +37,22 @@ const allPrograms = sortProgramsChronologically(programs.filter((p) => p.active)
 
 const fallbackHeroSlides = [
   {
-    src: '/images/hero-mohawk-sunrise.webp',
-    alt: 'Rowing shell gliding across golden sunrise water on the Mohawk River',
+    src: '/images/sculler-bhra-blades.webp',
+    alt: 'Burnt Hills Rowing Association sculler with maroon and white blades on the Mohawk River',
     w: 1600,
-    h: 900,
+    h: 1200,
   },
   {
-    src: '/images/hero-misty-sculler.webp',
-    alt: 'Youth sculler rowing through early morning river mist',
+    src: '/images/henley-boys-2x.webp',
+    alt: 'Burnt Hills Rowing Association boys double racing at regatta',
     w: 1600,
-    h: 700,
+    h: 1066,
   },
   {
-    src: '/images/hero-crew-carry.webp',
-    alt: 'Rowers carrying a racing shell together along the riverbank',
+    src: '/images/ltr-carrying-shell.webp',
+    alt: 'Burnt Hills Rowing Association youth rowers carrying a shell along the Mohawk River',
     w: 1600,
-    h: 900,
+    h: 1067,
   },
 ];
 
@@ -75,15 +75,15 @@ const highlightPool =
         h: 720,
       }))
     : [
-        { src: '/images/highlight-sunrise-eights.webp', alt: 'Eight-oared crews launching into morning mist at sunrise', w: 720, h: 960 },
-        { src: '/images/highlight-oars-water.webp', alt: 'Close-up of carbon oarlocks and blades cutting calm river water', w: 720, h: 405 },
-        { src: '/images/highlight-golden-pairs.webp', alt: 'Small-boat pairs practicing technique at golden hour', w: 720, h: 960 },
-        { src: '/images/highlight-dusk-boathouse.webp', alt: 'Evening stillness along the boathouse docks at dusk', w: 720, h: 960 },
+        { src: '/images/sculler-bhra-blades.webp', alt: 'BHRA sculler rowing with maroon and white blades', w: 1600, h: 1200 },
+        { src: '/images/henley-boys-2x.webp', alt: 'BHRA boys double racing at Royal Canadian Henley', w: 1600, h: 1066 },
+        { src: '/images/nys-medalists-boathouse.webp', alt: 'BHRA varsity athletes with New York State Championship medals', w: 1538, h: 1538 },
+        { src: '/images/ltr-carrying-shell.webp', alt: 'BHRA youth athletes carrying a shell along the Mohawk River', w: 1600, h: 1067 },
       ];
 
 const highlightPhotos = highlightPool.slice(0, 4);
 
-const boathousePhoto = syncedMedia.boathouse[0] ?? '/images/boathouse-crew.webp';
+const boathousePhoto = syncedMedia.boathouse[0] ?? '/images/boathouse-shell-bay.webp';
 ---
 
 <BaseLayout title="Home">

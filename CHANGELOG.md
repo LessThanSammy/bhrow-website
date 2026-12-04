@@ -6,6 +6,14 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
+## [0.4.1] — 2026-12-04 *(Beta — 100% Authentic BHROW Photography & Regatta Archives)*
+
+### Changed
+- **Zero Canned / Stock Photos Site-Wide:** Deleted all 8 legacy placeholder images from `public/images/` and updated `/`, `/about`, `/regatta`, and `/rowers/schedule` so every hero, highlight, boathouse, and regatta thumbnail pulls exclusively from real BHROW Google Drive photos or verified BHROW photography.
+- **Populated Drive Regatta Archives (`photos/regattas/`):** Added real BHROW DSLR & Mohawk River photo folders for `2026-head-of-the-fish` (6 photos), `2026-head-of-the-genesee` (4 photos), and `2026-mohawk-fall-classic` (4 photos).
+
+---
+
 ## [0.4.0] — 2026-12-04 *(Beta — Promo Deck Tier A/B Photography & National Racing Reach)*
 
 ### Added

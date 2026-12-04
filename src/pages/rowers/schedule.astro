@@ -15,24 +15,24 @@ const completedRegattas = regattas
   .filter((r) => r.active && r.status === 'Completed')
   .sort((a, b) => b.start_date.localeCompare(a.start_date));
 
-const curatedHighlightThumbs = [
+const bhrowFallbackThumbs = [
   {
-    src: '/images/highlight-sunrise-eights.webp',
-    alt: 'Eight-oared shells racing on calm morning water',
-    width: 720,
-    height: 960,
-  },
-  {
-    src: '/images/hero-mohawk-sunrise.webp',
-    alt: 'Rowing shell gliding across sunrise water',
+    src: '/images/sculler-bhra-blades.webp',
+    alt: 'Burnt Hills Rowing Association sculler with maroon and white blades on the Mohawk River',
     width: 1600,
-    height: 900,
+    height: 1200,
   },
   {
-    src: '/images/boathouse-crew.webp',
-    alt: 'Burnt Hills Crew athletes preparing shells at the boathouse',
-    width: 1200,
-    height: 900,
+    src: '/images/henley-boys-2x.webp',
+    alt: 'Burnt Hills Rowing Association boys double racing at regatta',
+    width: 1600,
+    height: 1066,
+  },
+  {
+    src: '/images/nys-medalists-boathouse.webp',
+    alt: 'Burnt Hills Rowing Association varsity athletes with New York State Championship medals',
+    width: 1538,
+    height: 1538,
   },
 ];
 
@@ -51,7 +51,15 @@ const getRegattaThumbs = (regatta: { slug: string; name: string; photo_folder_sl
       height: 1050,
     }));
   }
-  return curatedHighlightThumbs;
+  if (syncedMedia.highlights.length >= 3) {
+    return syncedMedia.highlights.slice(0, 3).map((src, idx) => ({
+      src,
+      alt: `Burnt Hills Rowing Association regatta highlight ${idx + 1}`,
+      width: 1400,
+      height: 1050,
+    }));
+  }
+  return bhrowFallbackThumbs;
 };
 ---
 

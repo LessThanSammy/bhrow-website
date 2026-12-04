@@ -13,29 +13,54 @@ const volunteerHref = isExternal(mohawkFallClassic.volunteer_signup_url || '')
   ? mohawkFallClassic.volunteer_signup_url
   : '/contact?topic=Regatta+Volunteering';
 
-const highlightPhotos = [
+const mfcSynced =
+  syncedMedia.regattas['2026-mohawk-fall-classic'] ??
+  syncedMedia.regattas['mohawk-fall-classic'] ??
+  [];
+
+const regattaHeroSrc = mfcSynced[0] ?? syncedMedia.hero[0] ?? '/images/sculler-bhra-blades.webp';
+
+const fallbackHighlightPhotos = [
   {
-    src: '/images/highlight-sunrise-eights.webp',
-    alt: 'Eight-oared racing shells powering down the Mohawk River at dawn',
-    caption: 'Early morning launches along the Mohawk River course',
-    width: 720,
-    height: 960,
+    src: '/images/sculler-bhra-blades.webp',
+    alt: 'Burnt Hills Rowing Association sculler with maroon and white blades on the Mohawk River',
+    caption: 'Calm autumn head-race water on the Mohawk River through Scotia & Glenville',
+    width: 1600,
+    height: 1200,
   },
   {
-    src: '/images/highlight-oars-water.webp',
-    alt: 'Oars catching calm autumn water along the Mohawk River race course',
-    caption: 'Calm autumn head-race conditions through Scotia & Glenville',
-    width: 720,
-    height: 405,
-  },
-  {
-    src: '/images/boathouse-crew.webp',
-    alt: 'Burnt Hills Crew athletes carrying a racing shell at the boathouse',
+    src: '/images/ltr-carrying-shell.webp',
+    alt: 'Burnt Hills Rowing Association athletes carrying a shell along the riverbank',
     caption: 'BHRA crews and volunteers welcoming visiting teams from across the Northeast',
-    width: 1200,
-    height: 900,
+    width: 1600,
+    height: 1067,
+  },
+  {
+    src: '/images/nys-medalists-boathouse.webp',
+    alt: 'Burnt Hills Rowing Association varsity athletes celebrating medals at the Alplaus Boathouse',
+    caption: 'Spartan pride and championship tradition on our home river',
+    width: 1538,
+    height: 1538,
   },
 ];
+
+const mfcCaptions = [
+  'Racing along our calm autumn Mohawk River head-race course',
+  'BHRA blades cutting the water through Scotia & Glenville',
+  'BHRA crews and volunteers welcoming visiting teams from across the Northeast',
+];
+
+const syncedRegattaPool = mfcSynced.length >= 3 ? mfcSynced : syncedMedia.highlights;
+const highlightPhotos =
+  syncedRegattaPool.length >= 3
+    ? syncedRegattaPool.slice(0, 3).map((src, idx) => ({
+        src,
+        alt: `Mohawk Fall Classic Regatta highlight photo ${idx + 1}`,
+        caption: mfcCaptions[idx] ?? 'Mohawk Fall Classic Regatta on the Mohawk River',
+        width: 1400,
+        height: 900,
+      }))
+    : fallbackHighlightPhotos;
 
 const volunteerRoles = [
   {
@@ -64,8 +89,8 @@ const volunteerRoles = [
   <!-- HERO: Bold Spartan Maroon Regatta Banner -->
   <section class="relative isolate overflow-hidden bg-maroon-950 text-white">
     <img
-      src="/images/hero-mohawk-sunrise.webp"
-      alt="Rowing shells on the Mohawk River at sunrise"
+      src={regattaHeroSrc}
+      alt="Burnt Hills Rowing Association crews on the Mohawk River"
       width="1600"
       height="900"
       fetchpriority="high"
