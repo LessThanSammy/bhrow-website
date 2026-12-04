@@ -273,15 +273,30 @@ export interface CollegiateDestination {
   notes: string;
 }
 
+export interface CollegiateAlumniEntry {
+  name: string;
+  grad_year: string;
+  college_team: string;
+  division: string;
+  crew_url: string;
+  group: string;
+  notes: string;
+}
+
 export interface CollegiateDestinationsData {
   schools: CollegiateDestination[];
+  alumni: CollegiateAlumniEntry[];
 }
 
 export function getCollegiateDestinations(): CollegiateDestinationsData {
-  return loadWithFallback<CollegiateDestinationsData>(
+  const data = loadWithFallback<CollegiateDestinationsData>(
     'collegiate-destinations.json',
     collegiateDestinationsSeed as CollegiateDestinationsData
   );
+  return {
+    schools: Array.isArray(data.schools) ? data.schools : [],
+    alumni: Array.isArray(data.alumni) ? data.alumni : [],
+  };
 }
 
 export function getNextUpcomingRegatta() {

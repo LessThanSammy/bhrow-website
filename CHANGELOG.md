@@ -6,6 +6,16 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
+## [0.3.3] — 2026-12-04 *(Beta — Athletes & Alumni Directory Across 26 Class Years)*
+
+### Added
+- **Full Athletes & Alumni Directory (`/rowers/recruiting`):** Loaded all **111 BHRA collegiate & national team alumni** across **26 graduation years (Class of 1997 through Class of 2026)**, merged seamlessly with coach-curated bio/quote profiles from the Google Sheet, with live search (by athlete name, college, or class year) and an **Expand All / Collapse All** toggle.
+
+### Changed
+- **Removed `"Opt-In"` Copy (`/rowers/recruiting`):** Renamed **"Opt-In Athlete & Alumni Bios"** to **"Athletes & Alumni"** and updated page descriptions and privacy copy to sound natural and welcoming to families.
+
+---
+
 ## [0.3.2] — 2026-12-04 *(Beta — Authentic Concept2 Big Blade / Hatchet Crew Oars)*
 
 ### Changed

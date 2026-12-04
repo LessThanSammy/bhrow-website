@@ -873,5 +873,1006 @@
       "color_secondary": "#FFFFFF",
       "notes": ""
     }
+  ],
+  "alumni": [
+    {
+      "name": "Avery Broadbent",
+      "grad_year": "2026",
+      "college_team": "High Point University",
+      "division": "NCAA DI",
+      "crew_url": "https://highpointpanthers.com/sports/womens-rowing",
+      "group": "Collegiate",
+      "notes": ""
+    },
+    {
+      "name": "Gianna DeMartino",
+      "grad_year": "2026",
+      "college_team": "University at Albany (NCAA DI)",
+      "division": "NCAA DI",
+      "crew_url": "https://ualbanysports.com/sports/womens-rowing",
+      "group": "Collegiate",
+      "notes": "New NCAA DI Women's Rowing program (distinct from historical club team)"
+    },
+    {
+      "name": "Amelia Warren",
+      "grad_year": "2025",
+      "college_team": "University of Rhode Island",
+      "division": "NCAA DI / A-10",
+      "crew_url": "https://gorhody.com/sports/womens-rowing",
+      "group": "Collegiate",
+      "notes": ""
+    },
+    {
+      "name": "Benjamin Jewell",
+      "grad_year": "2025",
+      "college_team": "Embry-Riddle Aeronautical University",
+      "division": "NCAA DII / SSC",
+      "crew_url": "https://erauathletics.com/sports/mens-rowing",
+      "group": "Collegiate",
+      "notes": ""
+    },
+    {
+      "name": "Jaxson Dannible",
+      "grad_year": "2025",
+      "college_team": "Loyola University Maryland",
+      "division": "NCAA DI / Patriot League",
+      "crew_url": "https://loyolagreyhounds.com/sports/rowing",
+      "group": "Collegiate",
+      "notes": ""
+    },
+    {
+      "name": "Kameron Siiss",
+      "grad_year": "2025",
+      "college_team": "Sacred Heart University",
+      "division": "NCAA DI / MAAC",
+      "crew_url": "https://sacredheartpioneers.com/sports/womens-rowing",
+      "group": "Collegiate",
+      "notes": ""
+    },
+    {
+      "name": "Owen Le Claire",
+      "grad_year": "2025",
+      "college_team": "University of New Hampshire",
+      "division": "Collegiate Club",
+      "crew_url": "https://campusrec.unh.edu/programs/sport-clubs/rowing-men",
+      "group": "Collegiate",
+      "notes": ""
+    },
+    {
+      "name": "Thomas Hoffman",
+      "grad_year": "2025",
+      "college_team": "Hobart College",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://hwsathletics.com/sports/mens-crew",
+      "group": "Collegiate",
+      "notes": ""
+    },
+    {
+      "name": "Jackson Bower",
+      "grad_year": "2024",
+      "college_team": "Marist University",
+      "division": "NCAA DI / MAAC",
+      "crew_url": "https://goredfoxes.com/sports/mens-rowing",
+      "group": "Collegiate",
+      "notes": ""
+    },
+    {
+      "name": "Ryan Agans",
+      "grad_year": "2024",
+      "college_team": "Hobart College",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://hwsathletics.com/sports/mens-crew",
+      "group": "Collegiate",
+      "notes": ""
+    },
+    {
+      "name": "Kelsie Weeks",
+      "grad_year": "2021",
+      "college_team": "Nazareth University",
+      "division": "NCAA DIII",
+      "crew_url": "https://nazathletics.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Benjamin Veresko",
+      "grad_year": "2018",
+      "college_team": "Union College",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://unionathletics.com/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Elaina Elliott",
+      "grad_year": "2018",
+      "college_team": "Grand Valley State University",
+      "division": "Collegiate Club / ACRA",
+      "crew_url": "https://www.gvsu.edu/clubsports/rowing-club-32",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Gabriela Basil",
+      "grad_year": "2018",
+      "college_team": "Union College",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://unionathletics.com/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Jacob Shafer",
+      "grad_year": "2018",
+      "college_team": "Endicott College",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.ecgulls.com/sports/crew/headlines-featured",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Martin Veresko",
+      "grad_year": "2018",
+      "college_team": "Clarkson University",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.clarkson.edu/crew-team",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Rebecca Kelley",
+      "grad_year": "2018",
+      "college_team": "Grand Valley State University",
+      "division": "Collegiate Club / ACRA",
+      "crew_url": "https://www.gvsu.edu/clubsports/rowing-club-32",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Samantha Kelley",
+      "grad_year": "2018",
+      "college_team": "Union College",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://unionathletics.com/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Sean Jackson",
+      "grad_year": "2017",
+      "college_team": "Clarkson University",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.clarkson.edu/crew-team",
+      "group": "Alumni",
+      "notes": "Current BHRA Head Coach & Program Director"
+    },
+    {
+      "name": "Clara Rittscher",
+      "grad_year": "2016",
+      "college_team": "University of Rochester",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://uofrathletics.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Lindsay Carr",
+      "grad_year": "2016",
+      "college_team": "William Smith College",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://hwsathletics.com/sports/womens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Shelby Kislowski",
+      "grad_year": "2016",
+      "college_team": "Marist University",
+      "division": "NCAA DI / MAAC",
+      "crew_url": "https://goredfoxes.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Kevin Batzinger",
+      "grad_year": "2015",
+      "college_team": "Binghamton University",
+      "division": "Collegiate Club",
+      "crew_url": "https://bengaged.binghamton.edu/rowingcrewclub/club_signup",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Mary Schneider",
+      "grad_year": "2015",
+      "college_team": "Washington State University",
+      "division": "NCAA DI",
+      "crew_url": "https://wsucougars.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Michael Batzinger",
+      "grad_year": "2015",
+      "college_team": "University of Massachusetts Lowell",
+      "division": "Collegiate Club",
+      "crew_url": "https://goriverhawks.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Anne Rittscher",
+      "grad_year": "2014",
+      "college_team": "SUNY Geneseo",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.geneseo.edu/crew/",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Bryce Bachus",
+      "grad_year": "2014",
+      "college_team": "SUNY Oswego",
+      "division": "Collegiate Club",
+      "crew_url": "https://ww1.oswego.edu/campus-recreation/club-sports",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Christine Gohl",
+      "grad_year": "2014",
+      "college_team": "Clarkson University",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.clarkson.edu/crew-team",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Erin Clark",
+      "grad_year": "2014",
+      "college_team": "Bucknell University",
+      "division": "NCAA DI / IRA",
+      "crew_url": "https://bucknellbison.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Erin Shaginaw",
+      "grad_year": "2014",
+      "college_team": "SUNY Geneseo",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.geneseo.edu/crew/",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Isaac Prentice",
+      "grad_year": "2014",
+      "college_team": "La Salle University",
+      "division": "NCAA DI / IRA",
+      "crew_url": "https://goexplorers.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "James Martin",
+      "grad_year": "2014",
+      "college_team": "Rochester Institute of Technology",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://ritathletics.com/sports/mens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Lauren Holt",
+      "grad_year": "2014",
+      "college_team": "Binghamton University",
+      "division": "Collegiate Club",
+      "crew_url": "https://bengaged.binghamton.edu/rowingcrewclub/club_signup",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Samual Berry",
+      "grad_year": "2014",
+      "college_team": "Clarkson University",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.clarkson.edu/crew-team",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Anne Pape",
+      "grad_year": "2013",
+      "college_team": "University of Louisville",
+      "division": "NCAA DI / ACC",
+      "crew_url": "https://gocards.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Benjamin VanPatten",
+      "grad_year": "2013",
+      "college_team": "SUNY Maritime College",
+      "division": "NCAA DIII",
+      "crew_url": "https://maritimeathletics.com/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Mikayla Thomas",
+      "grad_year": "2013",
+      "college_team": "St. Lawrence University",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://saintsathletics.com/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Ian McGrew",
+      "grad_year": "2012",
+      "college_team": "Michigan Technological University",
+      "division": "Collegiate Club",
+      "crew_url": "https://michigantechrecreation.com/sports/2024/6/28/rowing.aspx",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Margaret Pfuntner",
+      "grad_year": "2012",
+      "college_team": "St. John Fisher University",
+      "division": "NCAA DIII",
+      "crew_url": "https://sjfathletics.com/sports/womens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Michael Carenza",
+      "grad_year": "2012",
+      "college_team": "University of Massachusetts Lowell",
+      "division": "Collegiate Club",
+      "crew_url": "https://goriverhawks.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Morgan Shaginaw",
+      "grad_year": "2012",
+      "college_team": "SUNY Schenectady (SCCC) \u00b7 University at Buffalo (Men)",
+      "division": "NJCAA / Collegiate Club",
+      "crew_url": "https://sunysccc.edu/Current-Students/Student-Life-and-Resources/Athletics/index.html",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Meghan Bouck",
+      "grad_year": "2011",
+      "college_team": "SUNY Schenectady (SCCC)",
+      "division": "NJCAA / Collegiate Club",
+      "crew_url": "https://sunysccc.edu/Current-Students/Student-Life-and-Resources/Athletics/index.html",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Stacy LaRose",
+      "grad_year": "2011",
+      "college_team": "Marist University",
+      "division": "NCAA DI / MAAC",
+      "crew_url": "https://goredfoxes.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Amanda Primett",
+      "grad_year": "2010",
+      "college_team": "Mercyhurst University",
+      "division": "NCAA DI / IRA",
+      "crew_url": "https://hurstathletics.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Bryan Murray",
+      "grad_year": "2010",
+      "college_team": "Marietta College",
+      "division": "NCAA DIII / IRA",
+      "crew_url": "https://pioneers.marietta.edu/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Kathryn Manilenko",
+      "grad_year": "2010",
+      "college_team": "William Smith College",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://hwsathletics.com/sports/womens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Victoria Catharine",
+      "grad_year": "2010",
+      "college_team": "Bucknell University",
+      "division": "NCAA DI / IRA",
+      "crew_url": "https://bucknellbison.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Zachary Robbiano",
+      "grad_year": "2010",
+      "college_team": "Boston University",
+      "division": "NCAA DI / IRA",
+      "crew_url": "https://goterriers.com/sports/mens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Jessica Burdett",
+      "grad_year": "2009",
+      "college_team": "St. Lawrence University",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://saintsathletics.com/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Jordan Adey",
+      "grad_year": "2009",
+      "college_team": "Union College",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://unionathletics.com/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Katherine Halbig",
+      "grad_year": "2009",
+      "college_team": "Northeastern University (Women)",
+      "division": "NCAA DI / IRA",
+      "crew_url": "https://nuhuskies.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Kathleen Fogg",
+      "grad_year": "2009",
+      "college_team": "Cornell University",
+      "division": "NCAA DI / Ivy League",
+      "crew_url": "https://cornellbigred.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Aaron Heyde",
+      "grad_year": "2008",
+      "college_team": "Temple University",
+      "division": "NCAA DI / IRA",
+      "crew_url": "https://owlsports.com/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Andrew Sayles",
+      "grad_year": "2008",
+      "college_team": "Marist University",
+      "division": "NCAA DI / MAAC",
+      "crew_url": "https://goredfoxes.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Jacqueline Esperti",
+      "grad_year": "2008",
+      "college_team": "College of the Holy Cross",
+      "division": "NCAA DI / IRA",
+      "crew_url": "https://goholycross.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "James Flacke",
+      "grad_year": "2008",
+      "college_team": "Georgia Institute of Technology",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.gtcrew.com/",
+      "group": "Alumni",
+      "notes": "Current BHRA Board Director"
+    },
+    {
+      "name": "Kellie Kruppenbacher",
+      "grad_year": "2008",
+      "college_team": "Villanova University",
+      "division": "NCAA DI / CAA",
+      "crew_url": "https://villanova.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Rachel Buff",
+      "grad_year": "2007",
+      "college_team": "Northeastern University (Women)",
+      "division": "NCAA DI / IRA",
+      "crew_url": "https://nuhuskies.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Amanda Schroeder",
+      "grad_year": "2006",
+      "college_team": "University at Buffalo (Women)",
+      "division": "Collegiate Club / Historical DI",
+      "crew_url": "https://ubbulls.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Christopher Keeler",
+      "grad_year": "2006",
+      "college_team": "Syracuse University",
+      "division": "NCAA DI / IRA / ACC",
+      "crew_url": "https://cuse.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Timothy Bartlett",
+      "grad_year": "2006",
+      "college_team": "Cazenovia College",
+      "division": "Collegiate Club",
+      "crew_url": "",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Patrick Breslin",
+      "grad_year": "2005",
+      "college_team": "St. Lawrence University",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://saintsathletics.com/sports/mens-crew",
+      "group": "Alumni",
+      "notes": "Patrick C. Breslin Strength Training Facility namesake"
+    },
+    {
+      "name": "Patrick Whitton",
+      "grad_year": "2005",
+      "college_team": "SUNY Oswego",
+      "division": "Collegiate Club",
+      "crew_url": "https://ww1.oswego.edu/campus-recreation/club-sports",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Katherine Kemp",
+      "grad_year": "2004",
+      "college_team": "University at Albany (Club)",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.albany.edu/recreation-wellness/club-sports",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Laura Kline",
+      "grad_year": "2004",
+      "college_team": "Clemson University",
+      "division": "NCAA DI / ACC",
+      "crew_url": "https://clemsontigers.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Matthew Kochem",
+      "grad_year": "2004",
+      "college_team": "US National Team \u00b7 Cornell University",
+      "division": "US National Team \u00b7 Olympian",
+      "crew_url": "https://usrowing.org/race-for-team-usa/olympic-senior/selection-regattas-senior",
+      "group": "Olympian",
+      "notes": "Also US National Team (2009-2011)"
+    },
+    {
+      "name": "Conor Leahy",
+      "grad_year": "2003",
+      "college_team": "SUNY Maritime College",
+      "division": "NCAA DIII",
+      "crew_url": "https://maritimeathletics.com/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Michael Gauthier",
+      "grad_year": "2003",
+      "college_team": "SUNY Oswego",
+      "division": "Collegiate Club",
+      "crew_url": "https://ww1.oswego.edu/campus-recreation/club-sports",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Ashley Habesch",
+      "grad_year": "2002",
+      "college_team": "Clarkson University",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.clarkson.edu/crew-team",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Bryan Brown",
+      "grad_year": "2002",
+      "college_team": "Jacksonville University",
+      "division": "NCAA DI / MAAC",
+      "crew_url": "https://judolphins.com/sports/mens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Christopher Mosher",
+      "grad_year": "2002",
+      "college_team": "SUNY Oswego",
+      "division": "Collegiate Club",
+      "crew_url": "https://ww1.oswego.edu/campus-recreation/club-sports",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Colleen Willoughby",
+      "grad_year": "2002",
+      "college_team": "SUNY Oswego",
+      "division": "Collegiate Club",
+      "crew_url": "https://ww1.oswego.edu/campus-recreation/club-sports",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Edward Kochem",
+      "grad_year": "2002",
+      "college_team": "Clarkson University",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.clarkson.edu/crew-team",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Judson Rudgers",
+      "grad_year": "2002",
+      "college_team": "Cornell University",
+      "division": "NCAA DI / Ivy League",
+      "crew_url": "https://cornellbigred.com/sports/rowing",
+      "group": "Alumni",
+      "notes": "Judson Lee Rudgers Scholarship namesake"
+    },
+    {
+      "name": "Lindsey Heumann",
+      "grad_year": "2002",
+      "college_team": "Syracuse University",
+      "division": "NCAA DI / IRA / ACC",
+      "crew_url": "https://cuse.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Michael Meier",
+      "grad_year": "2002",
+      "college_team": "University at Albany (Club)",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.albany.edu/recreation-wellness/club-sports",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Michelle Pepper",
+      "grad_year": "2002",
+      "college_team": "St. Lawrence University",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://saintsathletics.com/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Ryan Demler",
+      "grad_year": "2002",
+      "college_team": "McGill University",
+      "division": "Canadian University / CURC",
+      "crew_url": "https://mcgillathletics.ca/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Sarah Hoskinson",
+      "grad_year": "2002",
+      "college_team": "Colby College",
+      "division": "NCAA DIII / NESCAC",
+      "crew_url": "https://colbyathletics.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Amanda Ripley",
+      "grad_year": "2001",
+      "college_team": "Northeastern University (Women)",
+      "division": "NCAA DI / IRA",
+      "crew_url": "https://nuhuskies.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Donica Nalbert",
+      "grad_year": "2001",
+      "college_team": "Binghamton University",
+      "division": "Collegiate Club",
+      "crew_url": "https://bengaged.binghamton.edu/rowingcrewclub/club_signup",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Drew-Anne Drapala",
+      "grad_year": "2001",
+      "college_team": "Rutgers University",
+      "division": "NCAA DI / Big Ten",
+      "crew_url": "https://scarletknights.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Jennifer Eliseo",
+      "grad_year": "2001",
+      "college_team": "Union College",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://unionathletics.com/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Justin Rogers",
+      "grad_year": "2001",
+      "college_team": "Wesleyan University",
+      "division": "NCAA DIII / NESCAC",
+      "crew_url": "https://athletics.wesleyan.edu/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Kaie Snyder",
+      "grad_year": "2001",
+      "college_team": "Cornell University",
+      "division": "NCAA DI / Ivy League",
+      "crew_url": "https://cornellbigred.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Kevin Boynton",
+      "grad_year": "2001",
+      "college_team": "University of New Hampshire",
+      "division": "Collegiate Club",
+      "crew_url": "https://campusrec.unh.edu/programs/sport-clubs/rowing-men",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Paige Beaudoin",
+      "grad_year": "2001",
+      "college_team": "George Mason University",
+      "division": "NCAA DI / A-10",
+      "crew_url": "https://gomason.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Stephen Ives",
+      "grad_year": "2001",
+      "college_team": "Ithaca College \u00b7 Jacksonville University",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://athletics.ithaca.edu/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Aaron Varcasio",
+      "grad_year": "2000",
+      "college_team": "SUNY Oswego",
+      "division": "Collegiate Club",
+      "crew_url": "https://ww1.oswego.edu/campus-recreation/club-sports",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Alicia Olsen",
+      "grad_year": "2000",
+      "college_team": "University of Michigan",
+      "division": "NCAA DI / Big Ten",
+      "crew_url": "https://mgoblue.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Bryan Goody",
+      "grad_year": "2000",
+      "college_team": "Syracuse University",
+      "division": "NCAA DI / IRA / ACC",
+      "crew_url": "https://cuse.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Evan Demler",
+      "grad_year": "2000",
+      "college_team": "Northeastern University (Men)",
+      "division": "NCAA DI / IRA",
+      "crew_url": "https://nuhuskies.com/sports/mens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Jeffrey Mahoney",
+      "grad_year": "2000",
+      "college_team": "Ithaca College",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://athletics.ithaca.edu/sports/mens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Kristopher Rulison",
+      "grad_year": "2000",
+      "college_team": "Clarkson University",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.clarkson.edu/crew-team",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Matthew Reynolds",
+      "grad_year": "2000",
+      "college_team": "Northeastern University (Men)",
+      "division": "NCAA DI / IRA",
+      "crew_url": "https://nuhuskies.com/sports/mens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Nicholas Baish",
+      "grad_year": "2000",
+      "college_team": "Marist University",
+      "division": "NCAA DI / MAAC",
+      "crew_url": "https://goredfoxes.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Sarah Roberts",
+      "grad_year": "2000",
+      "college_team": "William Smith College",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://hwsathletics.com/sports/womens-crew",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Stacia Beiniks",
+      "grad_year": "2000",
+      "college_team": "Michigan State University",
+      "division": "NCAA DI / Big Ten",
+      "crew_url": "https://msuspartans.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Jessica McNamara",
+      "grad_year": "1999",
+      "college_team": "Syracuse University",
+      "division": "NCAA DI / IRA / ACC",
+      "crew_url": "https://cuse.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Jonathan Near",
+      "grad_year": "1999",
+      "college_team": "University at Albany (Club)",
+      "division": "Collegiate Club",
+      "crew_url": "https://www.albany.edu/recreation-wellness/club-sports",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Pamela Shisler",
+      "grad_year": "1999",
+      "college_team": "Princeton University",
+      "division": "NCAA DI / Ivy League",
+      "crew_url": "https://goprincetontigers.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Sarah Friguletto",
+      "grad_year": "1999",
+      "college_team": "Syracuse University",
+      "division": "NCAA DI / IRA / ACC",
+      "crew_url": "https://cuse.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Tina LaFountain",
+      "grad_year": "1999",
+      "college_team": "University at Buffalo (Women)",
+      "division": "Collegiate Club / Historical DI",
+      "crew_url": "https://ubbulls.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Garrett Drapala",
+      "grad_year": "1998",
+      "college_team": "Rochester Institute of Technology",
+      "division": "NCAA DIII / Liberty League",
+      "crew_url": "https://ritathletics.com/sports/mens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Joseph Gauthier",
+      "grad_year": "1998",
+      "college_team": "University at Buffalo (Men)",
+      "division": "Collegiate Club / Historical DI",
+      "crew_url": "https://www.ubrowing.club/",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Kimberly Kochem",
+      "grad_year": "1998",
+      "college_team": "Marist University",
+      "division": "NCAA DI / MAAC",
+      "crew_url": "https://goredfoxes.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Libby Wasmund",
+      "grad_year": "1998",
+      "college_team": "University at Buffalo (Women)",
+      "division": "Collegiate Club / Historical DI",
+      "crew_url": "https://ubbulls.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Matthew Heumann",
+      "grad_year": "1998",
+      "college_team": "Syracuse University",
+      "division": "NCAA DI / IRA / ACC",
+      "crew_url": "https://cuse.com/sports/rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Sean Willoughby",
+      "grad_year": "1998",
+      "college_team": "Northeastern University (Men)",
+      "division": "NCAA DI / IRA",
+      "crew_url": "https://nuhuskies.com/sports/mens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Brenna Muldoon",
+      "grad_year": "1997",
+      "college_team": "University at Buffalo (Women)",
+      "division": "Collegiate Club / Historical DI",
+      "crew_url": "https://ubbulls.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    },
+    {
+      "name": "Kate Frank",
+      "grad_year": "1997",
+      "college_team": "University at Buffalo (Women)",
+      "division": "Collegiate Club / Historical DI",
+      "crew_url": "https://ubbulls.com/sports/womens-rowing",
+      "group": "Alumni",
+      "notes": ""
+    }
   ]
 }

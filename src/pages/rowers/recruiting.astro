@@ -1,28 +1,112 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CollegiateDestinationsWall from '../../components/CollegiateDestinationsWall.astro';
-import { findSyncedGallery, getProgramsAndCoaches, getSiteAndNews, getSyncedMedia } from '../../lib/cms';
+import {
+  findSyncedGallery,
+  getCollegiateDestinations,
+  getProgramsAndCoaches,
+  getSiteAndNews,
+  getSyncedMedia,
+} from '../../lib/cms';
 
 const { recruitingAlumni } = getProgramsAndCoaches();
+const { alumni: collegiateDirectory } = getCollegiateDestinations();
 const { siteConfig } = getSiteAndNews();
 const syncedMedia = getSyncedMedia();
 
-// Pre-launch beta: allow active upperclassmen/collegiate/alumni profiles without blocking on opt_in_confirmed
-// (Re-enable opt_in_confirmed check prior to public v1.0.0 launch if needed; zero personal contact info published)
+interface AthleteProfile {
+  name: string;
+  grad_year: string;
+  group: string;
+  college_team: string;
+  division?: string;
+  crew_url?: string;
+  bio?: string;
+  quote?: string;
+  notes?: string;
+  photo_folder_slug?: string;
+}
+
 const allowedGroups = new Set(['Junior', 'Senior', 'Collegiate', 'Alumni', 'Olympian']);
-const optInBios = recruitingAlumni.filter(
+const sheetBios = recruitingAlumni.filter(
   (athlete) => athlete.active && allowedGroups.has(athlete.group)
 );
 
-// Group bios by graduation year (descending numeric years first, then general alumni)
+function normalizeLastName(raw: string): string {
+  const cleaned = raw
+    .replace(/^dr\.?\s+/i, '')
+    .replace(/\s*'\d{2}\s*$/, '')
+    .trim();
+  const parts = cleaned.split(/\s+/);
+  return (parts[parts.length - 1] || '').toLowerCase();
+}
+
+// Merge rich CMS/Sheet profiles with the 1997-2026 collegiate alumni directory
+const mergedProfiles: AthleteProfile[] = [];
+const matchedSheetIndices = new Set<number>();
+
+for (const dirEntry of collegiateDirectory) {
+  const dirLast = normalizeLastName(dirEntry.name);
+  const sheetIdx = sheetBios.findIndex((s, i) => {
+    if (matchedSheetIndices.has(i)) return false;
+    const sLast = normalizeLastName(s.name);
+    if (sLast !== dirLast) return false;
+    const sYear = (s.grad_year || '').trim();
+    return sYear === dirEntry.grad_year || sYear === 'BHRA Alumni' || sYear === '';
+  });
+
+  if (sheetIdx !== -1) {
+    matchedSheetIndices.add(sheetIdx);
+    const s = sheetBios[sheetIdx];
+    mergedProfiles.push({
+      name: s.name,
+      grad_year: dirEntry.grad_year,
+      group: s.group || dirEntry.group,
+      college_team: dirEntry.college_team || s.college_team,
+      division: dirEntry.division,
+      crew_url: dirEntry.crew_url,
+      bio: s.bio,
+      quote: s.quote,
+      notes: dirEntry.notes,
+      photo_folder_slug: s.photo_folder_slug,
+    });
+  } else {
+    mergedProfiles.push({
+      name: dirEntry.name,
+      grad_year: dirEntry.grad_year,
+      group: dirEntry.group,
+      college_team: dirEntry.college_team,
+      division: dirEntry.division,
+      crew_url: dirEntry.crew_url,
+      notes: dirEntry.notes,
+    });
+  }
+}
+
+// Include any additional Sheet profiles (e.g. current Juniors/Seniors not yet in alumni CSV)
+sheetBios.forEach((s, i) => {
+  if (!matchedSheetIndices.has(i)) {
+    mergedProfiles.push({
+      name: s.name,
+      grad_year: s.grad_year,
+      group: s.group,
+      college_team: s.college_team,
+      bio: s.bio,
+      quote: s.quote,
+      photo_folder_slug: s.photo_folder_slug,
+    });
+  }
+});
+
+// Group profiles by graduation year (descending numeric years first, then general alumni)
 const biosByYear = Array.from(
-  optInBios.reduce((map, athlete) => {
+  mergedProfiles.reduce((map, athlete) => {
     const key = athlete.grad_year?.trim() || 'BHRA Alumni';
     const existing = map.get(key) ?? [];
     existing.push(athlete);
     map.set(key, existing);
     return map;
-  }, new Map<string, typeof optInBios>())
+  }, new Map<string, AthleteProfile[]>())
 ).sort(([a], [b]) => {
   const numA = Number.parseInt(a, 10);
   const numB = Number.parseInt(b, 10);
@@ -35,6 +119,7 @@ const biosByYear = Array.from(
 const groupBadgeStyle = (group: string) => {
   if (group === 'Olympian') return 'bg-gold-400 text-maroon-950';
   if (group === 'Senior' || group === 'Junior') return 'bg-maroon-900 text-white';
+  if (group === 'Collegiate') return 'bg-maroon-900/90 text-white';
   return 'bg-maroon-100 text-maroon-900';
 };
 
@@ -58,8 +143,8 @@ const pathwayPillars = [
 ---
 
 <BaseLayout
-  title="College Recruiting & Athlete Pathways"
-  description="Burnt Hills Rowing Association's collegiate rowing pathway, alumni collegiate destinations, and opt-in upperclassmen and alumni athlete bios."
+  title="College Recruiting & Athletes and Alumni"
+  description="Burnt Hills Rowing Association's collegiate rowing pathway, alumni collegiate destinations, and athlete and alumni profiles across every graduating class."
 >
   {!siteConfig.show_recruiting_page ? (
     <section class="bg-surface py-20 sm:py-28">
@@ -68,10 +153,10 @@ const pathwayPillars = [
           Collegiate Rowing Pathway
         </p>
         <h1 class="mt-2 font-display text-4xl font-extrabold uppercase text-ink-900 sm:text-5xl">
-          Collegiate Pathway &amp; Alumni Bios Updating Soon
+          Collegiate Pathway &amp; Athletes and Alumni Updating Soon
         </h1>
         <p class="mt-4 text-base leading-relaxed text-ink-700">
-          We are currently compiling updated collegiate destinations and opt-in athlete spotlights with our coaching staff. College coaches and prospective families are welcome to reach Program Director Sean Jackson directly at{' '}
+          We are currently compiling updated collegiate destinations and athlete spotlights with our coaching staff. College coaches and prospective families are welcome to reach Program Director Sean Jackson directly at{' '}
           <a href={`mailto:${siteConfig.email_program_director}`} class="font-semibold text-maroon-900 underline">
             {siteConfig.email_program_director}
           </a>.
@@ -174,29 +259,57 @@ const pathwayPillars = [
     </div>
   </section>
 
-  <!-- OPT-IN UPPERCLASSMEN, COLLEGIATE & ALUMNI BIOS (Grouped by Graduation Year) -->
-  <section class="border-y border-border bg-white py-16 sm:py-20">
+  <!-- ATHLETES & ALUMNI (Grouped by Graduation Year) -->
+  <section id="athletes-and-alumni" class="scroll-mt-24 border-y border-border bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
-          Opt-In Athlete &amp; Alumni Bios
-        </h2>
-        <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
-          These living athlete profiles follow BHRA rowers from their opt-in Junior/Senior spotlights through collegiate rowing, alumni leadership, and international competition.
-        </p>
+      <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+            By Graduating Class · 1997–2026
+          </p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            Athletes &amp; Alumni
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+            Celebrating BHRA rowers and coxswains from their high school careers through collegiate boathouses, alumni leadership, and international competition.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative w-full sm:w-64">
+            <label class="sr-only" for="alumni-directory-search">Search athlete, school, or class year</label>
+            <input
+              id="alumni-directory-search"
+              type="search"
+              placeholder="Search athlete, college, or year..."
+              class="w-full rounded-lg border border-border bg-surface px-3.5 py-2 text-xs text-ink-900 placeholder:text-ink-500 focus:border-maroon-900 focus:bg-white focus:outline-none"
+            />
+          </div>
+          <button
+            type="button"
+            id="alumni-toggle-all"
+            class="cursor-pointer rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-maroon-900 transition-colors hover:border-maroon-900/40 hover:bg-maroon-50"
+          >
+            Expand All Years
+          </button>
+        </div>
       </div>
 
       {biosByYear.length > 0 ? (
-        <div class="mt-10 space-y-8">
+        <div id="alumni-year-groups" class="mt-8 space-y-4">
           {biosByYear.map(([yearLabel, athletes], groupIdx) => (
-            <details open={groupIdx < 2} class="group rounded-xl border border-border bg-surface p-5 sm:p-6">
+            <details
+              open={groupIdx < 3}
+              data-year-group={yearLabel}
+              class="alumni-year-group group rounded-xl border border-border bg-surface p-5 sm:p-6"
+            >
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
                 <div class="flex items-center gap-3">
                   <h3 class="font-display text-2xl font-extrabold uppercase text-maroon-900 sm:text-3xl tabular-nums">
                     {/^\d{4}$/.test(yearLabel) ? `Class of ${yearLabel}` : yearLabel}
                   </h3>
-                  <span class="rounded-full bg-maroon-100 px-2.5 py-0.5 text-xs font-bold text-maroon-900 tabular-nums">
-                    {athletes.length} {athletes.length === 1 ? 'Profile' : 'Profiles'}
+                  <span class="year-count rounded-full bg-maroon-100 px-2.5 py-0.5 text-xs font-bold text-maroon-900 tabular-nums">
+                    {athletes.length} {athletes.length === 1 ? 'Athlete' : 'Athletes'}
                   </span>
                 </div>
                 <span class="text-xs font-bold uppercase tracking-wider text-maroon-900 group-open:hidden">
@@ -207,18 +320,27 @@ const pathwayPillars = [
                 </span>
               </summary>
 
-              <div class="mt-6 grid gap-6 md:grid-cols-2">
+              <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {athletes.map((athlete) => {
                   const photos = findSyncedGallery(
                     syncedMedia.athletes,
                     athlete.photo_folder_slug,
                     athlete.name
                   );
+                  const isFeatured = Boolean(athlete.bio || athlete.quote || photos[0]);
+                  const searchText = `${athlete.name} ${athlete.grad_year} ${athlete.college_team} ${athlete.division ?? ''} ${athlete.notes ?? ''}`.toLowerCase();
+
                   return (
-                    <article class="flex flex-col justify-between rounded-xl border border-border bg-white p-6 shadow-xs sm:p-8">
+                    <article
+                      data-athlete-search={searchText}
+                      class:list={[
+                        'alumni-card flex flex-col justify-between rounded-xl border border-border bg-white shadow-xs transition-colors hover:border-maroon-900/30',
+                        isFeatured ? 'p-6 sm:col-span-2 lg:col-span-3 sm:p-7' : 'p-5',
+                      ]}
+                    >
                       <div>
                         {photos[0] && (
-                          <div class="mb-5 aspect-[16/10] overflow-hidden rounded-lg border border-border bg-maroon-950">
+                          <div class="mb-5 aspect-[16/10] max-w-xl overflow-hidden rounded-lg border border-border bg-maroon-950">
                             <img
                               src={photos[0]}
                               alt={`${athlete.name}, Burnt Hills Rowing Association`}
@@ -230,32 +352,53 @@ const pathwayPillars = [
                           </div>
                         )}
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                          <span class:list={['inline-flex rounded-md px-2.5 py-1 text-xs font-bold uppercase tracking-wider', groupBadgeStyle(athlete.group)]}>
+                          <span class:list={['inline-flex rounded-md px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider', groupBadgeStyle(athlete.group)]}>
                             {athlete.group}
                           </span>
-                          {athlete.grad_year && (
-                            <span class="text-xs font-semibold uppercase tracking-wider text-ink-600 tabular-nums">
-                              {athlete.grad_year}
+                          {athlete.division && (
+                            <span class="text-[11px] font-semibold text-ink-500">
+                              {athlete.division}
                             </span>
                           )}
                         </div>
 
-                        <h4 class="mt-4 font-display text-3xl font-extrabold uppercase text-ink-900">
+                        <h4 class:list={['mt-3 font-display font-extrabold uppercase text-ink-900', isFeatured ? 'text-3xl' : 'text-2xl']}>
                           {athlete.name}
                         </h4>
+
                         {athlete.college_team && (
-                          <p class="mt-1 text-sm font-bold text-maroon-700">
-                            {athlete.college_team}
+                          athlete.crew_url ? (
+                            <a
+                              href={athlete.crew_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="mt-1 inline-flex items-center gap-1 text-sm font-bold text-maroon-800 hover:text-maroon-950 hover:underline"
+                            >
+                              <span>{athlete.college_team}</span>
+                              <span aria-hidden="true" class="text-xs">↗</span>
+                            </a>
+                          ) : (
+                            <p class="mt-1 text-sm font-bold text-maroon-800">
+                              {athlete.college_team}
+                            </p>
+                          )
+                        )}
+
+                        {athlete.notes && !athlete.bio && (
+                          <p class="mt-2 text-xs leading-relaxed text-ink-600">
+                            {athlete.notes}
                           </p>
                         )}
 
-                        <p class="mt-4 text-sm leading-relaxed text-ink-700 sm:text-base">
-                          {athlete.bio}
-                        </p>
+                        {athlete.bio && (
+                          <p class="mt-4 max-w-3xl text-sm leading-relaxed text-ink-700 sm:text-base">
+                            {athlete.bio}
+                          </p>
+                        )}
                       </div>
 
                       {athlete.quote && (
-                        <blockquote class="mt-6 border-l-3 border-gold-500 bg-surface px-4 py-3 text-sm italic leading-relaxed text-ink-700">
+                        <blockquote class="mt-5 border-l-3 border-gold-500 bg-surface px-4 py-3 text-sm italic leading-relaxed text-ink-700">
                           “{athlete.quote}”
                         </blockquote>
                       )}
@@ -266,28 +409,33 @@ const pathwayPillars = [
             </details>
           ))}
         </div>
+
+        <div id="alumni-empty-state" class="mt-6 hidden rounded-xl border border-dashed border-maroon-900/25 bg-surface p-8 text-center">
+          <p class="text-sm font-semibold text-ink-800">No athletes matched your search.</p>
+          <p class="mt-1 text-xs text-ink-600">Try searching by last name, college, or graduation year (e.g. 2025).</p>
+        </div>
       ) : (
         <div class="mt-8 rounded-xl border border-border bg-surface p-8 text-center">
           <p class="text-sm text-ink-700">
-            Opt-in upperclassmen and collegiate alumni spotlights are updated each season.
+            Athlete and alumni profiles are updated each season.
           </p>
         </div>
       )}
     </div>
   </section>
 
-  <!-- OPT-IN PRIVACY NOTE FOR UPPERCLASSMEN & FAMILIES -->
+  <!-- PRIVACY NOTE & ALUMNI UPDATES -->
   <section class="bg-surface py-16 sm:py-20">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
       <div class="rounded-2xl border border-border bg-white p-8 sm:p-10">
         <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900">
-          Athlete Privacy &amp; Coach-Curated Spotlights
+          Athlete Privacy &amp; Alumni Updates
         </h2>
         <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
-          Out of respect for youth athlete privacy, BHRA <strong>never</strong> publishes underclassmen rosters or personal student contact information. Athlete bios on this page are strictly <strong>opt-in</strong> and curated directly by our coaching staff with athlete and family confirmation.
+          Out of respect for youth athlete privacy, BHRA <strong>never</strong> publishes underclassmen rosters or personal student contact information. Athlete and alumni profiles on this page are curated directly by our coaching staff.
         </p>
         <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
-          If you are a BHRA Junior, Senior, or Collegiate Alum who would like to opt in for a spotlight or share a college rowing update, message Coach Sean in <strong>CrewLAB</strong> or email{' '}
+          Are you a BHRA Junior, Senior, or Collegiate Alum who would like to share a college rowing update, bio, or photo? Message Coach Sean in <strong>CrewLAB</strong> or email{' '}
           <a href={`mailto:${siteConfig.email_program_director}`} class="font-semibold text-maroon-900 hover:underline">
             {siteConfig.email_program_director}
           </a>.
@@ -311,3 +459,55 @@ const pathwayPillars = [
   </>
   )}
 </BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('alumni-directory-search') as HTMLInputElement | null;
+  const toggleAllBtn = document.getElementById('alumni-toggle-all') as HTMLButtonElement | null;
+  const groups = Array.from(document.querySelectorAll<HTMLDetailsElement>('.alumni-year-group'));
+  const emptyState = document.getElementById('alumni-empty-state');
+
+  let allExpanded = false;
+
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener('click', () => {
+      allExpanded = !allExpanded;
+      groups.forEach((g) => {
+        if (!g.classList.contains('hidden')) {
+          g.open = allExpanded;
+        }
+      });
+      toggleAllBtn.textContent = allExpanded ? 'Collapse All Years' : 'Expand All Years';
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let totalVisible = 0;
+
+      groups.forEach((group, idx) => {
+        const cards = Array.from(group.querySelectorAll<HTMLElement>('.alumni-card'));
+        let groupVisible = 0;
+
+        cards.forEach((card) => {
+          const hay = card.dataset.athleteSearch || '';
+          const match = !q || hay.includes(q);
+          card.classList.toggle('hidden', !match);
+          if (match) groupVisible += 1;
+        });
+
+        group.classList.toggle('hidden', groupVisible === 0);
+        if (q) {
+          group.open = groupVisible > 0;
+        } else {
+          group.open = allExpanded || idx < 3;
+        }
+        totalVisible += groupVisible;
+      });
+
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', totalVisible > 0);
+      }
+    });
+  }
+</script>
