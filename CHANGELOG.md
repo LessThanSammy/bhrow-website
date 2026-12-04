@@ -6,15 +6,17 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
-## [Unreleased]
+## [0.3.0] — 2026-12-04 *(Beta — Boathouse Specs, Promo Photos & Collegiate Oar-Blade Wall)*
 
 ### Added
+- **Interactive Collegiate Destinations Oar-Blade Wall (`/rowers/recruiting` & `/about/alumni`):** Launched the 49-program **"Where BHRA Alumni Row"** showcase featuring original geometric SVG rowing blades in each school's colors (auto-upgrading if logos are added to `photos/colleges/`), division filter pills (`NCAA DI / IRA`, `NCAA DIII`, `Collegiate Club`, `US National Team`), live search by school or graduation year, BHRA alumni class years on every card, and direct links to each college's official rowing/crew website.
 - **Boathouse, Gym & Marathon Row Photography:** Added optimized WebP photography from the BHRA promo deck for the Alplaus Boathouse shell bay (`boathouse-shell-bay.webp`), the Patrick C. Breslin Strength Training Facility (`breslin-strength-facility.webp`), and the Marathon Row at Erie Canal Lock 12 (`marathon-row-lock-12.webp`) across `/about`, `/programs/winter`, and `/support`.
 
 ### Changed
 - **Facility & Fleet Specs:** Added concrete specs across `/`, `/about`, `/programs/winter`, and FAQs — **3-bay, 12,000 sq ft** boathouse, **50+ rowing shells**, **150+ oars**, **200+ ft launch docks**, **28 Concept2 rowing machines**, **8 stationary bikes**, **4 Olympic barbell platforms**, and free weights.
 - **Boathouse Drive Time:** Updated drive time from BH-BL schools to **10–15 minutes** site-wide.
 - **Marathon Row Put-In:** Added the **Schoharie Crossing** put-in location to `/programs/fall` and `/support`.
+- **Pre-Launch Beta Alumni Profiles:** Relaxed the `opt_in_confirmed` gate during pre-launch beta review on `/rowers/recruiting` and `/about/alumni` so active profiles display while the board finalizes launch policies.
 
 ---
 

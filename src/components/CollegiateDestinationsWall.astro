@@ -1,0 +1,244 @@
+---
+import { getCollegiateDestinations, getSyncedMedia } from '../lib/cms';
+
+interface Props {
+  wallId?: string;
+  contactEmail?: string;
+}
+
+const { wallId = 'collegiate-wall', contactEmail = 'sjackson@bhrow.com' } = Astro.props;
+
+const { schools } = getCollegiateDestinations();
+const syncedMedia = getSyncedMedia();
+const collegeLogos = syncedMedia.colleges || {};
+
+const counts = {
+  All: schools.length,
+  DI: schools.filter((s) => s.division === 'DI').length,
+  DIII: schools.filter((s) => s.division === 'DIII').length,
+  Club: schools.filter((s) => s.division === 'Club').length,
+  National: schools.filter((s) => s.division === 'National').length,
+};
+
+const filters = [
+  { key: 'All', label: `All (${counts.All})` },
+  { key: 'DI', label: `NCAA DI / IRA (${counts.DI})` },
+  { key: 'DIII', label: `NCAA DIII (${counts.DIII})` },
+  { key: 'Club', label: `Collegiate Club (${counts.Club})` },
+  { key: 'National', label: `US National Team (${counts.National})` },
+];
+---
+
+<div class="collegiate-wall" data-wall-id={wallId}>
+  <!-- Compact Stats Strip -->
+  <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <div class="rounded-xl border border-border bg-white p-4 shadow-xs">
+      <p class="font-display text-3xl font-extrabold text-maroon-900 tabular-nums">{schools.length}</p>
+      <p class="mt-0.5 text-xs font-semibold uppercase tracking-wider text-ink-600">Colleges &amp; Teams</p>
+    </div>
+    <div class="rounded-xl border border-border bg-white p-4 shadow-xs">
+      <p class="font-display text-3xl font-extrabold text-maroon-900 tabular-nums">100+</p>
+      <p class="mt-0.5 text-xs font-semibold uppercase tracking-wider text-ink-600">Collegiate Alumni</p>
+    </div>
+    <div class="rounded-xl border border-border bg-white p-4 shadow-xs">
+      <p class="font-display text-3xl font-extrabold text-maroon-900">DI · DIII · Club</p>
+      <p class="mt-0.5 text-xs font-semibold uppercase tracking-wider text-ink-600">Every Pathway</p>
+    </div>
+    <div class="rounded-xl border border-border bg-white p-4 shadow-xs">
+      <p class="font-display text-3xl font-extrabold text-maroon-900 tabular-nums">1997–Present</p>
+      <p class="mt-0.5 text-xs font-semibold uppercase tracking-wider text-ink-600">Span of Classes</p>
+    </div>
+  </div>
+
+  <!-- Filter Bar + Live Search -->
+  <div class="mt-6 flex flex-col gap-3 rounded-xl border border-border bg-white p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter collegiate programs by division">
+      {filters.map((f, idx) => (
+        <button
+          type="button"
+          data-filter={f.key}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class={
+            idx === 0
+              ? 'wall-filter-btn cursor-pointer rounded-full bg-maroon-900 px-3.5 py-1.5 text-xs font-bold text-white transition-colors'
+              : 'wall-filter-btn cursor-pointer rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink-700 transition-colors hover:border-maroon-900/40 hover:text-maroon-900'
+          }
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+    <div class="relative w-full lg:w-64">
+      <label class="sr-only" for={`${wallId}-search`}>Search school or class year</label>
+      <input
+        id={`${wallId}-search`}
+        type="search"
+        placeholder="Search school or year (e.g. 2014)..."
+        class="wall-search w-full rounded-lg border border-border bg-surface px-3.5 py-2 text-xs text-ink-900 placeholder:text-ink-500 focus:border-maroon-900 focus:bg-white focus:outline-none"
+      />
+    </div>
+  </div>
+
+  <!-- Results Counter -->
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-600">
+    <p>
+      Showing <strong class="wall-count text-ink-900 tabular-nums">{schools.length}</strong> of {schools.length} destinations
+    </p>
+    <p>Click any school to visit its official rowing or crew website</p>
+  </div>
+
+  <!-- Oar-Blade Grid -->
+  <div class="wall-grid mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {schools.map((school) => {
+      const syncedLogo = collegeLogos[school.slug];
+      const searchHaystack = `${school.name} ${school.division_label} ${school.years.join(' ')} ${school.years_display}`.toLowerCase();
+      const cardInner = (
+        <>
+          <div class="flex h-10 w-16 shrink-0 items-center justify-center">
+            {syncedLogo ? (
+              <img
+                src={syncedLogo}
+                alt={`${school.name} rowing`}
+                width="64"
+                height="40"
+                loading="lazy"
+                class="max-h-9 w-auto object-contain"
+              />
+            ) : (
+              <svg viewBox="0 0 64 22" class="h-6 w-15 shrink-0" aria-hidden="true">
+                <rect x="0" y="9.5" width="14" height="3" rx="1" fill="#9CA3AF" />
+                <path
+                  d="M13 7 L58 3 C61 3 62 5 62 11 C62 17 61 19 58 19 L13 15 Z"
+                  fill={school.color_primary}
+                  stroke="#4B5563"
+                  stroke-opacity="0.3"
+                  stroke-width="1"
+                />
+                <path d="M36 4.8 L48 3.8 L42 17.6 L30 16.5 Z" fill={school.color_secondary} />
+              </svg>
+            )}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <p class="truncate text-sm font-bold text-ink-900 group-hover:text-maroon-900">
+                {school.name}
+              </p>
+              {school.crew_url && (
+                <span
+                  class="shrink-0 text-xs font-bold text-ink-400 transition-colors group-hover:text-maroon-900"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+              )}
+            </div>
+            <p class="mt-0.5 text-xs text-ink-600">
+              {school.division_label}
+              {school.alumni_count > 1 && (
+                <span class="text-ink-500"> · {school.alumni_count} alumni</span>
+              )}
+            </p>
+            {school.years_display ? (
+              <p class="mt-1 text-[11px] font-semibold text-maroon-800 tabular-nums">
+                BHRA Classes: {school.years_display}
+              </p>
+            ) : (
+              <p class="mt-1 text-[11px] font-medium text-ink-500">
+                BHRA Collegiate Destination
+              </p>
+            )}
+          </div>
+        </>
+      );
+
+      return school.crew_url ? (
+        <a
+          href={school.crew_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-division={school.division}
+          data-search={searchHaystack}
+          class="wall-card group flex items-center gap-3.5 rounded-xl border border-border bg-white px-4 py-3.5 shadow-xs transition-all hover:border-maroon-900/50 hover:shadow-sm"
+        >
+          {cardInner}
+        </a>
+      ) : (
+        <div
+          data-division={school.division}
+          data-search={searchHaystack}
+          class="wall-card flex items-center gap-3.5 rounded-xl border border-border bg-white px-4 py-3.5 shadow-xs"
+        >
+          {cardInner}
+        </div>
+      );
+    })}
+  </div>
+
+  <!-- Empty Search State -->
+  <div class="wall-empty mt-6 hidden rounded-xl border border-dashed border-maroon-900/25 bg-white p-8 text-center">
+    <p class="text-sm font-semibold text-ink-800">No collegiate programs matched your filter.</p>
+    <p class="mt-1 text-xs text-ink-600">Try clearing the search box or switching back to All programs.</p>
+  </div>
+
+  <!-- Alumni Update Callout -->
+  <p class="mt-6 text-xs leading-relaxed text-ink-600">
+    Missing a recent BHRA graduate or collegiate program? Let Program Director Sean Jackson know at{' '}
+    <a href={`mailto:${contactEmail}?subject=BHRA%20Alumni%20Collegiate%20Wall%20Update`} class="font-semibold text-maroon-900 underline">
+      {contactEmail}
+    </a>{' '}
+    so we can add their school and class year.
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll('.collegiate-wall').forEach((wall) => {
+    const filterButtons = Array.from(wall.querySelectorAll<HTMLButtonElement>('.wall-filter-btn'));
+    const searchInput = wall.querySelector<HTMLInputElement>('.wall-search');
+    const cards = Array.from(wall.querySelectorAll<HTMLElement>('.wall-card'));
+    const countEl = wall.querySelector<HTMLElement>('.wall-count');
+    const emptyEl = wall.querySelector<HTMLElement>('.wall-empty');
+
+    let activeDivision = 'All';
+    let query = '';
+
+    const activeBtnClass =
+      'wall-filter-btn cursor-pointer rounded-full bg-maroon-900 px-3.5 py-1.5 text-xs font-bold text-white transition-colors';
+    const inactiveBtnClass =
+      'wall-filter-btn cursor-pointer rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink-700 transition-colors hover:border-maroon-900/40 hover:text-maroon-900';
+
+    function update() {
+      let visible = 0;
+      cards.forEach((card) => {
+        const div = card.dataset.division || '';
+        const haystack = card.dataset.search || '';
+        const matchesDiv = activeDivision === 'All' || div === activeDivision;
+        const matchesQuery = !query || haystack.includes(query);
+        const show = matchesDiv && matchesQuery;
+        card.classList.toggle('hidden', !show);
+        if (show) visible += 1;
+      });
+
+      if (countEl) countEl.textContent = String(visible);
+      if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeDivision = btn.dataset.filter || 'All';
+        filterButtons.forEach((b) => {
+          const isSelected = (b.dataset.filter || '') === activeDivision;
+          b.className = isSelected ? activeBtnClass : inactiveBtnClass;
+          b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        });
+        update();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        query = searchInput.value.trim().toLowerCase();
+        update();
+      });
+    }
+  });
+</script>

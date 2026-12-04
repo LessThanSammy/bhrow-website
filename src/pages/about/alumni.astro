@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CollegiateDestinationsWall from '../../components/CollegiateDestinationsWall.astro';
 import {
   findSyncedGallery,
   getProgramsAndCoaches,
@@ -13,7 +14,7 @@ const { medalists } = getRegattasAndResults();
 const { siteConfig } = getSiteAndNews();
 const syncedMedia = getSyncedMedia();
 
-const activeAlumni = recruitingAlumni.filter((a) => a.active && a.opt_in_confirmed);
+const activeAlumni = recruitingAlumni.filter((a) => a.active);
 const olympians = activeAlumni.filter((a) => a.group === 'Olympian');
 const alumniStories = activeAlumni.filter((a) => a.group !== 'Olympian');
 const activeMedalists = medalists.filter((m) => m.active);
@@ -216,6 +217,28 @@ const medalBadgeClass = (medal: string) => {
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Where BHRA Alumni Row (Option A Oar-Blade Wall) -->
+  <section id="collegiate-destinations" class="scroll-mt-24 border-t border-border bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+          Collegiate Destinations
+        </p>
+        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          Where BHRA Alumni Row
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-700 sm:text-base">
+          Mirroring the alumni wall inside our Alplaus Boathouse — filter by division, search by school or graduation year, and click any program to visit its rowing website.
+        </p>
+      </div>
+
+      <CollegiateDestinationsWall
+        wallId="alumni-collegiate-wall"
+        contactEmail={siteConfig.email_program_director}
+      />
     </div>
   </section>
 

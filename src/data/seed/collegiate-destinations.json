@@ -1,0 +1,782 @@
+{
+  "schools": [
+    {
+      "name": "US National Team",
+      "slug": "us-national-team",
+      "division": "National",
+      "division_label": "US National Team \u00b7 Olympian",
+      "years": [
+        "2004"
+      ],
+      "years_display": "'04",
+      "alumni_count": 1,
+      "crew_url": "https://usrowing.org/race-for-team-usa/olympic-senior/selection-regattas-senior",
+      "color_primary": "#B91C1C",
+      "color_secondary": "#1E3A8A",
+      "notes": "Matt Kochem (BHRA '04, US National Team 2009-2011)"
+    },
+    {
+      "name": "Binghamton University",
+      "slug": "binghamton-university",
+      "division": "Club",
+      "division_label": "Collegiate Club",
+      "years": [
+        "2001",
+        "2014",
+        "2015"
+      ],
+      "years_display": "'01, '14, '15",
+      "alumni_count": 3,
+      "crew_url": "https://bengaged.binghamton.edu/rowingcrewclub/club_signup",
+      "color_primary": "#005A43",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "Boston University",
+      "slug": "boston-university",
+      "division": "DI",
+      "division_label": "NCAA DI / IRA",
+      "years": [
+        "2010"
+      ],
+      "years_display": "'10",
+      "alumni_count": 1,
+      "crew_url": "https://goterriers.com/sports/mens-rowing",
+      "color_primary": "#CC0000",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "Bucknell University",
+      "slug": "bucknell-university",
+      "division": "DI",
+      "division_label": "NCAA DI / IRA",
+      "years": [
+        "2010",
+        "2014"
+      ],
+      "years_display": "'10, '14",
+      "alumni_count": 2,
+      "crew_url": "https://bucknellbison.com/sports/womens-rowing",
+      "color_primary": "#E87722",
+      "color_secondary": "#003865",
+      "notes": ""
+    },
+    {
+      "name": "Cazenovia College",
+      "slug": "cazenovia-college",
+      "division": "Club",
+      "division_label": "Collegiate Club",
+      "years": [
+        "2006"
+      ],
+      "years_display": "'06",
+      "alumni_count": 1,
+      "crew_url": "",
+      "color_primary": "#00558C",
+      "color_secondary": "#FFD100",
+      "notes": "College closed in 2023"
+    },
+    {
+      "name": "Clarkson University",
+      "slug": "clarkson-university",
+      "division": "Club",
+      "division_label": "Collegiate Club",
+      "years": [
+        "2000",
+        "2002",
+        "2014",
+        "2017",
+        "2018"
+      ],
+      "years_display": "'00, '02, '14, '17, '18",
+      "alumni_count": 7,
+      "crew_url": "https://www.clarkson.edu/crew-team",
+      "color_primary": "#004E42",
+      "color_secondary": "#FFCD00",
+      "notes": ""
+    },
+    {
+      "name": "Clemson University",
+      "slug": "clemson-university",
+      "division": "DI",
+      "division_label": "NCAA DI / ACC",
+      "years": [
+        "2004"
+      ],
+      "years_display": "'04",
+      "alumni_count": 1,
+      "crew_url": "https://clemsontigers.com/sports/rowing",
+      "color_primary": "#F56600",
+      "color_secondary": "#522D80",
+      "notes": ""
+    },
+    {
+      "name": "Colby College",
+      "slug": "colby-college",
+      "division": "DIII",
+      "division_label": "NCAA DIII / NESCAC",
+      "years": [
+        "2002"
+      ],
+      "years_display": "'02",
+      "alumni_count": 1,
+      "crew_url": "https://colbyathletics.com/sports/rowing",
+      "color_primary": "#002878",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "College of the Holy Cross",
+      "slug": "college-of-the-holy-cross",
+      "division": "DI",
+      "division_label": "NCAA DI / IRA",
+      "years": [
+        "2008"
+      ],
+      "years_display": "'08",
+      "alumni_count": 1,
+      "crew_url": "https://goholycross.com/sports/womens-rowing",
+      "color_primary": "#602D89",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "Cornell University",
+      "slug": "cornell-university",
+      "division": "DI",
+      "division_label": "NCAA DI / Ivy League",
+      "years": [
+        "2001",
+        "2002",
+        "2004",
+        "2009"
+      ],
+      "years_display": "'01, '02, '04, '09",
+      "alumni_count": 4,
+      "crew_url": "https://cornellbigred.com/sports/rowing",
+      "color_primary": "#B31B1B",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "Endicott College",
+      "slug": "endicott-college",
+      "division": "Club",
+      "division_label": "Collegiate Club",
+      "years": [
+        "2018"
+      ],
+      "years_display": "'18",
+      "alumni_count": 1,
+      "crew_url": "https://www.ecgulls.com/sports/crew/headlines-featured",
+      "color_primary": "#006747",
+      "color_secondary": "#003A70",
+      "notes": ""
+    },
+    {
+      "name": "George Mason University",
+      "slug": "george-mason-university",
+      "division": "DI",
+      "division_label": "NCAA DI / A-10",
+      "years": [
+        "2001"
+      ],
+      "years_display": "'01",
+      "alumni_count": 1,
+      "crew_url": "https://gomason.com/sports/womens-rowing",
+      "color_primary": "#006633",
+      "color_secondary": "#FFCC33",
+      "notes": ""
+    },
+    {
+      "name": "Georgia Institute of Technology",
+      "slug": "georgia-tech",
+      "division": "Club",
+      "division_label": "Collegiate Club",
+      "years": [
+        "2008"
+      ],
+      "years_display": "'08",
+      "alumni_count": 1,
+      "crew_url": "https://www.gtcrew.com/",
+      "color_primary": "#B3A369",
+      "color_secondary": "#003057",
+      "notes": ""
+    },
+    {
+      "name": "Grand Valley State University",
+      "slug": "grand-valley-state-university",
+      "division": "Club",
+      "division_label": "Collegiate Club / ACRA",
+      "years": [
+        "2018"
+      ],
+      "years_display": "'18",
+      "alumni_count": 2,
+      "crew_url": "https://www.gvsu.edu/clubsports/rowing-club-32",
+      "color_primary": "#0065A4",
+      "color_secondary": "#000000",
+      "notes": ""
+    },
+    {
+      "name": "High Point University",
+      "slug": "high-point-university",
+      "division": "DI",
+      "division_label": "NCAA DI",
+      "years": [],
+      "years_display": "",
+      "alumni_count": 0,
+      "crew_url": "https://highpointpanthers.com/sports/womens-rowing",
+      "color_primary": "#330072",
+      "color_secondary": "#FFFFFF",
+      "notes": "Added from BHRA Promo slide 11 (verify grad year)"
+    },
+    {
+      "name": "Ithaca College",
+      "slug": "ithaca-college",
+      "division": "DIII",
+      "division_label": "NCAA DIII / Liberty League",
+      "years": [
+        "2000",
+        "2001"
+      ],
+      "years_display": "'00, '01",
+      "alumni_count": 2,
+      "crew_url": "https://athletics.ithaca.edu/sports/mens-crew",
+      "color_primary": "#003B71",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "Jacksonville University",
+      "slug": "jacksonville-university",
+      "division": "DI",
+      "division_label": "NCAA DI / MAAC",
+      "years": [
+        "2001",
+        "2002"
+      ],
+      "years_display": "'01, '02",
+      "alumni_count": 2,
+      "crew_url": "https://judolphins.com/sports/mens-rowing",
+      "color_primary": "#00594C",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "La Salle University",
+      "slug": "la-salle-university",
+      "division": "DI",
+      "division_label": "NCAA DI / IRA",
+      "years": [
+        "2014"
+      ],
+      "years_display": "'14",
+      "alumni_count": 1,
+      "crew_url": "https://goexplorers.com/sports/rowing",
+      "color_primary": "#003366",
+      "color_secondary": "#FFCC00",
+      "notes": ""
+    },
+    {
+      "name": "Marietta College",
+      "slug": "marietta-college",
+      "division": "DIII",
+      "division_label": "NCAA DIII / IRA",
+      "years": [
+        "2010"
+      ],
+      "years_display": "'10",
+      "alumni_count": 1,
+      "crew_url": "https://pioneers.marietta.edu/sports/mens-crew",
+      "color_primary": "#002F6C",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "Marist University",
+      "slug": "marist-university",
+      "division": "DI",
+      "division_label": "NCAA DI / MAAC",
+      "years": [
+        "1998",
+        "2000",
+        "2008",
+        "2011",
+        "2016"
+      ],
+      "years_display": "'98, '00, '08, '11, '16",
+      "alumni_count": 5,
+      "crew_url": "https://goredfoxes.com/sports/womens-rowing",
+      "color_primary": "#C8102E",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "McGill University",
+      "slug": "mcgill-university",
+      "division": "Club",
+      "division_label": "Canadian University / CURC",
+      "years": [
+        "2002"
+      ],
+      "years_display": "'02",
+      "alumni_count": 1,
+      "crew_url": "https://mcgillathletics.ca/sports/rowing",
+      "color_primary": "#ED1B2F",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "Mercyhurst University",
+      "slug": "mercyhurst-university",
+      "division": "DI",
+      "division_label": "NCAA DI / IRA",
+      "years": [
+        "2010"
+      ],
+      "years_display": "'10",
+      "alumni_count": 1,
+      "crew_url": "https://hurstathletics.com/sports/womens-rowing",
+      "color_primary": "#006A4E",
+      "color_secondary": "#002855",
+      "notes": ""
+    },
+    {
+      "name": "Michigan State University",
+      "slug": "michigan-state-university",
+      "division": "DI",
+      "division_label": "NCAA DI / Big Ten",
+      "years": [
+        "2000"
+      ],
+      "years_display": "'00",
+      "alumni_count": 1,
+      "crew_url": "https://msuspartans.com/sports/womens-rowing",
+      "color_primary": "#18453B",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "Michigan Technological University",
+      "slug": "michigan-tech",
+      "division": "Club",
+      "division_label": "Collegiate Club",
+      "years": [
+        "2012"
+      ],
+      "years_display": "'12",
+      "alumni_count": 1,
+      "crew_url": "https://michigantechrecreation.com/sports/2024/6/28/rowing.aspx",
+      "color_primary": "#FFCD00",
+      "color_secondary": "#000000",
+      "notes": ""
+    },
+    {
+      "name": "Nazareth University",
+      "slug": "nazareth-university",
+      "division": "DIII",
+      "division_label": "NCAA DIII",
+      "years": [
+        "2021"
+      ],
+      "years_display": "'21",
+      "alumni_count": 1,
+      "crew_url": "https://nazathletics.com/sports/rowing",
+      "color_primary": "#4F2D7F",
+      "color_secondary": "#FFC72C",
+      "notes": ""
+    },
+    {
+      "name": "Northeastern University",
+      "slug": "northeastern-university",
+      "division": "DI",
+      "division_label": "NCAA DI / IRA",
+      "years": [
+        "1998",
+        "2000",
+        "2001",
+        "2007",
+        "2009"
+      ],
+      "years_display": "'98, '00, '01, '07, '09",
+      "alumni_count": 6,
+      "crew_url": "https://nuhuskies.com/sports/mens-rowing",
+      "color_primary": "#C8102E",
+      "color_secondary": "#000000",
+      "notes": "Men's & Women's programs"
+    },
+    {
+      "name": "Princeton University",
+      "slug": "princeton-university",
+      "division": "DI",
+      "division_label": "NCAA DI / Ivy League",
+      "years": [
+        "1999"
+      ],
+      "years_display": "'99",
+      "alumni_count": 1,
+      "crew_url": "https://goprincetontigers.com/sports/womens-rowing",
+      "color_primary": "#FF671F",
+      "color_secondary": "#000000",
+      "notes": ""
+    },
+    {
+      "name": "Rochester Institute of Technology",
+      "slug": "rit",
+      "division": "DIII",
+      "division_label": "NCAA DIII / Liberty League",
+      "years": [
+        "1998",
+        "2014"
+      ],
+      "years_display": "'98, '14",
+      "alumni_count": 2,
+      "crew_url": "https://ritathletics.com/sports/mens-rowing",
+      "color_primary": "#F76902",
+      "color_secondary": "#000000",
+      "notes": ""
+    },
+    {
+      "name": "Rutgers University",
+      "slug": "rutgers-university",
+      "division": "DI",
+      "division_label": "NCAA DI / Big Ten",
+      "years": [
+        "2001"
+      ],
+      "years_display": "'01",
+      "alumni_count": 1,
+      "crew_url": "https://scarletknights.com/sports/womens-rowing",
+      "color_primary": "#CC0033",
+      "color_secondary": "#000000",
+      "notes": ""
+    },
+    {
+      "name": "SUNY Geneseo",
+      "slug": "suny-geneseo",
+      "division": "Club",
+      "division_label": "Collegiate Club",
+      "years": [
+        "2014"
+      ],
+      "years_display": "'14",
+      "alumni_count": 2,
+      "crew_url": "https://www.geneseo.edu/crew/",
+      "color_primary": "#0033A0",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "SUNY Maritime College",
+      "slug": "suny-maritime-college",
+      "division": "DIII",
+      "division_label": "NCAA DIII",
+      "years": [
+        "2003",
+        "2013"
+      ],
+      "years_display": "'03, '13",
+      "alumni_count": 2,
+      "crew_url": "https://maritimeathletics.com/sports/mens-crew",
+      "color_primary": "#8A2432",
+      "color_secondary": "#002855",
+      "notes": ""
+    },
+    {
+      "name": "SUNY Oswego",
+      "slug": "suny-oswego",
+      "division": "Club",
+      "division_label": "Collegiate Club",
+      "years": [
+        "2000",
+        "2002",
+        "2003",
+        "2005",
+        "2014"
+      ],
+      "years_display": "'00, '02, '03, '05, '14",
+      "alumni_count": 6,
+      "crew_url": "https://ww1.oswego.edu/campus-recreation/club-sports",
+      "color_primary": "#235937",
+      "color_secondary": "#F3D03E",
+      "notes": ""
+    },
+    {
+      "name": "SUNY Schenectady (SCCC)",
+      "slug": "suny-schenectady",
+      "division": "Club",
+      "division_label": "NJCAA / Collegiate Club",
+      "years": [
+        "2011",
+        "2012"
+      ],
+      "years_display": "'11, '12",
+      "alumni_count": 2,
+      "crew_url": "https://sunysccc.edu/Current-Students/Student-Life-and-Resources/Athletics/index.html",
+      "color_primary": "#003865",
+      "color_secondary": "#F2A900",
+      "notes": ""
+    },
+    {
+      "name": "St. John Fisher University",
+      "slug": "st-john-fisher-university",
+      "division": "DIII",
+      "division_label": "NCAA DIII",
+      "years": [
+        "2012"
+      ],
+      "years_display": "'12",
+      "alumni_count": 1,
+      "crew_url": "https://sjfathletics.com/sports/womens-crew",
+      "color_primary": "#862633",
+      "color_secondary": "#F2A900",
+      "notes": ""
+    },
+    {
+      "name": "St. Lawrence University",
+      "slug": "st-lawrence-university",
+      "division": "DIII",
+      "division_label": "NCAA DIII / Liberty League",
+      "years": [
+        "2002",
+        "2005",
+        "2009",
+        "2013"
+      ],
+      "years_display": "'02, '05, '09, '13",
+      "alumni_count": 4,
+      "crew_url": "https://saintsathletics.com/sports/mens-crew",
+      "color_primary": "#AF1E2D",
+      "color_secondary": "#5B3A29",
+      "notes": ""
+    },
+    {
+      "name": "Syracuse University",
+      "slug": "syracuse-university",
+      "division": "DI",
+      "division_label": "NCAA DI / IRA / ACC",
+      "years": [
+        "1998",
+        "1999",
+        "2000",
+        "2002",
+        "2006"
+      ],
+      "years_display": "'98, '99, '00, '02, '06",
+      "alumni_count": 6,
+      "crew_url": "https://cuse.com/sports/rowing",
+      "color_primary": "#F76900",
+      "color_secondary": "#000E54",
+      "notes": ""
+    },
+    {
+      "name": "Temple University",
+      "slug": "temple-university",
+      "division": "DI",
+      "division_label": "NCAA DI / IRA",
+      "years": [
+        "2008"
+      ],
+      "years_display": "'08",
+      "alumni_count": 1,
+      "crew_url": "https://owlsports.com/sports/mens-crew",
+      "color_primary": "#9D2235",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "Union College",
+      "slug": "union-college",
+      "division": "DIII",
+      "division_label": "NCAA DIII / Liberty League",
+      "years": [
+        "2001",
+        "2009",
+        "2018"
+      ],
+      "years_display": "'01, '09, '18",
+      "alumni_count": 5,
+      "crew_url": "https://unionathletics.com/sports/mens-crew",
+      "color_primary": "#822433",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "University at Albany",
+      "slug": "university-at-albany",
+      "division": "DI",
+      "division_label": "NCAA DI / Club",
+      "years": [
+        "1999",
+        "2002",
+        "2004"
+      ],
+      "years_display": "'99, '02, '04",
+      "alumni_count": 3,
+      "crew_url": "https://ualbanysports.com/sports/womens-rowing",
+      "color_primary": "#46166B",
+      "color_secondary": "#EEB211",
+      "notes": ""
+    },
+    {
+      "name": "University at Buffalo",
+      "slug": "university-at-buffalo",
+      "division": "Club",
+      "division_label": "Collegiate Club / Historical DI",
+      "years": [
+        "1997",
+        "1998",
+        "1999",
+        "2006",
+        "2012"
+      ],
+      "years_display": "'97, '98, '99, '06, '12",
+      "alumni_count": 7,
+      "crew_url": "https://www.ubrowing.club/",
+      "color_primary": "#005BBB",
+      "color_secondary": "#FFFFFF",
+      "notes": "Men's & Women's programs"
+    },
+    {
+      "name": "University of Louisville",
+      "slug": "university-of-louisville",
+      "division": "DI",
+      "division_label": "NCAA DI / ACC",
+      "years": [
+        "2013"
+      ],
+      "years_display": "'13",
+      "alumni_count": 1,
+      "crew_url": "https://gocards.com/sports/womens-rowing",
+      "color_primary": "#AD0000",
+      "color_secondary": "#000000",
+      "notes": ""
+    },
+    {
+      "name": "University of Massachusetts Lowell",
+      "slug": "umass-lowell",
+      "division": "Club",
+      "division_label": "Collegiate Club",
+      "years": [
+        "2012",
+        "2015"
+      ],
+      "years_display": "'12, '15",
+      "alumni_count": 2,
+      "crew_url": "https://goriverhawks.com/sports/rowing",
+      "color_primary": "#00549F",
+      "color_secondary": "#CC0000",
+      "notes": ""
+    },
+    {
+      "name": "University of Michigan",
+      "slug": "university-of-michigan",
+      "division": "DI",
+      "division_label": "NCAA DI / Big Ten",
+      "years": [
+        "2000"
+      ],
+      "years_display": "'00",
+      "alumni_count": 1,
+      "crew_url": "https://mgoblue.com/sports/womens-rowing",
+      "color_primary": "#00274C",
+      "color_secondary": "#FFCB05",
+      "notes": ""
+    },
+    {
+      "name": "University of New Hampshire",
+      "slug": "university-of-new-hampshire",
+      "division": "Club",
+      "division_label": "Collegiate Club",
+      "years": [
+        "2001"
+      ],
+      "years_display": "'01",
+      "alumni_count": 1,
+      "crew_url": "https://campusrec.unh.edu/programs/sport-clubs/rowing-men",
+      "color_primary": "#041E42",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "University of Rochester",
+      "slug": "university-of-rochester",
+      "division": "DIII",
+      "division_label": "NCAA DIII / Liberty League",
+      "years": [
+        "2016"
+      ],
+      "years_display": "'16",
+      "alumni_count": 1,
+      "crew_url": "https://uofrathletics.com/sports/womens-rowing",
+      "color_primary": "#003B71",
+      "color_secondary": "#FFD100",
+      "notes": ""
+    },
+    {
+      "name": "Villanova University",
+      "slug": "villanova-university",
+      "division": "DI",
+      "division_label": "NCAA DI / CAA",
+      "years": [
+        "2008"
+      ],
+      "years_display": "'08",
+      "alumni_count": 1,
+      "crew_url": "https://villanova.com/sports/womens-rowing",
+      "color_primary": "#00205B",
+      "color_secondary": "#13B5EA",
+      "notes": ""
+    },
+    {
+      "name": "Washington State University",
+      "slug": "washington-state-university",
+      "division": "DI",
+      "division_label": "NCAA DI",
+      "years": [
+        "2015"
+      ],
+      "years_display": "'15",
+      "alumni_count": 1,
+      "crew_url": "https://wsucougars.com/sports/womens-rowing",
+      "color_primary": "#981E32",
+      "color_secondary": "#5E6A71",
+      "notes": ""
+    },
+    {
+      "name": "Wesleyan University",
+      "slug": "wesleyan-university",
+      "division": "DIII",
+      "division_label": "NCAA DIII / NESCAC",
+      "years": [
+        "2001"
+      ],
+      "years_display": "'01",
+      "alumni_count": 1,
+      "crew_url": "https://athletics.wesleyan.edu/sports/mens-crew",
+      "color_primary": "#C8102E",
+      "color_secondary": "#000000",
+      "notes": ""
+    },
+    {
+      "name": "William Smith College",
+      "slug": "william-smith-college",
+      "division": "DIII",
+      "division_label": "NCAA DIII / Liberty League",
+      "years": [
+        "2000",
+        "2010",
+        "2016"
+      ],
+      "years_display": "'00, '10, '16",
+      "alumni_count": 3,
+      "crew_url": "https://hwsathletics.com/sports/womens-crew",
+      "color_primary": "#006747",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import siteAndNewsSeed from '../data/seed/site-and-news.json';
 import programsAndCoachesSeed from '../data/seed/programs-and-coaches.json';
 import regattasAndResultsSeed from '../data/seed/regattas-and-results.json';
 import sponsorsAndSupportSeed from '../data/seed/sponsors-and-support.json';
+import collegiateDestinationsSeed from '../data/seed/collegiate-destinations.json';
 
 export type SiteConfig = Omit<
   typeof siteAndNewsSeed.siteConfig,
@@ -256,6 +257,31 @@ export function getSyncedMedia(): MediaManifest {
     regattas: merged.regattas ?? {},
     athletes: merged.athletes ?? {},
   };
+}
+
+export interface CollegiateDestination {
+  name: string;
+  slug: string;
+  division: string;
+  division_label: string;
+  years: string[];
+  years_display: string;
+  alumni_count: number;
+  crew_url: string;
+  color_primary: string;
+  color_secondary: string;
+  notes: string;
+}
+
+export interface CollegiateDestinationsData {
+  schools: CollegiateDestination[];
+}
+
+export function getCollegiateDestinations(): CollegiateDestinationsData {
+  return loadWithFallback<CollegiateDestinationsData>(
+    'collegiate-destinations.json',
+    collegiateDestinationsSeed as CollegiateDestinationsData
+  );
 }
 
 export function getNextUpcomingRegatta() {

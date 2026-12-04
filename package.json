@@ -1,6 +1,6 @@
 {
   "name": "bhrow-website",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Burnt Hills Rowing Association (BHROW) website — static Jamstack site backed by Google Sheets & Drive",
   "main": "index.js",
   "scripts": {

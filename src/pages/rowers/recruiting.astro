@@ -1,18 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CollegiateDestinationsWall from '../../components/CollegiateDestinationsWall.astro';
 import { findSyncedGallery, getProgramsAndCoaches, getSiteAndNews, getSyncedMedia } from '../../lib/cms';
 
 const { recruitingAlumni } = getProgramsAndCoaches();
 const { siteConfig } = getSiteAndNews();
 const syncedMedia = getSyncedMedia();
 
-// Strictly enforce opt-in & active status — zero underclassmen rosters, zero personal contact info
+// Pre-launch beta: allow active upperclassmen/collegiate/alumni profiles without blocking on opt_in_confirmed
+// (Re-enable opt_in_confirmed check prior to public v1.0.0 launch if needed; zero personal contact info published)
 const allowedGroups = new Set(['Junior', 'Senior', 'Collegiate', 'Alumni', 'Olympian']);
 const optInBios = recruitingAlumni.filter(
-  (athlete) => athlete.opt_in_confirmed && athlete.active && allowedGroups.has(athlete.group)
+  (athlete) => athlete.active && allowedGroups.has(athlete.group)
 );
 
-// Group opt-in bios by graduation year (descending numeric years first, then general alumni)
+// Group bios by graduation year (descending numeric years first, then general alumni)
 const biosByYear = Array.from(
   optInBios.reduce((map, athlete) => {
     const key = athlete.grad_year?.trim() || 'BHRA Alumni';
@@ -29,15 +31,6 @@ const biosByYear = Array.from(
   if (Number.isFinite(numB)) return 1;
   return a.localeCompare(b);
 });
-
-const collegeLogos = Object.entries(syncedMedia.colleges || {}).map(([slug, src]) => ({
-  slug,
-  src,
-  label: slug
-    .split('-')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' '),
-}));
 
 const groupBadgeStyle = (group: string) => {
   if (group === 'Olympian') return 'bg-gold-400 text-maroon-950';
@@ -174,32 +167,10 @@ const pathwayPillars = [
         </p>
       </div>
 
-      {collegeLogos.length > 0 ? (
-        <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-          {collegeLogos.map((college) => (
-            <div class="flex flex-col items-center justify-center rounded-xl border border-border bg-white p-4 text-center shadow-xs">
-              <img
-                src={college.src}
-                alt={`${college.label} rowing`}
-                width="160"
-                height="96"
-                loading="lazy"
-                class="max-h-14 w-auto object-contain"
-              />
-              <span class="mt-2 text-xs font-semibold text-ink-700">{college.label}</span>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div class="mt-8 rounded-xl border border-dashed border-maroon-900/25 bg-white p-7">
-          <p class="text-sm leading-relaxed text-ink-700">
-            Our digital collegiate blade &amp; university showcase — mirroring the alumni college wall inside the Alplaus Boathouse — is being digitized and added right here. Are you a BHRA alum currently rowing in college? Let Coach Sean know at{' '}
-            <a href={`mailto:${siteConfig.email_program_director}`} class="font-semibold text-maroon-900 hover:underline">
-              {siteConfig.email_program_director}
-            </a>!
-          </p>
-        </div>
-      )}
+      <CollegiateDestinationsWall
+        wallId="recruiting-collegiate-wall"
+        contactEmail={siteConfig.email_program_director}
+      />
     </div>
   </section>
 
