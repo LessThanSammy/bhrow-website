@@ -161,6 +161,21 @@
       "notes": ""
     },
     {
+      "name": "Embry-Riddle Aeronautical University",
+      "slug": "embry-riddle",
+      "division": "DIII",
+      "division_label": "NCAA DII / SSC",
+      "years": [
+        "2025"
+      ],
+      "years_display": "'25",
+      "alumni_count": 1,
+      "crew_url": "https://erauathletics.com/sports/mens-rowing",
+      "color_primary": "#00539B",
+      "color_secondary": "#FFC72C",
+      "notes": ""
+    },
+    {
       "name": "Endicott College",
       "slug": "endicott-college",
       "division": "Club",
@@ -225,13 +240,31 @@
       "slug": "high-point-university",
       "division": "DI",
       "division_label": "NCAA DI",
-      "years": [],
-      "years_display": "",
-      "alumni_count": 0,
+      "years": [
+        "2026"
+      ],
+      "years_display": "'26",
+      "alumni_count": 1,
       "crew_url": "https://highpointpanthers.com/sports/womens-rowing",
       "color_primary": "#330072",
       "color_secondary": "#FFFFFF",
-      "notes": "Added from BHRA Promo slide 11 (verify grad year)"
+      "notes": ""
+    },
+    {
+      "name": "Hobart College",
+      "slug": "hobart-college",
+      "division": "DIII",
+      "division_label": "NCAA DIII / Liberty League",
+      "years": [
+        "2024",
+        "2025"
+      ],
+      "years_display": "'24, '25",
+      "alumni_count": 2,
+      "crew_url": "https://hwsathletics.com/sports/mens-crew",
+      "color_primary": "#502D7F",
+      "color_secondary": "#F47920",
+      "notes": "Hobart and William Smith Colleges (Men's Rowing)"
     },
     {
       "name": "Ithaca College",
@@ -281,6 +314,21 @@
       "notes": ""
     },
     {
+      "name": "Loyola University Maryland",
+      "slug": "loyola-university-maryland",
+      "division": "DI",
+      "division_label": "NCAA DI / Patriot League",
+      "years": [
+        "2025"
+      ],
+      "years_display": "'25",
+      "alumni_count": 1,
+      "crew_url": "https://loyolagreyhounds.com/sports/rowing",
+      "color_primary": "#00694E",
+      "color_secondary": "#9EA2A2",
+      "notes": ""
+    },
+    {
       "name": "Marietta College",
       "slug": "marietta-college",
       "division": "DIII",
@@ -305,10 +353,11 @@
         "2000",
         "2008",
         "2011",
-        "2016"
+        "2016",
+        "2024"
       ],
-      "years_display": "'98, '00, '08, '11, '16",
-      "alumni_count": 5,
+      "years_display": "'98, '00, '08, '11, '16, '24",
+      "alumni_count": 6,
       "crew_url": "https://goredfoxes.com/sports/womens-rowing",
       "color_primary": "#C8102E",
       "color_secondary": "#FFFFFF",
@@ -521,6 +570,21 @@
       "notes": ""
     },
     {
+      "name": "Sacred Heart University",
+      "slug": "sacred-heart-university",
+      "division": "DI",
+      "division_label": "NCAA DI / MAAC",
+      "years": [
+        "2025"
+      ],
+      "years_display": "'25",
+      "alumni_count": 1,
+      "crew_url": "https://sacredheartpioneers.com/sports/womens-rowing",
+      "color_primary": "#CE1141",
+      "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
       "name": "St. John Fisher University",
       "slug": "st-john-fisher-university",
       "division": "DIII",
@@ -605,10 +669,10 @@
       "notes": ""
     },
     {
-      "name": "University at Albany",
-      "slug": "university-at-albany",
-      "division": "DI",
-      "division_label": "NCAA DI / Club",
+      "name": "University at Albany (Club)",
+      "slug": "university-at-albany-club",
+      "division": "Club",
+      "division_label": "Collegiate Club",
       "years": [
         "1999",
         "2002",
@@ -616,10 +680,25 @@
       ],
       "years_display": "'99, '02, '04",
       "alumni_count": 3,
+      "crew_url": "https://www.albany.edu/recreation-wellness/club-sports",
+      "color_primary": "#46166B",
+      "color_secondary": "#FFFFFF",
+      "notes": "Historical UAlbany Crew Club"
+    },
+    {
+      "name": "University at Albany (NCAA DI)",
+      "slug": "university-at-albany-d1",
+      "division": "DI",
+      "division_label": "NCAA DI",
+      "years": [
+        "2026"
+      ],
+      "years_display": "'26",
+      "alumni_count": 1,
       "crew_url": "https://ualbanysports.com/sports/womens-rowing",
       "color_primary": "#46166B",
       "color_secondary": "#EEB211",
-      "notes": ""
+      "notes": "New NCAA DI Women's Rowing program"
     },
     {
       "name": "University at Buffalo",
@@ -692,13 +771,29 @@
       "division": "Club",
       "division_label": "Collegiate Club",
       "years": [
-        "2001"
+        "2001",
+        "2025"
       ],
-      "years_display": "'01",
-      "alumni_count": 1,
+      "years_display": "'01, '25",
+      "alumni_count": 2,
       "crew_url": "https://campusrec.unh.edu/programs/sport-clubs/rowing-men",
       "color_primary": "#041E42",
       "color_secondary": "#FFFFFF",
+      "notes": ""
+    },
+    {
+      "name": "University of Rhode Island",
+      "slug": "university-of-rhode-island",
+      "division": "DI",
+      "division_label": "NCAA DI / A-10",
+      "years": [
+        "2025"
+      ],
+      "years_display": "'25",
+      "alumni_count": 1,
+      "crew_url": "https://gorhody.com/sports/womens-rowing",
+      "color_primary": "#68ABE8",
+      "color_secondary": "#002147",
       "notes": ""
     },
     {

@@ -6,6 +6,14 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
+## [0.3.1] — 2026-12-04 *(Beta — 2024–2026 Recent Collegiate Alumni Update)*
+
+### Added
+- **6 New / Updated Collegiate Wall Programs (55 total):** Added **Sacred Heart University** (`'25`), **Embry-Riddle Aeronautical University** (`'25`), **Loyola University Maryland** (`'25`), **Hobart College** (`'24, '25`), and **University of Rhode Island** (`'25`), and separated **University at Albany (NCAA DI)** (`'26`) from the historical **University at Albany (Club)** (`'99, '02, '04`) program.
+- **Updated Alumni Years:** Added Class of 2024–2026 graduation years for **High Point University** (`'26`), **Marist University** (`'24`), and **University of New Hampshire** (`'25`), updating the stats strip to `110+ Collegiate Alumni` and `NCAA DII / DIII`.
+
+---
+
 ## [0.3.0] — 2026-12-04 *(Beta — Boathouse Specs, Promo Photos & Collegiate Oar-Blade Wall)*
 
 ### Added
