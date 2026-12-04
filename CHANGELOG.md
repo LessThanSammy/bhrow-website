@@ -6,6 +6,13 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
+## [0.3.2] — 2026-12-04 *(Beta — Authentic Concept2 Big Blade / Hatchet Crew Oars)*
+
+### Changed
+- **Collegiate Destinations Wall Oar Silhouette (`CollegiateDestinationsWall.astro`):** Replaced the symmetrical paddle placeholder SVG with an authentic asymmetrical **Concept2 Big Blade / Hatchet** silhouette (`25×52 cm` proportions with carbon loom, flared throat, deep asymmetrical spoon, and angled cleaver tip) across all 55 programs.
+
+---
+
 ## [0.3.1] — 2026-12-04 *(Beta — 2024–2026 Recent Collegiate Alumni Update)*
 
 ### Added
