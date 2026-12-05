@@ -217,9 +217,15 @@ function normalizePhotoSlug(filename) {
     .replace(/^-+|-+$/g, '');
 }
 
-async function syncPhotoFolder(token, folderId, outSubdir, capKey) {
+async function syncPhotoFolder(token, folderId, outSubdir, capKey, { shuffle = false } = {}) {
   const { max, maxWidth } = PHOTO_CAPS[capKey] || PHOTO_CAPS.default;
   const files = await driveListChildren(token, folderId);
+  if (shuffle && files.length > 1) {
+    for (let i = files.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [files[i], files[j]] = [files[j], files[i]];
+    }
+  }
   const destDir = path.join(SYNCED_IMG_DIR, outSubdir);
   fs.mkdirSync(destDir, { recursive: true });
 
@@ -291,7 +297,7 @@ async function syncDriveAssets(token, rootFolderId) {
     const byName = Object.fromEntries(subFolders.map((f) => [f.name.toLowerCase(), f]));
 
     if (byName.hero) {
-      manifest.hero = await syncPhotoFolder(token, byName.hero.id, 'hero', 'hero');
+      manifest.hero = await syncPhotoFolder(token, byName.hero.id, 'hero', 'hero', { shuffle: true });
     }
     if (byName.highlights) {
       manifest.highlights = await syncPhotoFolder(token, byName.highlights.id, 'highlights', 'highlights');

@@ -47,16 +47,16 @@
 ### A. Publish Automation & Infrastructure (~15 min — One-Time Setup)
 - [x] **Create Cloudflare Deploy Hook:** Cloudflare Dashboard → Workers & Pages → `bhrow-website` → **Settings → Builds → Deploy hooks** → `BHROW CMS Publish` on branch `main`.
 - [x] **Install `"BHROW Website → Publish Site Now"` Button in Original 4 Sheets:** Open each Sheet in `BHROW Website/cms/` → **Extensions → Apps Script** → paste `scripts/apps-script/publish-site-now.gs`, paste your Deploy Hook URL on line 9, Save, and authorize once.
-- [ ] **Install `"BHROW Website → Publish Site Now"` Button in 5th Sheet (`BHROW_Collegiate_Alumni`):** Confirm the same Apps Script menu is installed on Workbook 5.
+- [x] **Install `"BHROW Website → Publish Site Now"` Button in 5th Sheet (`BHROW_Collegiate_Alumni`):** Installed Apps Script menu on Workbook 5.
 - [x] **Enable Weekly Automatic Publish:** Added `CLOUDFLARE_DEPLOY_HOOK_URL` secret on GitHub (`LessThanSammy/bhrow-website`) and verified `.github/workflows/weekly-publish.yml` via live test run.
 - [ ] *(Optional)* **Connect Native Contact Form Relay:** Deploy `scripts/apps-script/contact-form.gs` as a Google Apps Script Web App (`info@bhrow.com`) and paste the URL into `BHROW_Site_and_News → Site_Config → contact_apps_script_url`. *(Until then, `/contact` cleanly discloses direct-email mode and opens a pre-filled email.)*
-- [ ] **Tidy Drive Share List:** Remove the old typo `hrow-website-reader@stellar-depth-516323-r3.iam.gserviceaccount.com` and unused `bhrow-website-reader@bhrow.com` entries from the `BHROW Website` root folder.
+- [x] **Tidy Drive Share List:** Removed the old typo `hrow-website-reader@stellar-depth-516323-r3.iam.gserviceaccount.com` and unused `bhrow-website-reader@bhrow.com` entries from the `BHROW Website` root folder.
 
 ### B. Club Content & Media Population (Milestone 5 — Edit in Google Sheets & Drive)
 - [ ] **CrewLAB Links:** Paste live season-specific CrewLAB registration URLs into `BHROW_Programs_and_Coaches → Programs` and club login URL into `BHROW_Site_and_News → Site_Config`.
 - [ ] **Spring BH-BL School Registration Link:** Confirm FamilyID/ArbiterSports URL for Step 1 of `/programs/spring`.
 - [ ] **Treasurer Venmo & Tax Receipt Review:** Confirm whether BHRA has an official Venmo Charity Profile, confirm 501(c)(3) receipt wording on `/support`, and replace `@BHRA-Rowing-TBD` in `Site_Config` with the live handle (auto-reveals the Venmo box on `/support`).
-- [ ] **Uniform & Merch Stores:** Replace `#uniform-store-tbd` and `#merch-store-tbd` in `Site_Config` and `Resources`.
+- [ ] **Uniform Store:** Replace `#uniform-store-tbd` in `Site_Config` and `Resources` *(Merch Store is already live on PrintYourCause)*.
 - [ ] **Public Google Calendar:** Get the public read-only BHRA website calendar embed URL from the Club President and paste into `Site_Config → google_calendar_embed_url`.
 - [ ] **Instagram Feed (Optional):** Connect `@ROWBHRA` on Behold.so and paste `behold_feed_id` into `Site_Config` (or keep the auto-shuffling `photos/highlights/` 2×2 grid!).
 - [ ] **2026–27 Coaches & Board:** Verify roster/bios in `BHROW_Programs_and_Coaches → Coaches_Board` and drop coach headshots into `photos/coaches/`.
