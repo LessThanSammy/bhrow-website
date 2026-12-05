@@ -525,7 +525,12 @@ async function main() {
 
   if (collegiateSheetId) {
     const schoolRows = await fetchSheetTab(token, collegiateSheetId, 'Schools', ['name', 'slug', 'division']);
-    const alumniRows = await fetchSheetTab(token, collegiateSheetId, 'Alumni', ['name', 'grad_year', 'school']);
+    let alumniRows = [];
+    try {
+      alumniRows = await fetchSheetTab(token, collegiateSheetId, 'Athlete', ['name', 'grad_year', 'school']);
+    } catch {
+      alumniRows = await fetchSheetTab(token, collegiateSheetId, 'Alumni', ['name', 'grad_year', 'school']);
+    }
 
     const canonicalSchool = (raw) => {
       const s = String(raw || '').trim();
