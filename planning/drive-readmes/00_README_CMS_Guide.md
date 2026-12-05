@@ -1,17 +1,18 @@
 # BHROW Website — Google Sheets CMS Guide
 
-Welcome! The **Burnt Hills Rowing Association (`bhrow.com`)** website is powered directly by the **4 Google Sheets** in this `cms/` folder. You never need to touch code or log into a website builder — just edit cells here and publish.
+Welcome! The **Burnt Hills Rowing Association (`bhrow.com`)** website is powered directly by the **5 Google Sheets** in this `cms/` folder. You never need to touch code or log into a website builder — just edit cells here and publish.
 
 ---
 
-## The 4 Workbooks (and Who Edits Each)
+## The 5 Workbooks (and Who Edits Each)
 
 | Workbook | Typical Editors | What It Controls on `bhrow.com` |
 | :--- | :--- | :--- |
 | **`BHROW_Site_and_News`** | Communications / President / Webmaster | Global site settings, top announcement banner, CrewLAB/Store/Venmo links, Homepage News, FAQs, and Forms/River Links |
-| **`BHROW_Programs_and_Coaches`** | Head Coach / Registrar / Board | All 6 Program pages (Learn-to-Row, Spring, Fall, Winter, Summer, Masters), pricing tiers, Coaches & Board directory, and opt-in Recruiting/Alumni bios |
+| **`BHROW_Programs_and_Coaches`** | Head Coach / Registrar / Board | All 6 Program pages (Learn-to-Row, Spring, Fall, Winter, Summer, Masters), pricing tiers, Coaches & Board directory, and Athletes & Alumni bios |
 | **`BHROW_Regattas_and_Results`** | Coaches / Regatta Director | Upcoming & Completed Regatta schedule, live results & Google Photos links, Mohawk Fall Classic hub, and Championship Medalists |
 | **`BHROW_Sponsors_and_Support`** | Fundraising / Treasurer | Club Sponsors & Partners, Fundraising Events (Marathon Row, Mohawk Fall Classic, Scholarship), and support links |
+| **`BHROW_Collegiate_Alumni`** | Coaches / Alumni / Webmaster | Interactive Collegiate Destinations Oar-Blade Wall (`Schools` tab) and Athletes & Alumni directory (`Athlete` tab) on `/rowers/recruiting` & `/about/alumni` |
 
 ---
 
@@ -56,8 +57,12 @@ Welcome! The **Burnt Hills Rowing Association (`bhrow.com`)** website is powered
 * **`Medalists`**: Championship podium rows displayed on `/about/alumni`. *(If all rows have `active = FALSE`, the Medalists section hides automatically on `/about/alumni` so no empty placeholder table is shown.)*
 
 ### 4. `BHROW_Sponsors_and_Support`
-* **`Sponsors`**: Club partners & local business sponsors displayed on `/`, `/support`, and `/regatta`. Drop a matching logo file in `photos/sponsors/` (e.g., `crewlab.png`, which also powers the **"Sponsored by CrewLAB"** 3-year sponsor badge on `/regatta`) and it renders automatically.
+* **`Sponsors`**: Club partners & local business sponsors displayed on `/`, `/support`, and `/regatta`. Drop a matching logo file in `photos/sponsors/` (e.g., `crewlab.png`, which also powers the **"Sponsored by CrewLAB"** badge on `/regatta`) and it renders automatically.
 * **`Fundraising_Events`**: Annual initiatives (Mohawk Fall Classic, Marathon Row, Judson Lee Rudgers Scholarship) displayed on `/support`.
+
+### 5. `BHROW_Collegiate_Alumni`
+* **`Schools`**: Powers the interactive Collegiate Destinations Oar-Blade Wall on `/rowers/recruiting` and `/about/alumni` (school name, slug, division, official crew URL, and primary/secondary blade colors). Each school's alumni class years and counts are computed automatically from the `Athlete` tab during every build.
+* **`Athlete`**: Powers the Athletes & Alumni directory across class years (`name`, `grad_year`, `school`, `division`, `crew_url`, `group`, `notes`, `active`). Set `active` = `FALSE` to hide a row without deleting it.
 
 ---
 
@@ -74,4 +79,4 @@ Welcome! The **Burnt Hills Rowing Association (`bhrow.com`)** website is powered
 ## How to Publish Your Changes
 
 * **Automatic Weekly Publish:** Every **Sunday night**, the site automatically rebuilds from these Sheets and Drive folders.
-* **Publish Immediately:** Once the "Publish Site Now" Apps Script is attached, open any of the 4 Sheets and click **`BHROW Website → Publish Site Now`** in the top menu bar. Your edits will go live in ~90 seconds.
+* **Publish Immediately:** Once the "Publish Site Now" Apps Script is attached, open any of the 5 Sheets and click **`BHROW Website → Publish Site Now`** in the top menu bar. Your edits will go live in ~90 seconds.

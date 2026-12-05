@@ -1,6 +1,7 @@
 # BHROW Website — Project Handoff & Remaining Steps
 
-**Last Updated:** 2026-11-29  
+**Last Updated:** 2026-12-05  
+**Version:** `v0.4.3-beta`  
 **Repo:** `LessThanSammy/bhrow-website` (branch `main`)  
 **Live Preview:** `https://bhrow-website.lessthansammy.workers.dev/`  
 **Target Launch:** Prior to **Spring Registration** (pre-March preseason)  
@@ -15,13 +16,14 @@
 * **Build Command:** `npm run build` (`node scripts/sync-cms.mjs && astro build`) — verified ~80s end-to-end with automatic Sharp WebP conversion, retry/backoff on Google API 5xx, and build-abort safety guard (keeps last good site live on any major Sheet error).
 * **Service Account (Read-Only):** `bhrow-website-reader@stellar-depth-516323-r3.iam.gserviceaccount.com`
 * **Club Google Drive Root (`webmaster@bhrow.com` → `BHROW Website`):** `1_WJdeO-3aAWmgR3ZWaaz5l06aLOj2hIU`
-  * `cms/` (`1rBBTFdo9uQmFCgUrZinz8K6fie_WBCS4`) — includes `00_README_CMS_Guide` Google Doc + 4 native Sheets:
+  * `cms/` (`1rBBTFdo9uQmFCgUrZinz8K6fie_WBCS4`) — includes `00_README_CMS_Guide` Google Doc + 5 native Sheets:
     * `SHEET_ID_SITE_AND_NEWS` = `11wL3idLbYY4-XLUpSVvaE5mcb4GeVTl0lD8JjyhLdYc` (`BHROW_Site_and_News`)
     * `SHEET_ID_PROGRAMS_AND_COACHES` = `1nhRwcMGF2GuEB4sf6Bt6BqvOLZOCsFy9eRTJdRTq2Gg` (`BHROW_Programs_and_Coaches`)
     * `SHEET_ID_REGATTAS_AND_RESULTS` = `1JIIHQ9eHGAHSrl-s7x5bFETArRKkEFbW_jYDBrfompo` (`BHROW_Regattas_and_Results`)
     * `SHEET_ID_SPONSORS_AND_SUPPORT` = `1TtnWBmA6XxkoI9plkz4I6y74Vjx81FLME_VbEhkUFOc` (`BHROW_Sponsors_and_Support`)
-  * `photos/` (`1y2sQBnlnskFpZs7-VkiK5kCj_hAjgous`) — includes `00_README_Photos_Guide` Google Doc + `hero/`, `highlights/`, `boathouse/`, `coaches/`, `sponsors/`, `regattas/`, `athletes/`, `brand/`
-  * `documents/` (`1B5ZQodacnzvXih1_RYaK0z0afEBS6_9m`) — includes `00_README_Documents_Guide` Google Doc + `bhra-handbook.pdf`, `medical-treatment-of-minors.pdf`
+    * `SHEET_ID_COLLEGIATE_ALUMNI` = `1GpPGrrLHACre7TjAHwr5yumw_Tx2PE5_X2dbZnZ6jVQ` (`BHROW_Collegiate_Alumni` — `Schools` + `Athlete` tabs; also auto-discovered by name inside `cms/` if unset)
+  * `photos/` (`1y2sQBnlnskFpZs7-VkiK5kCj_hAjgous`) — includes `00_README_Photos_Guide` Google Doc + `hero/`, `highlights/`, `boathouse/`, `coaches/`, `sponsors/`, `colleges/`, `regattas/`, `athletes/`, `brand/`
+  * `documents/` (`1B5ZQodacnzvXih1_RYaK0z0afEBS6_9m`) — includes `00_README_Documents_Guide` Google Doc + `bhra-handbook.pdf` *(paper `medical-treatment-of-minors.pdf` retired — waivers e-signed in CrewLAB)*
 
 ### Quality & Craft Status
 * **Impeccable Critique & Technical Audit:** Upgraded from `17/36` Design & `11/20` Technical → **`34/36 (94.4%)` Design** & **`19.5/20 (97.5%)` Technical** (`0` live desktop / `0` live mobile / `0` `src/` detector findings).
@@ -33,8 +35,9 @@
 
 - [x] **Milestone 1:** Harvested Wix & legacy `bhrow.com` content/media, locked in official BHRA Spartan crests (`bhra-crest.webp`, `bhra-full-crest.webp`, `favicon.png`), provisioned `webmaster@bhrow.com` Drive CMS + 4 populated Sheets + PDFs.
 - [x] **Milestone 2:** Scaffolded Astro + Tailwind CSS v4 + Sharp, Latin-only fonts, responsive accessible Header/Mobile Drawer, Announcement Ribbon, Footer, `404.astro`, and 28 legacy 301 redirects (`public/_redirects`).
-- [x] **Milestone 3:** Built all **20 static pages** (`/`, `/404`, `/programs` + 6 season pages, `/regatta`, `/rowers` + `/schedule`, `/faqs`, `/recruiting`, `/about` + `/coaches`, `/history`, `/alumni`, `/support`, `/contact`).
-- [x] **Milestone 4 (Core Sync):** Built & verified live Google Sheets + Drive sync (`scripts/sync-cms.mjs`) on Cloudflare Workers; wired **all 7 Drive photo folders** (`hero`, `highlights` with per-load random 4-photo shuffle, `boathouse`, `coaches`, `sponsors`, `regattas/<slug>`, `athletes`) as 100% drag-and-drop; uploaded first pro DSLR photos (`hero/` & `highlights/`) and verified live WebP conversion.
+- [x] **Milestone 3:** Built all **22 static pages** (`/`, `/404`, `/programs` + 6 season pages, `/regatta`, `/conditions`, `/rowers` + `/schedule`, `/faqs`, `/recruiting`, `/about` + `/coaches`, `/history`, `/alumni`, `/support`, `/contact`, plus unlisted `/banquet` showcase).
+- [x] **Milestone 4 (Core Sync):** Built & verified live Google Sheets + Drive sync (`scripts/sync-cms.mjs`) on Cloudflare Workers across all **5 Workbooks** and **8 Drive photo folders** (`hero`, `highlights` with per-load random 4-photo shuffle, `boathouse`, `coaches`, `sponsors`, `colleges`, `regattas/<slug>`, `athletes`).
+- [x] **Beta Iterations (`v0.2.0`–`v0.4.3`):** Completed Head Coach walkthrough updates (Youth + Masters positioning, 5-state date-driven program badges, CrewLAB deep-link gating, 4 Club Committees, retired paper Medical PDF), live `/conditions` river & wind dashboard (USGS Freemans Bridge `01354500`, Open-Meteo, NWS Albany), interactive Collegiate Destinations Oar-Blade Wall (55 programs, Concept2 Big Blade SVG, 111+ alumni across 26 class years synced from `BHROW_Collegiate_Alumni`), 100% authentic BHROW photography (zero canned/stock images), CrewLAB sponsor copy cleanup, and unlisted `/banquet` showcase page with feedback QR code.
 - [x] **Volunteer Documentation:** Created & uploaded `00_README_CMS_Guide`, `00_README_Photos_Guide`, and `00_README_Documents_Guide` as Google Docs inside the 3 Drive folders (backed up in `planning/drive-readmes/`).
 
 ---
@@ -43,7 +46,8 @@
 
 ### A. Publish Automation & Infrastructure (~15 min — One-Time Setup)
 - [x] **Create Cloudflare Deploy Hook:** Cloudflare Dashboard → Workers & Pages → `bhrow-website` → **Settings → Builds → Deploy hooks** → `BHROW CMS Publish` on branch `main`.
-- [x] **Install `"BHROW Website → Publish Site Now"` Button in all 4 Sheets:** Open each Sheet in `BHROW Website/cms/` → **Extensions → Apps Script** → paste `scripts/apps-script/publish-site-now.gs`, paste your Deploy Hook URL on line 9, Save, and authorize once.
+- [x] **Install `"BHROW Website → Publish Site Now"` Button in Original 4 Sheets:** Open each Sheet in `BHROW Website/cms/` → **Extensions → Apps Script** → paste `scripts/apps-script/publish-site-now.gs`, paste your Deploy Hook URL on line 9, Save, and authorize once.
+- [ ] **Install `"BHROW Website → Publish Site Now"` Button in 5th Sheet (`BHROW_Collegiate_Alumni`):** Confirm the same Apps Script menu is installed on Workbook 5.
 - [x] **Enable Weekly Automatic Publish:** Added `CLOUDFLARE_DEPLOY_HOOK_URL` secret on GitHub (`LessThanSammy/bhrow-website`) and verified `.github/workflows/weekly-publish.yml` via live test run.
 - [ ] *(Optional)* **Connect Native Contact Form Relay:** Deploy `scripts/apps-script/contact-form.gs` as a Google Apps Script Web App (`info@bhrow.com`) and paste the URL into `BHROW_Site_and_News → Site_Config → contact_apps_script_url`. *(Until then, `/contact` cleanly discloses direct-email mode and opens a pre-filled email.)*
 - [ ] **Tidy Drive Share List:** Remove the old typo `hrow-website-reader@stellar-depth-516323-r3.iam.gserviceaccount.com` and unused `bhrow-website-reader@bhrow.com` entries from the `BHROW Website` root folder.
@@ -59,10 +63,9 @@
 - [ ] **Sponsors & Logos:** Add active local sponsors to `BHROW_Sponsors_and_Support → Sponsors` and drop logos into `photos/sponsors/`.
 - [ ] **Mohawk Fall Classic Assets:** Drop course map & site map PDFs into `documents/` (e.g., `mfc-course-map.pdf`), update `BHROW_Regattas_and_Results → Mohawk_Fall_Classic` with live Regatta Central, Rowtown, and volunteer signup URLs.
 - [ ] **Additional Pro Photos:**
-  - Delete old starter `highlight-sunrise-eights.jpg` from `photos/highlights/`.
   - Drop 2–4 Alplaus Boathouse / dock / indoor gym photos into `photos/boathouse/`.
   - Upload full regatta archives to **Google Photos** and paste album URLs into `Regattas`, plus drop top 6–12 highlight shots into `photos/regattas/<slug>/`.
-  - Add opt-in Junior/Senior/Alumni photos to `photos/athletes/` as bios are confirmed (`opt_in_confirmed = TRUE`).
+  - Add Junior/Senior/Alumni photos to `photos/athletes/` as bios are confirmed *(confirm launch policy for `opt_in_confirmed` gating before `v1.0.0`)*.
 
 ### C. Board QA & `bhrow.com` Domain Cutover (Milestone 6 — Pre-Spring Registration)
 - [ ] **Board & Coach Preview QA:** Share `https://bhrow-website.lessthansammy.workers.dev/` with Board/Coaches; test on iPhone & Android.
