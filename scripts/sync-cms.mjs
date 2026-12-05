@@ -505,6 +505,125 @@ async function main() {
     sheetsSynced.push('sponsors-and-support');
   }
 
+  // Workbook 5: Collegiate Alumni (env var OR auto-discovered inside DRIVE_ROOT_FOLDER_ID/cms/)
+  let collegiateSheetId = process.env.SHEET_ID_COLLEGIATE_ALUMNI || '';
+  if (!collegiateSheetId && process.env.DRIVE_ROOT_FOLDER_ID) {
+    try {
+      const rootChildren = await driveListChildren(token, process.env.DRIVE_ROOT_FOLDER_ID);
+      const cmsFolder = rootChildren.find((f) => f.name === 'cms');
+      if (cmsFolder) {
+        const cmsFiles = await driveListChildren(token, cmsFolder.id);
+        const match = cmsFiles.find(
+          (f) => f.name === 'BHROW_Collegiate_Alumni' && f.mimeType === 'application/vnd.google-apps.spreadsheet'
+        );
+        if (match) collegiateSheetId = match.id;
+      }
+    } catch (err) {
+      console.warn('[sync-cms] Could not auto-discover BHROW_Collegiate_Alumni:', err.message);
+    }
+  }
+
+  if (collegiateSheetId) {
+    const schoolRows = await fetchSheetTab(token, collegiateSheetId, 'Schools', ['name', 'slug', 'division']);
+    const alumniRows = await fetchSheetTab(token, collegiateSheetId, 'Alumni', ['name', 'grad_year', 'school']);
+
+    const canonicalSchool = (raw) => {
+      const s = String(raw || '').trim();
+      if (s.startsWith('Northeastern University')) return 'Northeastern University';
+      if (s.startsWith('University at Buffalo')) return 'University at Buffalo';
+      return s;
+    };
+
+    const activeAlumniRows = alumniRows.filter((r) => parseBool(r.active, true) && r.name && r.school);
+    const yearsBySchool = new Map();
+    const countBySchool = new Map();
+    const groupedAlumni = new Map();
+
+    for (const r of activeAlumniRows) {
+      const name = String(r.name).trim();
+      const gradYear = String(r.grad_year || '').trim();
+      const rawSchool = String(r.school).trim();
+      const canon = canonicalSchool(rawSchool);
+      const division = String(r.division || '').trim();
+      const crewUrl = String(r.crew_url || '').trim();
+      const notes = String(r.notes || '').trim();
+      const yrNum = Number.parseInt(gradYear, 10) || 0;
+      const group = String(r.group || '').trim() || (rawSchool === 'US National Team' ? 'Olympian' : yrNum >= 2023 ? 'Collegiate' : 'Alumni');
+
+      if (gradYear) {
+        const set = yearsBySchool.get(canon) || new Set();
+        set.add(gradYear);
+        yearsBySchool.set(canon, set);
+      }
+      countBySchool.set(canon, (countBySchool.get(canon) || 0) + 1);
+
+      const key = `${name.toLowerCase()}|${gradYear}`;
+      if (!groupedAlumni.has(key)) {
+        groupedAlumni.set(key, {
+          name,
+          grad_year: gradYear,
+          schools: [rawSchool],
+          division,
+          crew_url: crewUrl,
+          group,
+          notes,
+        });
+      } else {
+        const ex = groupedAlumni.get(key);
+        if (!ex.schools.includes(rawSchool)) ex.schools.push(rawSchool);
+        if (rawSchool === 'US National Team') ex.group = 'Olympian';
+        if (!ex.crew_url && crewUrl) ex.crew_url = crewUrl;
+        if (!ex.notes && notes) ex.notes = notes;
+      }
+    }
+
+    const activeSchools = schoolRows
+      .filter((r) => parseBool(r.active, true) && r.name)
+      .map((r) => {
+        const name = String(r.name).trim();
+        const yrs = Array.from(yearsBySchool.get(name) || []).sort();
+        return {
+          name,
+          slug: String(r.slug || '').trim() || slugify(name),
+          division: String(r.division || 'Club').trim(),
+          division_label: String(r.division_label || r.division || 'Collegiate Club').trim(),
+          years: yrs,
+          years_display: yrs.map((y) => `'${y.slice(-2)}`).join(', '),
+          alumni_count: countBySchool.get(name) || 0,
+          crew_url: String(r.crew_url || '').trim(),
+          color_primary: String(r.color_primary || '#551825').trim(),
+          color_secondary: String(r.color_secondary || '#FFFFFF').trim(),
+          notes: String(r.notes || '').trim(),
+        };
+      });
+
+    const alumniList = Array.from(groupedAlumni.values())
+      .map((a) => ({
+        name: a.name,
+        grad_year: a.grad_year,
+        college_team: a.schools.join(' · '),
+        division: a.division,
+        crew_url: a.crew_url,
+        group: a.group,
+        notes: a.notes,
+      }))
+      .sort((a, b) => {
+        const ya = Number.parseInt(a.grad_year, 10) || 0;
+        const yb = Number.parseInt(b.grad_year, 10) || 0;
+        if (yb !== ya) return yb - ya;
+        return a.name.localeCompare(b.name);
+      });
+
+    fs.writeFileSync(
+      path.join(LIVE_DATA_DIR, 'collegiate-destinations.json'),
+      JSON.stringify({ schools: activeSchools, alumni: alumniList }, null, 2)
+    );
+    console.log(
+      `[sync-cms] Synced Workbook 5: collegiate-destinations.json (${activeSchools.length} schools, ${alumniList.length} alumni)`
+    );
+    sheetsSynced.push('collegiate-destinations');
+  }
+
   // Drive Assets (PDFs + Photos)
   let mediaCounts = null;
   if (process.env.DRIVE_ROOT_FOLDER_ID) {

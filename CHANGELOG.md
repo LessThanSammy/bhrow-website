@@ -6,6 +6,14 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
+## [0.4.3] — 2026-12-05 *(Beta — Collegiate Alumni & Schools Managed via Google Sheets CMS)*
+
+### Added
+- **Workbook 5 (`BHROW_Collegiate_Alumni`) in Drive `cms/`:** Created a native Google Sheet with `Schools` (55 programs) and `Alumni` (114 rows) tabs inside `BHROW Website/cms/`.
+- **Automatic Live CMS Sync (`scripts/sync-cms.mjs`):** Auto-discovers `BHROW_Collegiate_Alumni` inside `cms/` during every build, automatically recomputes each school's alumni class years and counts from the `Alumni` tab, and publishes updates directly to `/rowers/recruiting` and `/about/alumni`.
+
+---
+
 ## [0.4.2] — 2026-12-04 *(Beta — CrewLAB Sponsor Copy Cleanup)*
 
 ### Changed
