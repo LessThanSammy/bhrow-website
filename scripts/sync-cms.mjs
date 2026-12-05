@@ -526,10 +526,13 @@ async function main() {
   if (collegiateSheetId) {
     const schoolRows = await fetchSheetTab(token, collegiateSheetId, 'Schools', ['name', 'slug', 'division']);
     let alumniRows = [];
-    try {
-      alumniRows = await fetchSheetTab(token, collegiateSheetId, 'Athlete', ['name', 'grad_year', 'school']);
-    } catch {
-      alumniRows = await fetchSheetTab(token, collegiateSheetId, 'Alumni', ['name', 'grad_year', 'school']);
+    for (const tabName of ['Athletes', 'Athlete', 'Alumni']) {
+      try {
+        alumniRows = await fetchSheetTab(token, collegiateSheetId, tabName, ['name', 'grad_year', 'school']);
+        break;
+      } catch (err) {
+        if (tabName === 'Alumni') throw err;
+      }
     }
 
     const canonicalSchool = (raw) => {
