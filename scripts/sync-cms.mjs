@@ -34,6 +34,7 @@ const PHOTO_CAPS = {
   coaches: { max: 20, maxWidth: 600 },
   sponsors: { max: 20, maxWidth: 600 },
   colleges: { max: 40, maxWidth: 400 },
+  fleet: { max: 60, maxWidth: 1200 },
   default: { max: 20, maxWidth: 1400 },
 };
 
@@ -279,6 +280,7 @@ async function syncDriveAssets(token, rootFolderId) {
     colleges: {},
     regattas: {},
     athletes: {},
+    fleet: {},
   };
 
   if (docsFolder) {
@@ -335,12 +337,23 @@ async function syncDriveAssets(token, rootFolderId) {
         manifest.athletes[dir.name] = await syncPhotoFolder(token, dir.id, `athletes/${dir.name}`, 'athlete');
       }
     }
+    if (byName.fleet) {
+      const fleetItems = await driveListChildren(token, byName.fleet.id);
+      const directFleet = await syncKeyedPhotoFolder(token, byName.fleet.id, 'fleet', 'fleet');
+      for (const [slug, url] of Object.entries(directFleet)) {
+        manifest.fleet[slug] = [url];
+      }
+      for (const dir of fleetItems) {
+        if (dir.mimeType !== 'application/vnd.google-apps.folder') continue;
+        manifest.fleet[dir.name] = await syncPhotoFolder(token, dir.id, `fleet/${dir.name}`, 'fleet');
+      }
+    }
   }
 
   fs.mkdirSync(LIVE_DATA_DIR, { recursive: true });
   fs.writeFileSync(path.join(LIVE_DATA_DIR, 'media-manifest.json'), JSON.stringify(manifest, null, 2));
   console.log(
-    `[sync-cms] Media sync complete: hero=${manifest.hero.length}, highlights=${manifest.highlights.length}, boathouse=${manifest.boathouse.length}, coaches=${Object.keys(manifest.coaches).length}, sponsors=${Object.keys(manifest.sponsors).length}, colleges=${Object.keys(manifest.colleges).length}, regattas=${Object.keys(manifest.regattas).length}, athletes=${Object.keys(manifest.athletes).length}`
+    `[sync-cms] Media sync complete: hero=${manifest.hero.length}, highlights=${manifest.highlights.length}, boathouse=${manifest.boathouse.length}, coaches=${Object.keys(manifest.coaches).length}, sponsors=${Object.keys(manifest.sponsors).length}, colleges=${Object.keys(manifest.colleges).length}, regattas=${Object.keys(manifest.regattas).length}, athletes=${Object.keys(manifest.athletes).length}, fleet=${Object.keys(manifest.fleet).length}`
   );
   return {
     hero: manifest.hero.length,
@@ -351,6 +364,7 @@ async function syncDriveAssets(token, rootFolderId) {
     colleges: Object.keys(manifest.colleges).length,
     regattas: Object.keys(manifest.regattas).length,
     athletes: Object.keys(manifest.athletes).length,
+    fleet: Object.keys(manifest.fleet).length,
   };
 }
 

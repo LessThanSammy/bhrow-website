@@ -6,6 +6,15 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
+## [0.6.0] — 2026-12-19 *(Beta — Phase 2: Photo-Ready Named Fleet & Shell Review)*
+
+### Added
+- **Interactive `/about/fleet` Showcase (`src/pages/about/fleet.astro` & `src/data/fleet.json`):** Cataloged all 22 named/dedicated BHRA racing shells (from the 1990 Vespoli Challenger *Harry J Darling* through the 2023 *Dan & Donica Anderson* 30th Anniversary dedications) plus early Union College hand-me-downs (*Atalanta*, *Peter B. Schwab '93*, *Roger H. Hull*), with live boat-class filters (`Eights`, `Quads & Fours`, `Small Boats`), search, and boat dedication CTA.
+- **Google Drive `photos/fleet/` Sync (`scripts/sync-cms.mjs`, `src/lib/cms.ts`, `00_README_Photos_Guide.md`):** Created the `photos/fleet/` folder in Google Drive and wired build-time WebP optimization (supporting both single shell photos and multi-photo subfolders per boat) so volunteers can drop in shell photos without code changes.
+- **Site-Wide Navigation & Cross-Links:** Added **Our Named Fleet** to the `About` header dropdown, `/about` hub cards, `/about/history` Named Fleet CTA, `/support`, and the `/banquet` tour playlist.
+
+---
+
 ## [0.5.0] — 2026-12-19 *(Beta — Phase 1: 30th Anniversary Heritage, Boathouse Story & Live Sheet Fixes)*
 
 ### Added

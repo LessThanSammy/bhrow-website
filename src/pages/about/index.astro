@@ -33,6 +33,13 @@ const aboutHubCards = [
     cta: 'Read Our History',
   },
   {
+    title: 'Our Named Fleet & Shell Review',
+    description:
+      'Explore 22 dedicated racing shells in our Alplaus Boathouse and the founders, coaches, parents, and teammates they honor.',
+    href: '/about/fleet',
+    cta: 'Explore Our Fleet',
+  },
+  {
     title: 'Alumni & Medalists',
     description:
       'Celebrate BHRA’s U.S. National Team rower, collegiate alumni, and podium finishes across New York State and regional championships.',
@@ -279,7 +286,7 @@ const aboutHubCards = [
         </h2>
       </div>
 
-      <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {aboutHubCards.map((card) => (
           <a
             href={card.href}

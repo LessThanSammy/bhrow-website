@@ -1,0 +1,337 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import fleetData from '../../data/fleet.json';
+import { findSyncedGallery, getSiteAndNews, getSyncedMedia } from '../../lib/cms';
+
+const { siteConfig } = getSiteAndNews();
+const syncedMedia = getSyncedMedia();
+
+const shells = fleetData.shells;
+const eightsCount = shells.filter((s) => s.boat_class === 'Eights').length;
+const quadsFoursCount = shells.filter((s) => s.boat_class === 'Quads & Fours').length;
+const smallBoatsCount = shells.filter((s) => s.boat_class === 'Small Boats').length;
+
+const filterCategories = [
+  { key: 'All', label: 'All Named Shells', count: shells.length },
+  { key: 'Eights', label: 'Eights (8+)', count: eightsCount },
+  { key: 'Quads & Fours', label: 'Quads & Fours', count: quadsFoursCount },
+  { key: 'Small Boats', label: 'Small Boats (2x / 2- / 1x)', count: smallBoatsCount },
+];
+
+const foundingShells = [
+  { name: 'Atalanta', origin: 'Secondhand from Union College · Late 1990s' },
+  { name: "Peter B. Schwab '93", origin: 'Secondhand from Union College · Late 1990s' },
+  { name: 'Roger H. Hull', origin: 'Secondhand from Union College · Late 1990s' },
+];
+---
+
+<BaseLayout
+  title="Our Named Fleet & Shell Review"
+  description="Explore Burnt Hills Rowing Association's named racing shells — from the 1990 Vespoli Challenger Harry J Darling to our 30th Anniversary Dan & Donica Anderson dedications, The Spud '02, Flacke Attack, and Spirit of Henry C Turner."
+>
+  <!-- Page Header -->
+  <section class="bg-maroon-900 py-14 text-white sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <a href="/about" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-400 hover:underline">
+        <span aria-hidden="true">←</span> Back to About BHROW
+      </a>
+      <h1 class="mt-3 font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
+        Our Named Fleet &amp; Shell Review
+      </h1>
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg">
+        Inside our 3-bay, 12,000 sq ft Alplaus Boathouse sit 50+ racing shells — and many of them carry the names of founders, coaches, parents, teammates, and community champions. Every launch is a living tribute to the people who built Burnt Hills Rowing Association.
+      </p>
+
+      <dl class="mt-8 grid max-w-2xl grid-cols-3 gap-3">
+        <div class="rounded-xl border border-white/15 bg-maroon-950/60 p-4 text-center">
+          <dt class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Named Shells</dt>
+          <dd class="mt-1 font-display text-3xl font-extrabold text-white tabular-nums">{shells.length}</dd>
+        </div>
+        <div class="rounded-xl border border-white/15 bg-maroon-950/60 p-4 text-center">
+          <dt class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Total Fleet</dt>
+          <dd class="mt-1 font-display text-3xl font-extrabold text-white tabular-nums">50+</dd>
+        </div>
+        <div class="rounded-xl border border-white/15 bg-maroon-950/60 p-4 text-center">
+          <dt class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Years Racing</dt>
+          <dd class="mt-1 font-display text-3xl font-extrabold text-white tabular-nums">30+</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Filter & Search Controls -->
+  <section class="sticky top-[65px] z-30 border-b border-border bg-white/95 py-4 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter shells by boat class">
+        {filterCategories.map((cat, idx) => (
+          <button
+            type="button"
+            data-fleet-filter={cat.key}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'fleet-filter-btn cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors',
+              idx === 0
+                ? 'border-maroon-900 bg-maroon-900 text-white'
+                : 'border-border bg-surface text-ink-800 hover:border-maroon-900/40 hover:bg-maroon-50',
+            ]}
+          >
+            <span>{cat.label}</span>
+            <span class="ml-1.5 opacity-80 tabular-nums">({cat.count})</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="relative w-full sm:w-72">
+          <label for="fleet-search" class="sr-only">Search shells by name, honoree, maker, or story</label>
+          <input
+            id="fleet-search"
+            type="search"
+            placeholder="Search shell, honoree, or maker..."
+            class="w-full rounded-lg border border-border bg-surface px-3.5 py-2 text-xs text-ink-900 placeholder:text-ink-500 focus:border-maroon-900 focus:bg-white focus:outline-none"
+          />
+        </div>
+        <span id="fleet-visible-count" class="shrink-0 text-xs font-semibold text-ink-600 tabular-nums">
+          {shells.length} of {shells.length}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Named Shell Cards Grid -->
+  <section class="bg-surface py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div id="fleet-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {shells.map((shell) => {
+          const photos = findSyncedGallery(syncedMedia.fleet, shell.photo_slug, shell.name);
+          const searchHaystack = `${shell.name} ${shell.honoree} ${shell.boat_class} ${shell.boat_class_label} ${shell.manufacturer_model} ${shell.program} ${shell.year_dedicated} ${shell.story}`.toLowerCase();
+
+          return (
+            <article
+              data-fleet-card
+              data-boat-class={shell.boat_class}
+              data-fleet-search={searchHaystack}
+              class="flex flex-col overflow-hidden rounded-xl border border-border bg-white shadow-xs transition-all hover:border-maroon-900/35 hover:shadow-md"
+            >
+              {photos.length > 0 ? (
+                <div class="border-b border-border bg-maroon-950">
+                  <div class="aspect-[16/10] overflow-hidden">
+                    <img
+                      src={photos[0]}
+                      alt={`${shell.name} (${shell.boat_class_label}) — Burnt Hills Rowing Association`}
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                      class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                  </div>
+                  {photos.length > 1 && (
+                    <div class="grid grid-cols-4 gap-1 bg-maroon-950 p-1.5">
+                      {photos.slice(1, 5).map((extraSrc, idx) => (
+                        <div class="aspect-[16/10] overflow-hidden rounded">
+                          <img
+                            src={extraSrc}
+                            alt={`${shell.name} detail photo ${idx + 2}`}
+                            width="400"
+                            height="250"
+                            loading="lazy"
+                            class="h-full w-full object-cover"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div class="bg-maroon-950 text-white">
+                  <div class="spartan-blade-rule" aria-hidden="true" />
+                  <div class="flex items-center justify-between gap-3 px-6 py-3.5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">
+                      {shell.boat_class_label}
+                    </span>
+                    <span class="font-mono text-xs font-semibold text-white/75 tabular-nums">
+                      {shell.year_dedicated}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    {photos.length > 0 && (
+                      <span class="rounded bg-maroon-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-maroon-900">
+                        {shell.boat_class_label}
+                      </span>
+                    )}
+                    <span class="rounded bg-surface px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink-700 border border-border">
+                      {shell.program}
+                    </span>
+                    {shell.status === 'Historic' && (
+                      <span class="rounded bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-900 border border-amber-200">
+                        Historic
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 class="mt-3 font-display text-2xl font-extrabold uppercase text-ink-900 sm:text-3xl">
+                    <em>{shell.name}</em>
+                  </h2>
+                  <p class="mt-1 text-xs font-semibold text-maroon-700">
+                    {shell.manufacturer_model} · Dedicated {shell.year_dedicated}
+                  </p>
+                  <p class="mt-2 text-xs font-bold uppercase tracking-wide text-ink-600">
+                    In Honor Of: <span class="text-ink-900">{shell.honoree}</span>
+                  </p>
+
+                  <p class="mt-3 text-sm leading-relaxed text-ink-700">
+                    {shell.story}
+                  </p>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- Empty State -->
+      <div id="fleet-empty-state" class="mt-8 hidden rounded-xl border border-dashed border-maroon-900/25 bg-white p-10 text-center">
+        <p class="font-display text-2xl font-bold uppercase text-ink-900">
+          No Shells Matched Your Filter
+        </p>
+        <p class="mt-1.5 text-sm text-ink-600">
+          Try clearing your search or switching back to all boat classes.
+        </p>
+        <button
+          type="button"
+          id="fleet-reset-btn"
+          class="btn-secondary mt-5 cursor-pointer"
+        >
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founding Union College Shells -->
+  <section class="border-t border-border bg-white py-14 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+          1993 – Late 1990s · Early Fleet Roots
+        </p>
+        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          The Classic Union College Shells
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-700">
+          {fleetData.foundingShellsNote}
+        </p>
+      </div>
+
+      <div class="mt-7 grid gap-4 sm:grid-cols-3">
+        {foundingShells.map((boat) => (
+          <div class="rounded-xl border border-border bg-surface p-5">
+            <h3 class="font-display text-2xl font-bold uppercase text-maroon-900">
+              <em>{boat.name}</em>
+            </h3>
+            <p class="mt-1 text-xs font-semibold text-ink-600">{boat.origin}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicate a Racing Shell / Support CTA -->
+  <section class="bg-maroon-900 py-14 text-white sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-gold-400">
+            Keep Our Fleet Competitive
+          </p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-white sm:text-4xl">
+            Support &amp; Dedicate a BHRA Racing Shell
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
+            In rowing, naming a shell honors someone whose dedication strengthened the club or whose memory inspires every crew that pushes off the dock. Interested in supporting fleet upgrades or a future boat dedication? Reach out to our Board or Treasurer at{' '}
+            <a href={`mailto:${siteConfig.email_treasurer}`} class="font-semibold text-gold-400 underline">
+              {siteConfig.email_treasurer}
+            </a>.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="/support#donate" class="btn-on-dark">
+            Support BHROW <span aria-hidden="true">→</span>
+          </a>
+          <a href="/contact?topic=Sponsorship+%26+Donations" class="btn-ghost-on-dark">
+            Inquire About Dedications
+          </a>
+          <a href="/about/history" class="btn-ghost-on-dark">
+            Read Club History
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.fleet-filter-btn'));
+  const searchInput = document.getElementById('fleet-search') as HTMLInputElement | null;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-fleet-card]'));
+  const visibleCountEl = document.getElementById('fleet-visible-count');
+  const emptyStateEl = document.getElementById('fleet-empty-state');
+  const resetBtn = document.getElementById('fleet-reset-btn');
+
+  let activeFilter = 'All';
+
+  const applyFilters = () => {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const boatClass = card.dataset.boatClass || '';
+      const hay = card.dataset.fleetSearch || '';
+      const classMatch = activeFilter === 'All' || boatClass === activeFilter;
+      const queryMatch = !query || hay.includes(query);
+      const show = classMatch && queryMatch;
+      card.classList.toggle('hidden', !show);
+      if (show) visible += 1;
+    });
+
+    if (visibleCountEl) {
+      visibleCountEl.textContent = `${visible} of ${cards.length}`;
+    }
+    if (emptyStateEl) {
+      emptyStateEl.classList.toggle('hidden', visible > 0);
+    }
+  };
+
+  const setActiveButton = (selected: string) => {
+    activeFilter = selected;
+    filterBtns.forEach((btn) => {
+      const isSelected = btn.dataset.fleetFilter === selected;
+      btn.setAttribute('aria-pressed', String(isSelected));
+      btn.classList.toggle('border-maroon-900', isSelected);
+      btn.classList.toggle('bg-maroon-900', isSelected);
+      btn.classList.toggle('text-white', isSelected);
+      btn.classList.toggle('border-border', !isSelected);
+      btn.classList.toggle('bg-surface', !isSelected);
+      btn.classList.toggle('text-ink-800', !isSelected);
+    });
+    applyFilters();
+  };
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setActiveButton(btn.dataset.fleetFilter || 'All');
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilters);
+
+  resetBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    setActiveButton('All');
+  });
+</script>

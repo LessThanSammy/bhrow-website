@@ -84,6 +84,7 @@ export interface MediaManifest {
   colleges: Record<string, string>;
   regattas: Record<string, string[]>;
   athletes: Record<string, string[]>;
+  fleet: Record<string, string[]>;
 }
 
 const DEFAULT_PROGRAM_DIRECTOR_EMAIL = 'sjackson@bhrow.com';
@@ -246,6 +247,7 @@ export function getSyncedMedia(): MediaManifest {
     colleges: {},
     regattas: {},
     athletes: {},
+    fleet: {},
   });
   return {
     hero: Array.isArray(merged.hero) ? merged.hero : [],
@@ -256,6 +258,7 @@ export function getSyncedMedia(): MediaManifest {
     colleges: merged.colleges ?? {},
     regattas: merged.regattas ?? {},
     athletes: merged.athletes ?? {},
+    fleet: merged.fleet ?? {},
   };
 }
 
