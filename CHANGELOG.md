@@ -6,6 +6,18 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
+## [0.5.0] — 2026-12-19 *(Beta — Phase 1: 30th Anniversary Heritage, Boathouse Story & Live Sheet Fixes)*
+
+### Added
+- **Overhauled `/about/history` Heritage Hub:** Added *The Making of a Boathouse* 4-chapter story (1993–2011), expanded 10-milestone timeline, Harry Darling's founding principles callout, the **Dan & Donica (Nalbert) Anderson '01** 30th Anniversary Boat Dedication spotlight, accurate cards & pull-quotes for all 5 anniversary speakers, a 6-shell **Named Fleet** preview, and the **BHRA Club Presidents (1993–Present)** & *Coaches From Within* leadership roll.
+- **Current-Athlete Permission Audit Tab (`Current_Athletes_Audit`):** Added a private audit tab inside `BHROW_Programs_and_Coaches` pre-populated with the Class of `'27` and `'28` athletes from *BHRA History 2023* (excluded from public rendering pending permission review).
+
+### Changed
+- **Standardized Matthew Kochem '04 Credentials:** Updated site pages (`/about/alumni`, `/about`, `/rowers/recruiting`), `scripts/sync-cms.mjs`, local seeds, and live Google Sheets (`BHROW_Programs_and_Coaches`, `BHROW_Collegiate_Alumni`) to **U.S. National Team & 3× World Rowing Championships (2009–2011, Men's Lightweight 8+)**.
+- **Fixed Misattributed Alumni Quote & Enriched Bios (Live Sheets + Seeds):** Restored Martha Flacke's closing quote to Martha on `/about/history`, added Dr. Stephen Ives '01's actual 30th Anniversary quote and Skidmore College credentials, upgraded verified bios for Sean Jackson '17, Matteo Rossini '22, Nate Friedman '21, James Flacke '08, and Paul Rouis, and expanded the **Judson Lee Rudgers Scholarship** impact copy (`20+` rowers assisted) in `BHROW_Sponsors_and_Support`.
+
+---
+
 ## [0.4.3] — 2026-12-05 *(Beta — Collegiate Alumni & Schools Managed via Google Sheets CMS)*
 
 ### Added

@@ -27,7 +27,7 @@ interface AthleteProfile {
   photo_folder_slug?: string;
 }
 
-const allowedGroups = new Set(['Junior', 'Senior', 'Collegiate', 'Alumni', 'Olympian']);
+const allowedGroups = new Set(['Junior', 'Senior', 'Collegiate', 'Alumni', 'National Team', 'Olympian']);
 const sheetBios = recruitingAlumni.filter(
   (athlete) => athlete.active && allowedGroups.has(athlete.group)
 );
@@ -117,7 +117,7 @@ const biosByYear = Array.from(
 });
 
 const groupBadgeStyle = (group: string) => {
-  if (group === 'Olympian') return 'bg-gold-400 text-maroon-950';
+  if (group === 'National Team' || group === 'Olympian') return 'bg-gold-400 text-maroon-950';
   if (group === 'Senior' || group === 'Junior') return 'bg-maroon-900 text-white';
   if (group === 'Collegiate') return 'bg-maroon-900/90 text-white';
   return 'bg-maroon-100 text-maroon-900';

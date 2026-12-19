@@ -7,46 +7,148 @@ const { siteConfig } = getSiteAndNews();
 
 const milestones = [
   { year: '1875', label: 'Saratoga Lake Sliding Seats' },
-  { year: '1973', label: 'Aqueduct Rowing Revival' },
-  { year: '1993', label: 'Erie Canal Athletic Club (ECAC)' },
+  { year: '1973', label: 'Mohawk Rowing Revival' },
+  { year: '1993', label: 'ECAC Founding (14 Rowers)' },
   { year: '1994', label: 'BHRA Incorporated (Aug)' },
-  { year: '1999', label: '12,000 sq ft Boathouse' },
+  { year: '1999', label: 'Parent-Built Boathouse' },
+  { year: '2001', label: 'First Spartan Sweepstakes' },
   { year: '2007', label: 'Breslin Strength Facility' },
+  { year: '2011', label: 'Irene & Lee Dock Rebuild' },
+  { year: '2017', label: 'First Legacy Rower' },
   { year: '2023', label: '30th Anniversary & Dedication' },
 ];
 
-const anniversaryHonorees = [
+const boathouseChapters = [
+  {
+    era: '1993 – 1998',
+    title: 'Four Racks, Picnic Tables & an Army Tent',
+    body: 'BHRA began by renting four indoor racks at the Aqueduct Rowing Club in a crowded bay near the Rexford Bridge. After two years of tight parking and windy water, Mohawk Valley Marine owner Bob Esperti generously welcomed the club to his upstream corner of the river. Equipment sat outdoors, crews walked across three picnic tables to launch shells into the river, a small shed (today’s gas shed) served as the mini-boathouse, and the Stratton Air National Guard donated a surplus Army tent as the team changing room.',
+  },
+  {
+    era: '1997 – 1999',
+    title: 'Sky Port Diner & The $110,000 Gravel Road',
+    body: 'After wetland restrictions blocked a potential site on Ballston Lake, Glenville official Kevin Corcoran introduced founder Harry Darling to philanthropist Stan Kivort over breakfast at Sky Port Diner. Harry helped incorporate the Capital Region Maritime Center (CRMC) and win a $940,000 HUD Canal Corridor grant while Stan donated 11 riverfront acres. When road paving costs threatened to kill the project in December 1997, Harry proposed a $110,000 gravel road — saving both the Maritime Center and BHRA’s boathouse. Designed with Larry Rogers (Delaware Engineering), overseen by Stan Symzack, and framed, wired, sided, and painted by parents and rowers working 10–12 hours every weekend (with Vindetti Roofing volunteering the metal roof), the 12,000 sq ft boathouse opened in Fall 1999. Senator Hugh Farley later arranged for Maritime Center Drive to be paved and adopted by the Town of Glenville.',
+  },
+  {
+    era: '2006 – 2007',
+    title: 'The Breslin Facility & Eagle Scout Projects',
+    body: 'Following the unexpected passing of former varsity co-captain Patrick Calvin Breslin ’05 in September 2006, the Breslin family and Turner Construction asked how they could honor his memory. Rowers and coaches unanimously requested a real winter training home to replace cold elementary school basements. Working from Harry’s conceptual layout and strength programming designed by Ed McNeely, M.Sc. (Canadian Olympic Rowing Team Strength & Conditioning Coach), the Breslin family, Turner Construction, and hundreds of volunteers built the heated 4,500 sq ft Patrick C. Breslin Strength Training Facility — complete with ergs, weight room, locker rooms, and hot running water. Two BHRA rowers added lasting Eagle Scout projects nearby: Eric Burgoyne built the riverfront pavilion (dedicated to his grandmother Kay Messitt), and Sean Jackson ’17 — now BHRA’s Head Coach & Program Director — wired electrical power to the pavilion.',
+  },
+  {
+    era: '2011',
+    title: 'Weathering Tropical Storms Irene & Lee',
+    body: 'In September 2011, Tropical Storms Irene and Lee drove the Mohawk River 15 feet above normal. High water tore through Erie Canal locks and buckled BHRA’s dock anchors, though not a single dock section was lost. While the river remained unrowable, the Krupa family opened their front lawn on Ballston Lake so crews could keep practicing. Club President Paul Rouis (partner at Ryan-Biggs Engineering), Mohawk Valley Marine’s Esperti family, and generations of BHRA alumni and families rallied through a capital campaign to stabilize the riverbank and install upgraded Sullivan Floatation dock anchoring that protects our fleet today.',
+  },
+];
+
+const anniversarySpeakers = [
   {
     name: 'Harry Darling',
-    role: 'Club Founder & Director',
-    note: 'Honored for his vision, decades of leadership, and tireless stewardship that built Burnt Hills Rowing Association from a dream into a thriving Mohawk River institution.',
+    role: 'Founder, First President (1993–2000) & Director',
+    talk: '“Welcome and Introduction”',
+    summary:
+      'Recounted launching BHRA from 14 students at Union College and an Army tent by the marina into a 12,000 sq ft boathouse — grounded in no cuts, no tryouts, and a volunteer village.',
+    quote:
+      'You will never see a rower named as Most Valuable Player — success is a team effort by all in the boat!',
   },
   {
     name: 'Martha Flacke',
-    role: 'Longtime Club Supporter & Community Pillar',
-    note: 'Celebrated for her enduring commitment to BHRA athletes, families, and the volunteer spirit that sustains our boathouse every season.',
+    role: 'Past President (2003–2011), Masters Rower & Crew Mom',
+    talk: '“What Chris Stockton Got Me Into: My Life as a BHRA Mom and Club President with a ‘Teacher’s Voice’”',
+    summary:
+      'Reflected on eight pivotal years launching the Modified middle school program, building the Breslin gym and pavilion, starting the Spartan Sweeps regatta, and rebuilding after Hurricane Irene.',
+    quote:
+      'Crew is more than a bunch of rowers on a team. It is a close-knit community building strong minds and bodies and the leaders of tomorrow.',
   },
   {
-    name: "Dr. Stephen Ives '01",
-    role: 'Alumni Rower & BHRA Director',
-    note: 'Shared keynote remarks reflecting on how Burnt Hills crew shaped his academic, athletic, and professional path and why rowing builds lifelong leaders.',
+    name: "Dr. Stephen (Steve) Ives '01",
+    role: 'Alumni Rower (3× NYS Champ), Director & Skidmore Professor',
+    talk: '“How Rowing Steered My Life”',
+    summary:
+      'Shared how getting recruited in high school math class turned his grades around, led to three consecutive NYS Championships, collegiate rowing at Jacksonville and Ithaca (IRA 2V8), a PhD in exercise physiology, and nearly 100 published papers including 7 on rowing.',
+    quote:
+      'I don’t think I would be where I am today without those foundational experiences with BH and the sport of rowing which has steered my life for the good over the years.',
   },
   {
     name: 'Brandon Cheely',
-    role: 'Club Leader & Boat Dedication Contributor',
-    note: 'Recognized during the 30th Anniversary ceremony for his dedication to advancing BHRA’s fleet, athletes, and racing heritage.',
+    role: 'Board President (2021–2023) & Masters Rower',
+    talk: '“30 and Beyond”',
+    summary:
+      'Spoke from a new rowing parent’s perspective on COVID-19 resilience (leasing singles to keep kids on the water), recent NY State and Royal Canadian Henley finals, opening winter training to BH-BL multi-sport athletes, and the Judson Rudgers Scholarship assisting 20+ rowers.',
+    quote:
+      'Success breeds success. Good people attract more good people — our people have made BHRA what it is today.',
   },
   {
     name: 'Paul Rouis',
-    role: 'BHRA Director & Steward',
-    note: 'Honored for his longtime board leadership and hands-on contributions to the boathouse, equipment, and community regattas.',
+    role: 'Past President (2011–2017), President Emeritus & Director',
+    talk: '“Dan and Donica Contributions”',
+    summary:
+      'Delivered the heartfelt boat dedication tribute honoring Dan and Donica Anderson for decades of coaching, boat rigging, USRowing refereeing, mentoring alumni, and elevating the Mohawk Fall Classic.',
+    quote:
+      'I can say without hesitation that BHRA at 30 would not be what it is without these two fine individuals, our very own dynamic duo.',
   },
+];
+
+const featuredShells = [
+  {
+    name: 'Harry J Darling',
+    boatClass: 'Eight (8+)',
+    spec: '1990 Vespoli Challenger · First Dedicated Shell',
+    story:
+      'Named for BHRA’s founder and first president (1993–2000), father of three BHRA rowers, whose vision built the club and Alplaus Boathouse.',
+  },
+  {
+    name: 'Spirit of Henry C Turner',
+    boatClass: 'Eight (8+)',
+    spec: '2007 Vespoli Ultralite II · Turner Construction Gift',
+    story:
+      'Donated by Turner Construction alongside the Breslin Strength Facility in loving memory of varsity co-captain Patrick Calvin Breslin ’05.',
+  },
+  {
+    name: 'Flacke Attack',
+    boatClass: 'Coxed Quad / Four (4x+)',
+    spec: '2012 Swift · Dedicated 2018',
+    story:
+      'Honors Past President Martha Flacke (2003–2011), Masters rower, and her sons James ’08 and Ian ’12 for decades of heart and leadership.',
+  },
+  {
+    name: 'The Boys in the Boat',
+    boatClass: 'Eight (8+)',
+    spec: '2006 Vespoli Ultralite II · BHRA Masters',
+    story:
+      'Affectionately nicknamed “The White Whale” by BHRA Masters crews before its official 2018 dedication for its white hull and heavyweight build.',
+  },
+  {
+    name: "The Spud '02",
+    boatClass: 'Quad (4x)',
+    spec: '2021 Wintech International',
+    story:
+      'Named for Judson Lee Rudgers ’02 — 2001 NYS Champion, BH-BL Athletic Hall of Famer, Cornell ’09, and namesake of BHRA’s youth scholarship fund.',
+  },
+  {
+    name: 'Aimee M. McDonald',
+    boatClass: 'Coxed Quad (4x+)',
+    spec: '2020 Wintech International · Acquired 2021',
+    story:
+      'Honors beloved BHRA Vice President of Volunteers, parent cheerleader, and BH-BL teacher’s assistant Aimee McDonald (mom of Emily ’22).',
+  },
+];
+
+const pastPresidents = [
+  { name: 'Harry Darling', years: '1993 – 2000', note: 'Founder & First President' },
+  { name: 'Matthew Palitsch', years: '2000 – 2003', note: 'Boathouse Builder & Masters Rower' },
+  { name: 'Martha Hainey-Flacke', years: '2003 – 2011', note: 'Modified Launch & Breslin Facility Era' },
+  { name: 'Paul Rouis', years: '2011 – 2017', note: 'Irene Dock Rebuild & Growth Era' },
+  { name: 'Kathy Kelley', years: '2017 – 2018', note: 'Longtime VP & Rowing Mom' },
+  { name: 'Eileen Stone', years: '2018 – 2021', note: 'Guided Club Through COVID-19' },
+  { name: 'Brandon Cheely', years: '2021 – 2023', note: '30th Anniversary & Fleet Modernization' },
+  { name: 'Martin Rodgers', years: 'Current', note: 'Present Club President' },
 ];
 ---
 
 <BaseLayout
   title="Club History & 30th Anniversary"
-  description="Read founder Harry Darling's updated 'A Brief History' of Burnt Hills Rowing Association — from 1875 sliding seats and ECAC to our 12,000 sq ft boathouse, 35+ NY State Championships, and 30th Anniversary."
+  description="Read Burnt Hills Rowing Association's complete history — from 1875 Saratoga Lake sliding seats and our parent-built 1999 Alplaus Boathouse to the Breslin Strength Facility, our 30th Anniversary & Anderson Boat Dedication, and our named racing fleet."
 >
   <!-- Page Header -->
   <section class="bg-maroon-900 py-14 text-white sm:py-20">
@@ -59,13 +161,16 @@ const anniversaryHonorees = [
           Club History &amp; 30th Anniversary
         </h1>
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-          From the historic roots of Upstate New York rowing prior to 1875 to 33 years of Burnt Hills Rowing Association, 35+ New York State Championships, and our 30th Anniversary celebration on the Mohawk River.
+          From Upstate New York’s pre-1875 rowing roots and a surplus Army tent on the Mohawk River to a parent-built 12,000 sq ft boathouse, an Olympic-designed strength facility, and over three decades of championship crews.
         </p>
         <JumpToNav
           class="mt-7"
           items={[
             { href: '#origins', label: 'A Brief History' },
+            { href: '#boathouse-story', label: 'Making of a Boathouse' },
             { href: '#30th-anniversary', label: '30th Anniversary' },
+            { href: '#named-fleet', label: 'Named Fleet' },
+            { href: '#leadership-roll', label: 'Past Presidents' },
           ]}
         />
       </div>
@@ -79,10 +184,10 @@ const anniversaryHonorees = [
     </div>
   </section>
 
-  <!-- Milestone Strip -->
-  <section class="border-b border-border bg-surface py-8">
+  <!-- Expanded Milestone Strip -->
+  <section class="border-b border-border bg-surface py-8" aria-label="Club Historical Milestones">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <ol class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+      <ol class="grid grid-cols-2 gap-3 sm:grid-cols-5">
         {milestones.map((m) => (
           <li class="rounded-lg border border-border bg-white p-3.5 text-center">
             <span class="block font-display text-2xl font-extrabold text-maroon-900 tabular-nums">{m.year}</span>
@@ -93,15 +198,18 @@ const anniversaryHonorees = [
     </div>
   </section>
 
-  <!-- Editorial Essay: A Brief History (Updated by Harry Darling) -->
+  <!-- Editorial Essay: A Brief History (Updated from BHRA History 2023) -->
   <section id="origins" class="scroll-mt-20 bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
       <header class="border-b border-border pb-8">
-        <h2 class="font-display text-4xl font-extrabold uppercase text-ink-900 sm:text-5xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+          Club Origins
+        </p>
+        <h2 class="mt-1 font-display text-4xl font-extrabold uppercase text-ink-900 sm:text-5xl">
           A Brief History: Our Legacy on the Mohawk
         </h2>
         <p class="mt-3 text-sm font-semibold text-ink-600">
-          By Harry Darling · Founder &amp; Board Director, Burnt Hills Rowing Association
+          By Harry J. Darling · Founder &amp; Board Director, Burnt Hills Rowing Association
         </p>
       </header>
 
@@ -112,7 +220,7 @@ const anniversaryHonorees = [
             Prior to 1875 · Saratoga Lake &amp; the Birth of Sliding Seats
           </h3>
           <p class="mt-3">
-            The Capital District used to be a mecca for rowing. Colleges such as Union, RPI, Yale, and Harvard, among many others, used to engage in enormous races on Saratoga Lake. You probably don’t remember as this occurred prior to <strong class="text-ink-900">1875</strong>! At that time, most rowing shells seated six people and did not have sliding seats. Rowers realized that the shells could go faster if they used their legs. This was facilitated by wearing special pants and greasing their bottoms so as to slide on a board. Upon the rapid conclusion that if one puts wheels on a special seat, not only will the boat go faster, but the problem of getting grease on the seats of the horse-drawn college crew bus would be resolved. Rumor has it that after an unnamed college president’s wife messed up her white dress sitting where a “rower” had been, it initiated the challenge to the engineering students to solve this messy problem. The rest is history. Rowing shells were upgraded to sliding seats, but Union College did not follow suit, and rowing in this area diminished.
+            The Capital District used to be a mecca for rowing. Colleges such as Union, Williams, Yale, and Harvard, among many others, would engage in enormous races on Saratoga Lake. You probably don’t remember as this occurred prior to <strong class="text-ink-900">1875</strong>! At that time, most rowing shells seated six people and did not have sliding seats. Rowers realized that the shells could go faster if they used their legs. This was facilitated by wearing special pants and greasing their bottoms so as to slide on a board. Upon the rapid conclusion that if one puts wheels on a special seat, not only will the boat go faster, but the problem of getting grease on the seats of the horse-drawn college crew bus would be resolved. Rumor has it that after an unnamed college president’s wife messed up her white dress sitting where a “rower” had been, it initiated the challenge to the engineering students to solve this messy problem. The rest is history. Rowing shells were upgraded to sliding seats, but Union College did not follow suit, and rowing in this area diminished.
           </p>
         </div>
 
@@ -122,7 +230,7 @@ const anniversaryHonorees = [
             1973 · Resurrection on the Mohawk River
           </h3>
           <p class="mt-3">
-            Rowing, in general, fell into bad times. It became a professional sport and the object of gambling. It didn’t recover until the 1930s, when it was found mainly at Ivy League and elite prep schools. It wasn’t until <strong class="text-ink-900">1973</strong> that rowing was resurrected in this area by <strong class="text-ink-900">Ned Bigelow</strong> of Aqueduct Rowing Club. By <strong class="text-ink-900">1984</strong>, Aqueduct had outgrown their small boathouse and Union College had just restarted their program after a brief 100-year rest! Aqueduct built a larger boathouse in 1985 to house these two programs. Two years later, Niskayuna started a youth program and eventually constructed the third bay. Since then, Skidmore, SUNY at Albany, RPI, Saratoga Springs, SCCC, and the Albany Rowing Center all started adult and collegiate programs. Youth programs expanded to include Niskayuna, Shenendehowa, Emma Willard, Albany Shaker, Saratoga, Columbia, Burnt Hills, Scotia-Glenville, Schenectady, Brown School, Guilderland, and Queensbury Crew.
+            Rowing, in general, fell into bad times. It became a professional sport and the object of gambling. The sport began to recover by the 1930s, when it was found mainly at Ivy League and elite prep schools of the Northeast. It wasn’t until <strong class="text-ink-900">1973</strong> that rowing was resurrected in this area by <strong class="text-ink-900">Ned Bigelow</strong> of Aqueduct Rowing Club. By <strong class="text-ink-900">1984</strong>, Aqueduct had outgrown their small boathouse and Union College had just restarted their rowing program after a brief 100-year rest! Aqueduct built a larger boathouse in 1985 to house these two programs. Two years later, Niskayuna started a youth program and eventually built an additional bay onto the Aqueduct Boathouse. Since then, Skidmore, SUNY at Albany, Rensselaer Polytechnic Institute, Saratoga Springs Rowing Club, Schenectady County Community College, and the Albany Rowing Center all started adult and collegiate programs. Youth programs expanded to include Niskayuna, Shenendehowa, Emma Willard, Albany, Shaker, Saratoga (SSRA), Columbia, Burnt Hills, Scotia-Glenville, Schenectady, Brown School, Guilderland, and Queensbury.
           </p>
         </div>
 
@@ -132,31 +240,44 @@ const anniversaryHonorees = [
             1993–1994 · From ECAC to Burnt Hills Rowing Association
           </h3>
           <p class="mt-3">
-            In the fall of <strong class="text-ink-900">1993</strong>, 14 rowers from Burnt Hills — including one from South Colonie and one from Mohonasen — rowed in a club called <strong class="text-ink-900">ECAC (Erie Canal Athletic Club)</strong> under the supervision of Union College. This grew to <strong class="text-ink-900">30 active (45 enrolled)</strong> the following spring, at which time it became obvious that Burnt Hills needed their own club. The <strong class="text-ink-900">Burnt Hills Rowing Association</strong> became incorporated in <strong class="text-ink-900">August of 1994</strong>, and quickly grew to over a 100-rower, four-season program that not only includes programs for youth, but also adult learn-to-row and collegiate programs in the summer.
+            In the fall of <strong class="text-ink-900">1993</strong>, after a dozen Burnt Hills students completed a summer Learn-to-Row course hosted by Niskayuna Crew, 14 students — including one from South Colonie and one from Mohonasen (<strong class="text-ink-900">Katy Frank ’97</strong>) — began rowing in a club called <strong class="text-ink-900">ECAC (Erie Canal Athletic Club)</strong> under the supervision of Union College. Participation quickly grew to <strong class="text-ink-900">30 active students (45 enrolled)</strong> the following spring, prompting families to form their own club. The <strong class="text-ink-900">Burnt Hills Rowing Association (BHRA)</strong> was incorporated in <strong class="text-ink-900">August of 1994</strong> and grew into a year-round, four-season program welcoming youth, collegiate summer athletes, and adult Masters rowers.
           </p>
         </div>
 
-        <!-- 1999–Present: 33 Years, Boathouse, Breslin Gym & 35+ State Championships -->
+        <!-- Founding Principles Callout (from Harry's 30th Speech) -->
+        <aside class="rounded-xl border-l-4 border-maroon-900 bg-maroon-50/75 p-6 sm:p-7">
+          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+            Our Founding Principles · Since 1993
+          </p>
+          <p class="mt-2 text-base font-medium leading-relaxed text-ink-900">
+            When BHRA was founded, the club settled on a simple promise that still defines our boathouse: welcome middle and high school students of every build and experience level — <strong>no cuts, no tryouts, no sitting on the bench (or dock), and everyone races.</strong>
+          </p>
+          <p class="mt-3 text-sm italic text-maroon-900">
+            “You will never see a rower named as Most Valuable Player — success is a team effort by all in the boat!” — Harry Darling
+          </p>
+        </aside>
+
+        <!-- 1999–Present: Facilities, Mohawk Fall Classic & Championships -->
         <div>
           <h3 class="font-display text-2xl font-bold uppercase text-maroon-900 sm:text-3xl">
-            1999–Present · 33 Years, Our Boathouse &amp; 35+ State Championships
+            1999–Present · Carbon Shells, Olympic-Designed Gym &amp; Championship Pedigree
           </h3>
           <p class="mt-3">
-            Burnt Hills has come a long way in <strong class="text-ink-900">33 years</strong>. Construction of the long-awaited <strong class="text-ink-900">12,000 square foot</strong> new boathouse at {siteConfig.boathouse_address} was completed in <strong class="text-ink-900">1999</strong>, and our docks have grown to <strong class="text-ink-900">over 200 feet</strong> to accommodate three eights at one time. In the fall of <strong class="text-ink-900">2007</strong>, we dedicated a beautiful addition to our boathouse, the <strong class="text-ink-900">Patrick C. Breslin Strength Training Facility</strong> — a year-round, 4,500 square foot heated gym facility specifically designed and programmed for training rowers.
+            BHRA has come a long way from borrowed fiberglass boats with wooden gunwales to a modern fleet of state-of-the-art carbon-fiber racing shells. Construction of our <strong class="text-ink-900">12,000 square foot</strong> boathouse at {siteConfig.boathouse_address} was completed in <strong class="text-ink-900">1999</strong>, and our docks have grown to <strong class="text-ink-900">over 200 feet</strong> to accommodate three eights at one time. In the fall of <strong class="text-ink-900">2007</strong>, BHRA dedicated the <strong class="text-ink-900">Patrick C. Breslin Strength Training Facility</strong> — a year-round, 4,500 square foot heated gym specifically designed for training rowers by <strong class="text-ink-900">Ed McNeely, M.Sc.</strong>, Strength and Conditioning Coach for the Canadian Olympic Rowing Team.
           </p>
           <p class="mt-4">
-            We hosted the <strong class="text-ink-900">Spartan Sweepstake</strong> race each fall, which was a 7.5-mile course from the boathouse upstream and around the island past Jumpin’ Jacks and back to the boathouse. That race has now grown and been renamed the <strong class="text-ink-900">Mohawk Fall Classic</strong> and is centered in Scotia at Jumpin’ Jacks. BHRA established a modified program which introduces middle school students to sculling for two years prior to sweep rowing in high school.
+            Each fall, BHRA hosts the <strong class="text-ink-900">Mohawk Fall Classic Regatta</strong> (formerly the <em>Spartan Sweepstakes</em>, first raced in October 2001) at Freedom Park &amp; Jumpin’ Jack’s in Scotia, and runs a thriving modified program introducing middle school students to sculling prior to high school racing. Since 1993, nearly a thousand student-athletes have pulled an oar for Burnt Hills — including BHRA’s first legacy rower, <strong class="text-ink-900">Isabel Sisson ’20</strong>, daughter of founding member <strong class="text-ink-900">Emily (Delgado) Sisson ’94</strong>.
           </p>
           <p class="mt-4">
-            Much credit goes to the parents, community, and dedicated coaching that support the many fundraisers the rowers conduct to purchase their equipment, and the rowers who continue to sell things. We would be remiss if we didn’t acknowledge the fine coaches who spend far more hours than most are aware working with the rowers to help them achieve their goals. <strong class="text-ink-900">BHRA crews have won 35+ New York State Championships</strong> over the years, and many of our rowers are realizing their dreams at college due to their connection to the rowing community.
+            Much credit goes to the families, community sponsors, and dedicated coaches who invest countless hours on the river and in fundraisers to keep rowing accessible. Over three decades, <strong class="text-ink-900">BHRA crews have captured 35+ combined New York State &amp; Section II Championships</strong> (including 24 NYS Championship gold titles, 60+ NYS medals, SRAA National podiums, and Royal Canadian Henley finals documented through 2023), sending more than 110 alumni on to collegiate boathouses and the U.S. National Team.
           </p>
         </div>
 
         <dl class="grid gap-4 border-t border-border pt-8 sm:grid-cols-3">
           <div class="rounded-xl border border-border bg-surface p-5 text-center">
-            <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">State Titles</dt>
+            <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">State &amp; Section II</dt>
             <dd class="mt-1 font-display text-3xl font-extrabold text-maroon-900 tabular-nums">35+</dd>
-            <p class="mt-1 text-xs text-ink-600">New York State Championships</p>
+            <p class="mt-1 text-xs text-ink-600">NYS &amp; Section II Championships</p>
           </div>
           <div class="rounded-xl border border-border bg-surface p-5 text-center">
             <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Boathouse</dt>
@@ -173,25 +294,119 @@ const anniversaryHonorees = [
     </div>
   </section>
 
-  <!-- 30th Anniversary & Boat Dedication -->
-  <section id="30th-anniversary" class="bg-maroon-900 py-16 text-white sm:py-20">
+  <!-- The Making of a Boathouse (4-Chapter Story from Harry Darling) -->
+  <section id="boathouse-story" class="scroll-mt-20 border-t border-border bg-surface py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-3xl font-extrabold uppercase text-white sm:text-5xl">
-        30th Anniversary &amp; Boat Dedication
-      </h2>
-      <p class="mt-4 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg">
-        On <strong class="text-white">September 9, 2023</strong>, generations of Burnt Hills rowers, alumni, coaches, parents, and friends gathered at the Alplaus Boathouse to celebrate three decades of Burnt Hills Rowing Association and dedicate new additions to our racing fleet.
-      </p>
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+          Built by Parents, Rowers &amp; Community
+        </p>
+        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-5xl">
+          The Making of a Boathouse
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-700 sm:text-lg">
+          Adapted from Harry J. Darling’s account in <em>Burnt Hills Rowing Association, A History (2023)</em> — how a scrappy club launching off picnic tables built one of the finest scholastic boathouses in the Northeast.
+        </p>
+      </div>
 
-      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {anniversaryHonorees.map((person) => (
-          <div class="rounded-xl border border-white/15 bg-maroon-950/60 p-6">
-            <h3 class="font-display text-2xl font-bold uppercase text-white">
-              {person.name}
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        {boathouseChapters.map((chapter, idx) => (
+          <article class="flex flex-col justify-between rounded-xl border border-border bg-white p-7 shadow-xs">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="rounded bg-maroon-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-maroon-900 tabular-nums">
+                  {chapter.era}
+                </span>
+                <span class="font-display text-sm font-bold uppercase tracking-wider text-ink-500 tabular-nums">
+                  Chapter 0{idx + 1}
+                </span>
+              </div>
+              <h3 class="mt-3 font-display text-2xl font-extrabold uppercase text-ink-900 sm:text-3xl">
+                {chapter.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+                {chapter.body}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <blockquote class="mt-8 rounded-xl border border-maroon-900/15 bg-white p-6 shadow-xs sm:p-8">
+        <p class="font-display text-2xl font-bold leading-snug text-maroon-900 sm:text-3xl">
+          “The best testament of how nice our facilities are is when parents and rowers come back after college visits and complain that the college boathouses were not nearly as nice as BHRA. We will take the hit!”
+        </p>
+        <footer class="mt-3 text-xs font-bold uppercase tracking-wider text-ink-600">
+          — Harry J. Darling · <em>The Making of a Boathouse</em>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 30th Anniversary & Dan and Donica Anderson Boat Dedication -->
+  <section id="30th-anniversary" class="scroll-mt-20 bg-maroon-900 py-16 text-white sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-gold-400">
+          September 9, 2023 · Alplaus Boathouse
+        </p>
+        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-white sm:text-5xl">
+          30th Anniversary &amp; Boat Dedication
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-white/85 sm:text-lg">
+          Generations of Burnt Hills rowers, alumni, coaches, parents, and friends gathered at the Alplaus Boathouse for an Alumni Row hosted by Director of Rowing <strong class="text-white">Andy Sayles ’08</strong>, a 30th Anniversary program hosted by founder <strong class="text-white">Harry Darling</strong>, and the dedication of two racing shells honoring <strong class="text-white">Dan and Donica Anderson</strong>.
+        </p>
+      </div>
+
+      <!-- Featured Boat Dedication Spotlight: Dan & Donica Anderson -->
+      <div class="mt-10 rounded-2xl border border-gold-400/40 bg-maroon-950/75 p-7 shadow-lg sm:p-9">
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-8">
+            <span class="inline-flex items-center rounded-md bg-gold-400 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-maroon-950">
+              30th Anniversary Boat Dedication Guests of Honor
+            </span>
+            <h3 class="mt-3 font-display text-3xl font-extrabold uppercase text-white sm:text-4xl">
+              Dan &amp; Donica (Nalbert) Anderson ’01
             </h3>
-            <p class="mt-1 text-xs font-bold uppercase tracking-wider text-gold-400">{person.role}</p>
-            <p class="mt-2.5 text-sm leading-relaxed text-white/80">{person.note}</p>
+            <p class="mt-3 text-sm leading-relaxed text-white/90 sm:text-base">
+              In rowing, naming a racing shell is the highest expression of gratitude for service above and beyond the call of duty. Two BHRA shells were dedicated in honor of <strong class="text-white">Donica</strong> — BHRA Class of 2001 alumna, collegiate rower at Binghamton University, longtime Varsity Girls Coach praised by USRowing’s National Director of Coaching Education, mentor to generations of athletes, communications coordinator, and Masters rower — and <strong class="text-white">Dan</strong>, BHRA’s tireless behind-the-scenes boat rigger, blade painter, USRowing referee, Masters Representative, co-author of the club’s 60-page history book, and (with Donica and Bill Gohl) architect of the modern Mohawk Fall Classic Regatta.
+            </p>
           </div>
+          <div class="lg:col-span-4">
+            <blockquote class="rounded-xl border border-white/15 bg-white/5 p-6">
+              <p class="font-display text-xl font-bold leading-snug text-white sm:text-2xl">
+                “She was the coach, the organizer, the planner, the communicator — the soul of this place. And Dan was always there behind the scenes doing what needed to be done.”
+              </p>
+              <footer class="mt-3 text-xs font-semibold uppercase tracking-wider text-gold-400">
+                — Paul Rouis · Dedication Tribute
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Anniversary Program Speakers -->
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {anniversarySpeakers.map((person) => (
+          <article class="flex flex-col justify-between rounded-xl border border-white/15 bg-maroon-950/60 p-6">
+            <div>
+              <h3 class="font-display text-2xl font-bold uppercase text-white">
+                {person.name}
+              </h3>
+              <p class="mt-1 text-xs font-bold uppercase tracking-wider text-gold-400">
+                {person.role}
+              </p>
+              <p class="mt-2.5 text-xs font-semibold italic text-white/75">
+                {person.talk}
+              </p>
+              <p class="mt-2.5 text-sm leading-relaxed text-white/85">
+                {person.summary}
+              </p>
+            </div>
+            <blockquote class="mt-5 border-t border-white/15 pt-4 text-xs italic leading-relaxed text-gold-400/95">
+              “{person.quote}”
+            </blockquote>
+          </article>
         ))}
       </div>
 
@@ -202,6 +417,110 @@ const anniversaryHonorees = [
         <a href="/support" class="btn-ghost-on-dark">
           Support the Next 30 Years
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Named Fleet Preview (Bridge to Phase 2 /about/fleet) -->
+  <section id="named-fleet" class="scroll-mt-20 bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+            Tradition on the Water
+          </p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            Our Named Fleet: Shells Dedicated to the BHRA Family
+          </h2>
+          <p class="mt-2.5 text-base leading-relaxed text-ink-700">
+            More than 21 racing shells in our Alplaus Boathouse carry the names of founders, coaches, parents, volunteers, and teammates — turning every launch into a living tribute to the people who built BHRA.
+          </p>
+        </div>
+        <a href="/support#donate" class="btn-secondary shrink-0">
+          Inquire About Boat Dedications <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {featuredShells.map((shell) => (
+          <article class="flex flex-col justify-between rounded-xl border border-border bg-surface p-6">
+            <div>
+              <span class="inline-block rounded bg-maroon-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-maroon-900">
+                {shell.boatClass}
+              </span>
+              <h3 class="mt-3 font-display text-2xl font-extrabold uppercase text-ink-900">
+                <em>{shell.name}</em>
+              </h3>
+              <p class="mt-1 text-xs font-semibold text-maroon-700">
+                {shell.spec}
+              </p>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-700">
+                {shell.story}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-6 text-sm text-ink-600">
+        From early Union College hand-me-downs like <em>Atalanta</em> and <em>Roger H. Hull</em> to modern Wintech, Vespoli, Swift, and Fluidesign shells — a dedicated photo-ready <strong>Our Fleet &amp; Shell Review</strong> showcase is coming soon to highlight every named boat in our boathouse.
+      </p>
+    </div>
+  </section>
+
+  <!-- Club Leadership Heritage: Past Presidents & Coaches From Within -->
+  <section id="leadership-roll" class="scroll-mt-20 border-t border-border bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+            1993 – Present
+          </p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            BHRA Club Presidents
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-700 sm:text-base">
+            Every chapter of Burnt Hills Rowing Association has been stewarded by volunteer parent and community presidents working alongside our Board of Directors.
+          </p>
+
+          <ol class="mt-6 grid gap-3 sm:grid-cols-2">
+            {pastPresidents.map((pres) => (
+              <li class="flex items-start justify-between gap-3 rounded-xl border border-border bg-white p-4">
+                <div>
+                  <p class="font-display text-xl font-bold uppercase text-ink-900 leading-tight">
+                    {pres.name}
+                  </p>
+                  <p class="mt-0.5 text-xs text-ink-600">{pres.note}</p>
+                </div>
+                <span class="shrink-0 rounded bg-maroon-50 px-2 py-0.5 text-xs font-bold text-maroon-900 tabular-nums">
+                  {pres.years}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-xl border border-maroon-900/15 bg-white p-7 shadow-xs lg:col-span-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+              30+ Years of Alumni Coaching
+            </p>
+            <h3 class="mt-1 font-display text-2xl font-extrabold uppercase text-ink-900 sm:text-3xl">
+              Coaches From Within
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-700">
+              As Past President Martha Flacke noted at our 30th Anniversary, one of BHRA’s greatest traditions is alumni returning to coach the next generation — from early alumni coaches like Katy (Frank) Stockton ’97, Jonathan Near ’99, Donica (Nalbert) Anderson ’01, Kristen Mattice ’01, Mike Meier ’02, and Andy Sayles ’08 to today’s staff led by <strong class="text-ink-900">Sean Jackson ’17</strong>, <strong class="text-ink-900">Matteo Rossini ’22</strong>, and <strong class="text-ink-900">Nate Friedman ’21</strong>.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-3 border-t border-border pt-5">
+            <a href="/about/coaches" class="btn-primary w-full">
+              Meet Today’s Coaches &amp; Board <span aria-hidden="true">→</span>
+            </a>
+            <a href="/about/alumni" class="btn-secondary w-full">
+              Explore Alumni &amp; Collegiate Wall
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>

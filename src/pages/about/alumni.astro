@@ -15,8 +15,9 @@ const { siteConfig } = getSiteAndNews();
 const syncedMedia = getSyncedMedia();
 
 const activeAlumni = recruitingAlumni.filter((a) => a.active);
-const olympians = activeAlumni.filter((a) => a.group === 'Olympian');
-const alumniStories = activeAlumni.filter((a) => a.group !== 'Olympian');
+const isNationalTeam = (group: string) => group === 'National Team' || group === 'Olympian';
+const nationalTeam = activeAlumni.filter((a) => isNationalTeam(a.group));
+const alumniStories = activeAlumni.filter((a) => !isNationalTeam(a.group));
 const activeMedalists = medalists.filter((m) => m.active);
 
 const medalBadgeClass = (medal: string) => {
@@ -36,7 +37,7 @@ const medalBadgeClass = (medal: string) => {
 
 <BaseLayout
   title="Alumni & Medalists Showcase"
-  description="Celebrating Burnt Hills Rowing Association's Olympic rower, collegiate alumni, and championship podium highlights on the Mohawk River and beyond."
+  description="Celebrating Burnt Hills Rowing Association's U.S. National Team rower, collegiate alumni, and championship podium highlights on the Mohawk River and beyond."
 >
   <!-- Page Header -->
   <section class="bg-maroon-900 py-14 text-white sm:py-20">
@@ -48,7 +49,7 @@ const medalBadgeClass = (medal: string) => {
         Alumni &amp; Medalists Showcase
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-        From first strokes on the Mohawk River to collegiate shells and the Olympic stage — celebrating the athletes who have worn Spartan maroon and white.
+        From first strokes on the Mohawk River to collegiate shells and the U.S. National Team — celebrating the athletes who have worn Spartan maroon and white.
       </p>
       <div class="mt-7 flex flex-wrap gap-3">
         {siteConfig.show_recruiting_page && (
@@ -70,16 +71,16 @@ const medalBadgeClass = (medal: string) => {
     </div>
   </section>
 
-  <!-- Olympian Spotlight -->
-  {olympians.length > 0 && (
+  <!-- U.S. National Team Spotlight -->
+  {nationalTeam.length > 0 && (
     <section class="bg-white py-16 sm:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
-          From the Mohawk River to the Olympic Stage
+          From the Mohawk River to the World Stage
         </h2>
 
         <div class="mt-8 space-y-6">
-          {olympians.map((athlete) => {
+          {nationalTeam.map((athlete) => {
             const photos = findSyncedGallery(
               syncedMedia.athletes,
               athlete.photo_folder_slug,

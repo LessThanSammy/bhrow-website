@@ -562,7 +562,7 @@ async function main() {
       const crewUrl = String(r.crew_url || '').trim();
       const notes = String(r.notes || '').trim();
       const yrNum = Number.parseInt(gradYear, 10) || 0;
-      const group = String(r.group || '').trim() || (rawSchool === 'US National Team' ? 'Olympian' : yrNum >= 2023 ? 'Collegiate' : 'Alumni');
+      const group = String(r.group || '').trim() || (rawSchool === 'US National Team' ? 'National Team' : yrNum >= 2023 ? 'Collegiate' : 'Alumni');
 
       if (gradYear) {
         const set = yearsBySchool.get(canon) || new Set();
@@ -585,7 +585,7 @@ async function main() {
       } else {
         const ex = groupedAlumni.get(key);
         if (!ex.schools.includes(rawSchool)) ex.schools.push(rawSchool);
-        if (rawSchool === 'US National Team') ex.group = 'Olympian';
+        if (rawSchool === 'US National Team') ex.group = 'National Team';
         if (!ex.crew_url && crewUrl) ex.crew_url = crewUrl;
         if (!ex.notes && notes) ex.notes = notes;
       }

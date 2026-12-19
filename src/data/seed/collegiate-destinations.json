@@ -4,7 +4,7 @@
       "name": "US National Team",
       "slug": "us-national-team",
       "division": "National",
-      "division_label": "US National Team \u00b7 Olympian",
+      "division_label": "US National Team \u00b7 3\u00d7 World Championships",
       "years": [
         "2004"
       ],
@@ -13,7 +13,7 @@
       "crew_url": "https://usrowing.org/race-for-team-usa/olympic-senior/selection-regattas-senior",
       "color_primary": "#B91C1C",
       "color_secondary": "#1E3A8A",
-      "notes": "Matt Kochem (BHRA '04, US National Team 2009-2011)"
+      "notes": "Matthew Kochem '04 (US National Team 2009\u20132011; 3\u00d7 World Championships, Men's Lightweight 8+)"
     },
     {
       "name": "Binghamton University",
@@ -1464,10 +1464,10 @@
       "name": "Matthew Kochem",
       "grad_year": "2004",
       "college_team": "US National Team \u00b7 Cornell University",
-      "division": "US National Team \u00b7 Olympian",
+      "division": "US National Team \u00b7 3\u00d7 World Championships",
       "crew_url": "https://usrowing.org/race-for-team-usa/olympic-senior/selection-regattas-senior",
-      "group": "Olympian",
-      "notes": "Also US National Team (2009-2011)"
+      "group": "National Team",
+      "notes": "2009 Poznan, 2010 Karapiro, 2011 Bled (Men's Lightweight 8+); also Cornell University"
     },
     {
       "name": "Conor Leahy",
