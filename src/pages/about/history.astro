@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import JumpToNav from '../../components/JumpToNav.astro';
 import { getSiteAndNews } from '../../lib/cms';
 
 const { siteConfig } = getSiteAndNews();
@@ -60,14 +61,13 @@ const anniversaryHonorees = [
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
           From the historic roots of Upstate New York rowing prior to 1875 to 33 years of Burnt Hills Rowing Association, 35+ New York State Championships, and our 30th Anniversary celebration on the Mohawk River.
         </p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a href="#origins" class="btn-on-dark">
-            Read “A Brief History”
-          </a>
-          <a href="#30th-anniversary" class="btn-ghost-on-dark">
-            Jump to 30th Anniversary <span aria-hidden="true">↓</span>
-          </a>
-        </div>
+        <JumpToNav
+          class="mt-7"
+          items={[
+            { href: '#origins', label: 'A Brief History' },
+            { href: '#30th-anniversary', label: '30th Anniversary' },
+          ]}
+        />
       </div>
       <img
         src="/images/bhra-full-crest.webp"
@@ -94,7 +94,7 @@ const anniversaryHonorees = [
   </section>
 
   <!-- Editorial Essay: A Brief History (Updated by Harry Darling) -->
-  <section id="origins" class="bg-white py-16 sm:py-20">
+  <section id="origins" class="scroll-mt-20 bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
       <header class="border-b border-border pb-8">
         <h2 class="font-display text-4xl font-extrabold uppercase text-ink-900 sm:text-5xl">

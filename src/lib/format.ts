@@ -281,3 +281,20 @@ export function formatSeasonMonthRange(
   }
   return `${startLabel} – ${endLabel}`;
 }
+
+/**
+ * Returns a stable URL fragment anchor for a Masters program tier card
+ * (e.g., "masters-winter", "masters-spring", "masters-summer",
+ * "masters-october", "masters-full-year", "masters-learn-to-row").
+ */
+export function getMastersTierAnchor(tierName: string): string {
+  const lower = (tierName ?? '').toLowerCase();
+  if (lower.includes('learn-to-row') || lower.includes('learn to row')) return 'masters-learn-to-row';
+  if (lower.includes('full year')) return 'masters-full-year';
+  if (lower.includes('winter')) return 'masters-winter';
+  if (lower.includes('spring')) return 'masters-spring';
+  if (lower.includes('october')) return 'masters-october';
+  if (lower.includes('summer')) return 'masters-summer';
+  const slug = lower.replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  return `masters-${slug || 'season'}`;
+}

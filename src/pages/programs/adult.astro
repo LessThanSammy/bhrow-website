@@ -1,82 +1,206 @@
 ---
 import ProgramDetail from '../../components/ProgramDetail.astro';
+
+const regattaSeasons = [
+  {
+    season: 'Spring',
+    note: 'Registration fees included in Session 1 & Full Year.',
+    events: [
+      { name: 'Pittsford Regatta', timing: 'Late May' },
+      { name: 'Rockland Regatta', timing: 'Late June' },
+    ],
+  },
+  {
+    season: 'Summer / Early Fall',
+    note: 'Registration fees included in Session 2 & Full Year.',
+    events: [
+      { name: 'Towpath Regatta', timing: 'Mid–Late June' },
+      { name: 'Aqueduct Hat Race (with Aqueduct)', timing: 'Mid-August' },
+      { name: 'Head of the Hudson', timing: 'Mid–Late September' },
+      { name: 'Mohawk Fall Classic', timing: 'Late September', href: '/regatta' },
+    ],
+  },
+  {
+    season: 'Fall Add-On',
+    note: 'Registration fees included in October Add-On & Full Year.',
+    events: [
+      { name: 'Marathon Row', timing: 'Early October' },
+      { name: 'Head of the Charles (bid-dependent)', timing: 'Mid-October' },
+      { name: 'Head of the Fish', timing: 'Late October' },
+      { name: 'Pull the Plug Regatta', timing: 'Late October' },
+    ],
+  },
+  {
+    season: 'Winter (Indoor)',
+    note: 'Indoor erg regatta fees are separate.',
+    events: [
+      { name: 'Virtual HOCR 4702', timing: 'Late January' },
+      { name: 'Mohawk Meltdown', timing: 'Early March' },
+    ],
+  },
+];
 ---
 
 <ProgramDetail programSlug="adult">
   <div slot="extra">
-    <!-- New Masters Rower Callout -->
-    <section class="border-t border-border bg-maroon-50 py-10">
+    <!-- 2027 Schedule Confirmation Note -->
+    <section class="border-t border-border bg-white py-6">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col justify-between gap-5 rounded-xl border border-maroon-900/20 bg-white p-6 shadow-xs md:flex-row md:items-center sm:p-8">
-          <div class="max-w-2xl">
-            <h2 class="font-display text-2xl font-extrabold uppercase text-maroon-900 sm:text-3xl">
-              New to Rowing? Start With Masters Learn-to-Row
+        <p class="rounded-lg border border-border bg-surface px-4 py-3 text-xs leading-relaxed text-ink-700 sm:text-sm">
+          <strong class="text-ink-900">2027 Dates &amp; Fees Note:</strong> Spring, Summer/Early Fall, October Add-On, and Learn-to-Row details reflect our 2026 program structure and will be finalized in <strong>CrewLAB</strong> prior to each season.{' '}
+          <span class="text-ink-600">
+            (USRowing’s competitive Masters category begins at 21+, while BHRA welcomes all adult club rowers 18+.)
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- New Masters Rower Callout -->
+    <section id="masters-learn-to-row" class="scroll-mt-24 border-t border-border bg-maroon-50 py-12">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-6 rounded-xl border border-maroon-900/20 bg-white p-6 shadow-xs md:flex-row md:items-center sm:p-8">
+          <div class="max-w-3xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+              Beginners · Adults 18+
+            </p>
+            <h2 class="mt-1 font-display text-2xl font-extrabold uppercase text-maroon-900 sm:text-3xl">
+              Masters Learn-to-Row
             </h2>
-            <p class="mt-2 text-sm leading-relaxed text-ink-700">
-              Masters is USRowing’s designation for rowers 21 and older, and BHRA welcomes adult club members 18+. Experienced rowers can join Summer/Fall or Winter Indoor Masters; if you’re brand new to the sport, join our 6-week <strong>Masters Summer Learn-to-Row</strong> session (Tue &amp; Thu evenings, July–August) — the only prerequisite is the ability to swim!
+            <p class="mt-2 text-sm leading-relaxed text-ink-700 sm:text-base">
+              Brand new to rowing? Our <strong>6-week / 12-session summer program ($150)</strong> runs Tuesday &amp; Thursday evenings (6:00–8:00 PM; 2026 was Jul 7–Aug 13, 2027 dates TBD). Coaches cover proper rowing form, boathouse and river rules, and rowing terminology — plus you get <strong>2 free weeks</strong> to try out the Masters team and a discount on your first regular season!
+            </p>
+            <p class="mt-2 text-xs font-medium text-ink-600">
+              Only prerequisite: the ability to swim comfortably.
             </p>
           </div>
           <div class="shrink-0">
-            <a href="/programs/learn-to-row" class="btn-secondary">
-              Masters Learn-to-Row <span aria-hidden="true">→</span>
+            <a href="mailto:masters@bhrow.com?subject=Masters%20Learn-to-Row%20Inquiry" class="btn-primary">
+              Ask About Learn-to-Row
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Summer Racing Opportunities -->
+    <!-- 4-Season Masters Regatta Schedule -->
     <section class="border-t border-border bg-white py-14 sm:py-18">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
           <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
-            Summer &amp; Fall Racing Opportunities
+            4-Season Masters Regatta Schedule
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
-            Whether you row purely for fitness and camaraderie along our 10 miles of scenic Mohawk River water or love lining up at the start, BHRA Masters have fun, welcoming local racing options all season long.
+            Whether you row purely for fitness and camaraderie on the Mohawk River or love lining up at the start, BHRA Masters have welcoming local and regional racing options year-round. Schedule and participation are subject to change and announced in CrewLAB.
           </p>
         </div>
 
-        <div class="mt-8 grid gap-6 md:grid-cols-3">
-          <div class="rounded-xl border border-border bg-surface p-6">
-            <h3 class="font-display text-2xl font-bold uppercase text-ink-900">
-              Aqueduct Hat Race
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-700">
-              A spirited Capital Region summer tradition pairing mixed crews for a friendly, low-pressure race right on our home stretch of the Mohawk River.
+        <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {regattaSeasons.map((group) => {
+            const isHomeGroup = group.season === 'Summer / Early Fall';
+            return (
+              <div
+                class:list={[
+                  'flex flex-col justify-between rounded-xl border p-6',
+                  isHomeGroup
+                    ? 'border-maroon-900/25 bg-maroon-50/70'
+                    : 'border-border bg-surface',
+                ]}
+              >
+                <div>
+                  <h3 class="font-display text-2xl font-bold uppercase text-maroon-900">
+                    {group.season}
+                  </h3>
+                  <ul class="mt-4 space-y-2.5 border-t border-border pt-4 text-sm">
+                    {group.events.map((ev) => (
+                      <li class="flex flex-col gap-0.5">
+                        {ev.href ? (
+                          <a href={ev.href} class="font-semibold text-maroon-900 hover:underline">
+                            {ev.name}
+                          </a>
+                        ) : (
+                          <span class="font-semibold text-ink-900">{ev.name}</span>
+                        )}
+                        <span class="text-xs text-ink-600">{ev.timing}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p class="mt-4 border-t border-border/80 pt-3 text-xs leading-relaxed text-ink-600">
+                  {group.note}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Captain's Test & Boathouse Access -->
+    <section class="border-t border-border bg-surface py-14 sm:py-18">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-6 lg:grid-cols-12">
+          <div class="rounded-xl border border-border bg-white p-6 shadow-xs lg:col-span-7 sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+              Water Safety Qualification · $50 (Waived for Full Year Premium)
             </p>
+            <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900">
+              The Captain’s Test
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+              Administered by BHRA Head Coaches Matteo Rossini or Sean Jackson in <strong>May/June when the water is warm</strong>. The Captain’s Test is strongly encouraged for the entire Masters team to support safety on the water.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-ink-700">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold-500" aria-hidden="true"></span>
+                <span><strong>Two-part test:</strong> A written water-safety test plus an on-water flip/re-entry demonstration (climbing back into a boat after capsizing).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold-500" aria-hidden="true"></span>
+                <span><strong>Valid for life:</strong> Once passed, your qualification stays active unless revoked for unsafe behavior or incidents.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold-500" aria-hidden="true"></span>
+                <span><strong>Not yet qualified?</strong> Any Masters rower can still row during scheduled practices in a boat led by a Captain’s Test–qualified teammate.</span>
+              </li>
+            </ul>
           </div>
 
-          <div class="rounded-xl border border-border bg-surface p-6">
-            <h3 class="font-display text-2xl font-bold uppercase text-ink-900">
-              Head of the Hudson
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-700">
-              Test your endurance alongside regional Masters clubs on the Hudson River in Albany at one of the Northeast’s favorite early-fall regattas.
-            </p>
-          </div>
-
-          <div class="flex flex-col justify-between rounded-xl border border-maroon-900/20 bg-maroon-50 p-6">
+          <div class="flex flex-col justify-between rounded-xl border border-maroon-900/20 bg-maroon-900 p-6 text-white shadow-xs lg:col-span-5 sm:p-8">
             <div>
-              <h3 class="font-display text-2xl font-bold uppercase text-maroon-900">
-                Mohawk Fall Classic
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-ink-700">
-                Close out the season racing our home 3,700m head-race course past Freedom Park and Jumpin’ Jacks in front of the entire BHRA community.
+              <p class="text-xs font-bold uppercase tracking-wider text-gold-400">
+                Full Year Premium Perk
               </p>
+              <h3 class="mt-1 font-display text-2xl font-extrabold uppercase text-white sm:text-3xl">
+                Boathouse Key &amp; Non-Practice Rowing
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/85">
+                Full Year Premium members ($1,100) receive non-practice boathouse access outside of scheduled youth practices so you can get extra rows in on your own schedule.
+              </p>
+              <ul class="mt-4 space-y-2 text-sm text-white/90">
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" aria-hidden="true"></span>
+                  <span>At least one Captain’s Test–qualified rower must be in the boat.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" aria-hidden="true"></span>
+                  <span>Follow the 4-oar / 90-degree water-safety rule.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" aria-hidden="true"></span>
+                  <span>Sign the equipment use logbook before launching.</span>
+                </li>
+              </ul>
             </div>
-            <div class="mt-4 border-t border-maroon-900/15 pt-3">
-              <a href="/regatta" class="text-sm font-semibold text-maroon-900 hover:underline">
-                Mohawk Fall Classic Details <span aria-hidden="true">→</span>
-              </a>
-            </div>
+            <p class="mt-5 border-t border-white/15 pt-4 text-xs text-white/80">
+              Coxswains are always welcome at no extra cost — managed by our coaching staff.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- What You'll Need to Bring & Weather Policy -->
-    <section class="border-t border-border bg-surface py-14 sm:py-18">
+    <section class="border-t border-border bg-white py-14 sm:py-18">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
           <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
@@ -85,14 +209,14 @@ import ProgramDetail from '../../components/ProgramDetail.astro';
         </div>
 
         <div class="mt-8 grid gap-6 lg:grid-cols-2">
-          <div class="rounded-xl border border-border bg-white p-6 sm:p-8">
+          <div class="rounded-xl border border-border bg-surface p-6 sm:p-8">
             <h3 class="font-display text-2xl font-bold uppercase text-maroon-900">
               What You'll Need to Bring
             </h3>
             <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-700">
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold-500" aria-hidden="true"></span>
-                <span><strong>Fitted athletic apparel:</strong> Snug shorts/leggings and fitted tops (moisture-wicking layers for cooler mornings or September evenings) so fabric doesn’t snag on oar handles or tracks.</span>
+                <span><strong>Fitted athletic apparel:</strong> Snug shorts/leggings and fitted tops (moisture-wicking layers for cooler mornings or October evenings) so fabric doesn’t snag on oar handles or tracks.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold-500" aria-hidden="true"></span>
@@ -104,12 +228,12 @@ import ProgramDetail from '../../components/ProgramDetail.astro';
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold-500" aria-hidden="true"></span>
-                <span><strong>Ability to swim:</strong> All Masters rowers must be able to swim comfortably and maintain an active USRowing Basic Membership (Club Code <code class="rounded bg-surface px-1.5 py-0.5 font-semibold text-maroon-900">XA7BH</code>).</span>
+                <span><strong>Ability to swim:</strong> All Masters rowers must be able to swim comfortably and maintain an active USRowing Basic Membership (Club Code <code class="rounded bg-white px-1.5 py-0.5 font-semibold text-maroon-900">XA7BH</code>).</span>
               </li>
             </ul>
           </div>
 
-          <div class="flex flex-col justify-between rounded-xl border border-border bg-white p-6 sm:p-8">
+          <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 sm:p-8">
             <div>
               <h3 class="font-display text-2xl font-bold uppercase text-maroon-900">
                 Weather &amp; River Conditions Policy
@@ -120,7 +244,7 @@ import ProgramDetail from '../../components/ProgramDetail.astro';
               <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-700">
                 <li class="flex items-start gap-2.5">
                   <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-maroon-900" aria-hidden="true"></span>
-                  <span><strong>Indoor backup:</strong> When water conditions aren’t safe, sessions can shift indoors to our heated Concept2 ergometer room at the boathouse.</span>
+                  <span><strong>Indoor backup:</strong> When water conditions aren’t safe (or on winter snow days), workouts shift indoors or are shared digitally for at-home training.</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-maroon-900" aria-hidden="true"></span>
@@ -128,7 +252,7 @@ import ProgramDetail from '../../components/ProgramDetail.astro';
                 </li>
               </ul>
             </div>
-            <p class="mt-6 rounded-lg bg-surface px-4 py-3 text-xs font-medium text-ink-600">
+            <p class="mt-6 rounded-lg bg-white px-4 py-3 text-xs font-medium text-ink-600">
               Questions about Masters rowing? Reach out to Masters Coordinator Larry Smith at{' '}
               <a href="mailto:masters@bhrow.com" class="font-semibold text-maroon-900 hover:underline">
                 masters@bhrow.com

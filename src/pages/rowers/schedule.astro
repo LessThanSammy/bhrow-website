@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import JumpToNav from '../../components/JumpToNav.astro';
 import { findSyncedGallery, getRegattasAndResults, getSiteAndNews, getSyncedMedia } from '../../lib/cms';
 import { formatDateRange } from '../../lib/format';
 
@@ -83,17 +84,14 @@ const getRegattaThumbs = (regatta: { slug: string; name: string; photo_folder_sl
           Track upcoming BHRA races, browse official results, explore curated highlight galleries &amp; full Google Photos albums, and stay synced with the public club calendar.
         </p>
 
-        <div class="mt-7 flex flex-wrap gap-2.5">
-          <a href="#upcoming" class="btn-on-dark px-4 py-2 text-xs tabular-nums">
-            Upcoming Regattas ({upcomingRegattas.length})
-          </a>
-          <a href="#results" class="btn-ghost-on-dark px-4 py-2 text-xs tabular-nums">
-            Completed Results ({completedRegattas.length})
-          </a>
-          <a href="#calendar" class="btn-ghost-on-dark px-4 py-2 text-xs">
-            BHRA Public Calendar
-          </a>
-        </div>
+        <JumpToNav
+          class="mt-7"
+          items={[
+            { href: '#upcoming', label: `Upcoming Regattas (${upcomingRegattas.length})` },
+            { href: '#results', label: `Completed Results (${completedRegattas.length})` },
+            { href: '#calendar', label: 'BHRA Public Calendar' },
+          ]}
+        />
       </div>
     </div>
   </section>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import JumpToNav from '../components/JumpToNav.astro';
 import { findSyncedAsset, getSiteAndNews, getSponsorsAndSupport, getSyncedMedia } from '../lib/cms';
 import { isPlaceholderValue } from '../lib/format';
 
@@ -25,14 +26,13 @@ const venmoIsPlaceholder = isPlaceholderValue(siteConfig.venmo_handle);
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
         Burnt Hills Rowing Association is a registered 501(c)(3) nonprofit organization. Every contribution directly supports racing shells, oars, dock maintenance, safety launches, and need-based youth scholarships.
       </p>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a href="#donate" class="btn-on-dark">
-          Make a Donation <span aria-hidden="true">↓</span>
-        </a>
-        <a href="#sponsors" class="btn-ghost-on-dark">
-          View Club Sponsors
-        </a>
-      </div>
+      <JumpToNav
+        class="mt-7"
+        items={[
+          { href: '#donate', label: 'Make a Donation' },
+          { href: '#sponsors', label: 'View Club Sponsors' },
+        ]}
+      />
     </div>
   </section>
 

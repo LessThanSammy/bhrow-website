@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import JumpToNav from '../../components/JumpToNav.astro';
 import { getSiteAndNews } from '../../lib/cms';
 import { isPlaceholderValue } from '../../lib/format';
 
@@ -157,13 +158,10 @@ const categorySubtitles: Record<string, string> = {
           Your day-to-day command center for CrewLAB, regatta schedules, handbook &amp; USRowing links, live Mohawk River conditions, boathouse pickup rules, team uniforms, and family volunteering.
         </p>
 
-        <!-- Sub-section Nav Pills -->
+        <!-- Cross-page Quick Links (separated from in-page jump links) -->
         <div class="mt-7 flex flex-wrap gap-2.5">
-          <a href="/rowers/schedule" class="btn-on-dark px-4 py-2 text-xs">
-            Regatta Schedule &amp; Results <span aria-hidden="true">→</span>
-          </a>
-          <a href="#boathouse-pickup" class="btn-ghost-on-dark px-4 py-2 text-xs">
-            Boathouse Pickup Map
+          <a href="/rowers/schedule" class="btn-ghost-on-dark px-4 py-2 text-xs">
+            Regatta Schedule &amp; Results
           </a>
           <a href="/conditions" class="btn-ghost-on-dark px-4 py-2 text-xs">
             Live River Conditions
@@ -177,6 +175,13 @@ const categorySubtitles: Record<string, string> = {
             </a>
           )}
         </div>
+
+        <JumpToNav
+          class="mt-6"
+          items={[
+            { href: '#boathouse-pickup', label: 'Boathouse Pickup Map' },
+          ]}
+        />
       </div>
     </div>
   </section>

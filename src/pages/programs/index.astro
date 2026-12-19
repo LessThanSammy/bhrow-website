@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import JumpToNav from '../../components/JumpToNav.astro';
 import { getProgramsAndCoaches, getSiteAndNews } from '../../lib/cms';
 import {
   formatSeasonMonthRange,
+  getMastersTierAnchor,
   getProgramStatusBadgeClass,
   sortProgramsChronologically,
 } from '../../lib/format';
@@ -20,6 +22,9 @@ const youthSeasons = sortProgramsChronologically(
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
 );
 const mastersProgram = findProgram('adult');
+const mastersTiers = programTiers
+  .filter((t) => t.program_slug === 'adult' && t.active)
+  .sort((a, b) => a.order - b.order);
 
 const tiersFor = (slug: string) =>
   programTiers
@@ -59,7 +64,7 @@ const crewlabClubHighlights = [
 
 <BaseLayout
   title="Programs"
-  description="Explore Burnt Hills Rowing Association (BHROW) programs: Summer Learn-to-Row camps, 4-season Youth racing & training (grades 7–12), and Masters rowing on 10 miles of the Mohawk River."
+  description="Explore Burnt Hills Rowing Association (BHROW) programs: Youth Learn-to-Row & 4-season racing (grades 7–12), plus year-round Masters rowing (adults 18+) on the Mohawk River."
 >
   <!-- Deep Spartan Maroon Header -->
   <section class="relative overflow-hidden bg-maroon-900 text-white">
@@ -72,43 +77,45 @@ const crewlabClubHighlights = [
         Rowing Programs for Every Season &amp; Skill Level
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-        From first-time Learn-to-Row summer camps to 4-season youth rowing (grades 7–12) and Masters crews (21+ USRowing; club open to adults 18+) on 10 miles of Mohawk River water.
+        From first-time Learn-to-Row sessions to four-season youth racing (grades 7–12) and year-round Masters crews (adults 18+) on the Mohawk River.
       </p>
 
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href="#beginner" class="btn-on-dark">
-          New to Rowing? Start Here <span aria-hidden="true">→</span>
-        </a>
-        <a href="#youth-seasons" class="btn-ghost-on-dark">
-          4 Youth Seasons
-        </a>
-        <a href="#masters" class="btn-ghost-on-dark">
-          Masters Rowing
-        </a>
-      </div>
+      <JumpToNav
+        items={[
+          { href: '#youth', label: 'Youth Rowing' },
+          { href: '#masters', label: 'Masters Rowing' },
+          { href: '#crewlab', label: 'Why CrewLAB' },
+        ]}
+      />
     </div>
   </section>
 
-  <!-- GROUP 1: Beginner / Learn to Row -->
-  {beginnerProgram && (
-    <section id="beginner" class="scroll-mt-20 bg-white py-14 sm:py-18">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
-            Beginner Rowing
+  <!-- GROUP 1: Youth Rowing (Learn-to-Row + 4 Youth Seasons) -->
+  <section id="youth" class="scroll-mt-20 border-b border-border bg-surface py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+            Grades 7–12 · Beginners &amp; Returning Athletes
+          </p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            Youth Rowing
           </h2>
-          <p class="text-sm text-ink-600">
-            Most BHRA athletes started with zero rowing experience.
+          <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+            Most BHRA athletes started with zero rowing experience. Start with a summer Learn-to-Row camp and progress across all four seasons on the Mohawk River and in our indoor training facility. Spring is affiliated with BH-BL Schools; Fall, Winter, Summer, and Learn-to-Row welcome youth athletes from across the Capital Region.
           </p>
         </div>
+        <a href="/rowers/faqs" class="text-sm font-semibold text-maroon-900 hover:underline">
+          First-time family? Read our FAQs <span aria-hidden="true">→</span>
+        </a>
+      </div>
 
-        <article class="mt-8 overflow-hidden rounded-2xl border border-maroon-900/20 bg-surface shadow-xs transition-shadow hover:shadow-md">
+      <!-- Youth Learn-to-Row Featured Entry Card -->
+      {beginnerProgram && (
+        <article class="mt-8 overflow-hidden rounded-2xl border border-maroon-900/20 bg-white shadow-xs transition-shadow hover:shadow-md">
           <div class="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:p-10">
             <div class="lg:col-span-8">
-              <h3 class="font-display text-3xl font-extrabold uppercase text-maroon-900 sm:text-4xl">
-                {beginnerProgram.title}
-              </h3>
-              <div class="mt-2.5 flex flex-wrap items-center gap-2.5">
+              <div class="flex flex-wrap items-center gap-2.5">
                 <span class="rounded-md bg-maroon-900 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
                   {beginnerProgram.season_label}
                 </span>
@@ -121,8 +128,11 @@ const crewlabClubHighlights = [
                   {beginnerProgram.status}
                 </span>
               </div>
+              <h3 class="mt-3 font-display text-3xl font-extrabold uppercase text-maroon-900 sm:text-4xl">
+                {beginnerProgram.title}
+              </h3>
 
-              <p class="mt-4 text-base leading-relaxed text-ink-700">
+              <p class="mt-3 text-base leading-relaxed text-ink-700">
                 {beginnerProgram.short_desc}
               </p>
 
@@ -136,54 +146,48 @@ const crewlabClubHighlights = [
                   <dd class="mt-1 font-medium text-ink-900">{beginnerProgram.schedule_summary}</dd>
                 </div>
                 <div>
-                  <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Who Can Join</dt>
+                  <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Eligibility</dt>
                   <dd class="mt-1 font-medium text-ink-900">{beginnerProgram.grades_or_age}</dd>
                 </div>
               </dl>
             </div>
 
-            <div class="flex flex-col justify-between rounded-xl bg-white p-6 lg:col-span-4">
+            <div class="flex flex-col justify-between rounded-xl bg-surface p-6 lg:col-span-4">
               <div>
                 <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
-                  Included Sessions
+                  Youth Sessions
                 </p>
                 <ul class="mt-3 space-y-2.5 text-sm text-ink-700">
                   {tiersFor('learn-to-row').map((tier) => (
                     <li class="flex items-start justify-between gap-2 border-b border-border/60 pb-2 last:border-b-0 last:pb-0">
                       <span class="font-medium text-ink-900">{tier.tier_name}</span>
-                      <span class="shrink-0 tabular-nums font-semibold text-maroon-900">{tier.price}</span>
+                      <span class="shrink-0 font-semibold text-maroon-900 tabular-nums">{tier.price}</span>
                     </li>
                   ))}
                 </ul>
               </div>
               <div class="mt-6 flex flex-col gap-2.5">
                 <a href="/programs/learn-to-row" class="btn-primary w-full">
-                  Explore Learn to Row <span aria-hidden="true">→</span>
-                </a>
-                <a href="/rowers/faqs" class="text-center text-xs font-semibold text-maroon-900 hover:underline">
-                  First-time family? Read our FAQs <span aria-hidden="true">→</span>
+                  Explore Youth Learn to Row
                 </a>
               </div>
             </div>
           </div>
         </article>
-      </div>
-    </section>
-  )}
+      )}
 
-  <!-- GROUP 2: 4 Youth Seasons (Chronological Order) -->
-  <section id="youth-seasons" class="scroll-mt-20 border-y border-border bg-surface py-14 sm:py-18">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
-          Four Youth Rowing Seasons
-        </h2>
-        <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
-          Train across all four seasons on 10 miles of the Mohawk River and in our heated 4,500 sq ft indoor facility — ordered chronologically from our current and upcoming seasons. Spring is affiliated with BH-BL Schools; Fall, Winter, and Summer welcome youth athletes from across the Capital Region.
-        </p>
-      </div>
+      <!-- Four Youth Seasons (Chronological Order) -->
+      <div class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-display text-2xl font-extrabold uppercase text-ink-900 sm:text-3xl">
+            Four Youth Rowing Seasons
+          </h3>
+          <p class="text-xs font-medium text-ink-600">
+            Ordered chronologically starting with current &amp; upcoming seasons
+          </p>
+        </div>
 
-      <div class="mt-10 grid gap-6 md:grid-cols-2" data-youth-seasons>
+        <div class="mt-6 grid gap-6 md:grid-cols-2" data-youth-seasons>
         {youthSeasons.map((program) => {
           const tiers = tiersFor(program.slug);
           const monthRange = formatSeasonMonthRange(program.start_date, program.end_date, '');
@@ -259,91 +263,98 @@ const crewlabClubHighlights = [
             </article>
           );
         })}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- GROUP 3: Masters Rowing -->
+  <!-- GROUP 2: Masters Rowing (4 Seasons + Full Year + Learn-to-Row) -->
   {mastersProgram && (
     <section id="masters" class="scroll-mt-20 bg-white py-14 sm:py-18">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          <div class="max-w-3xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+              Adults 18+ · Beginners &amp; Experienced Rowers
+            </p>
+            <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
               Masters Rowing
             </h2>
-            <p class="mt-1 text-sm text-ink-600">
-              Masters is USRowing’s designation for rowers 21+, and BHRA welcomes adult club members 18+.
+            <p class="mt-2 text-sm leading-relaxed text-ink-700 sm:text-base">
+              Open to adult rowers 18+ across four year-round seasons on the Mohawk River and indoors through winter — with regatta fees included in on-water sessions, a Full Year Premium membership option, and summer Masters Learn-to-Row for beginners.
             </p>
           </div>
-          <a href="/programs/learn-to-row" class="text-sm font-semibold text-maroon-900 hover:underline">
-            Brand new adult rower? See Masters Learn-to-Row <span aria-hidden="true">→</span>
+          <a href="/programs/adult" class="btn-primary shrink-0">
+            Full Masters Details
           </a>
         </div>
 
-        <article class="mt-8 rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-8 lg:p-10">
-          <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div class="lg:col-span-8">
-              <h3 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
-                {mastersProgram.title}
-              </h3>
-              <div class="mt-2.5 flex flex-wrap items-center gap-2.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-maroon-700">
-                  {mastersProgram.season_label}
-                </span>
-                <span
-                  class:list={[
-                    'rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider',
-                    getProgramStatusBadgeClass(mastersProgram.status),
-                  ]}
-                >
-                  {mastersProgram.status}
-                </span>
-              </div>
-
-              <p class="mt-4 text-base leading-relaxed text-ink-700">
-                {mastersProgram.short_desc}
-              </p>
-
-              <dl class="mt-6 grid gap-4 border-t border-border pt-5 text-sm sm:grid-cols-3">
+        <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {mastersTiers.map((tier) => {
+            const isFullYear = tier.tier_name.toLowerCase().includes('full year');
+            const isLTR = tier.tier_name.toLowerCase().includes('learn-to-row');
+            const cardHref = `/programs/adult#${getMastersTierAnchor(tier.tier_name)}`;
+            return (
+              <article
+                class:list={[
+                  'flex flex-col justify-between rounded-xl border p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md',
+                  isFullYear
+                    ? 'border-maroon-900/40 bg-maroon-50/70'
+                    : isLTR
+                      ? 'border-gold-500/50 bg-surface'
+                      : 'border-border bg-surface hover:border-maroon-900/30',
+                ]}
+              >
                 <div>
-                  <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Seasons</dt>
-                  <dd class="mt-1 font-medium text-ink-900">{mastersProgram.dates_summary}</dd>
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-display text-2xl font-bold uppercase leading-tight text-ink-900">
+                      {tier.tier_name}
+                    </h3>
+                    <span class="shrink-0 rounded-md bg-white px-2.5 py-1 text-xs font-bold text-maroon-900 tabular-nums border border-border">
+                      {tier.price}
+                    </span>
+                  </div>
+                  <p class="mt-1.5 text-xs font-bold uppercase tracking-wider text-maroon-700">
+                    {isFullYear ? 'Best Value · All 4 Seasons' : isLTR ? 'New to Rowing · Beginners' : tier.grades}
+                  </p>
+                  <dl class="mt-4 space-y-2 border-t border-border pt-3 text-xs sm:text-sm">
+                    <div class="flex flex-col gap-0.5">
+                      <dt class="font-semibold text-ink-600">Dates</dt>
+                      <dd class="font-medium text-ink-900">{tier.dates}</dd>
+                    </div>
+                    <div class="flex flex-col gap-0.5">
+                      <dt class="font-semibold text-ink-600">Schedule</dt>
+                      <dd class="font-medium text-ink-900">{tier.practice_times}</dd>
+                    </div>
+                  </dl>
+                  {tier.notes && (
+                    <p class="mt-3 text-xs leading-relaxed text-ink-700">
+                      {tier.notes}
+                    </p>
+                  )}
                 </div>
-                <div>
-                  <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Practices</dt>
-                  <dd class="mt-1 font-medium text-ink-900">{mastersProgram.schedule_summary}</dd>
+                <div class="mt-5 border-t border-border pt-3">
+                  <a href={cardHref} class="text-xs font-bold uppercase tracking-wider text-maroon-900 hover:underline">
+                    {isLTR ? 'Masters Learn-to-Row Details' : 'View Season & Register'}
+                  </a>
                 </div>
-                <div>
-                  <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Contact</dt>
-                  <dd class="mt-1 font-medium text-maroon-900">
-                    <a href={`mailto:${mastersProgram.contact_email}`} class="hover:underline">
-                      {mastersProgram.contact_email}
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-            </div>
+              </article>
+            );
+          })}
+        </div>
 
-            <div class="flex flex-col gap-3 rounded-xl bg-white p-6 lg:col-span-4">
-              <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
-                Water, Indoor Winter &amp; Local Racing
-              </p>
-              <p class="text-sm leading-relaxed text-ink-700">
-                Row 10 miles of scenic Mohawk River water in summer/fall, stay strong with Winter Masters indoor training, and join optional racing at the Aqueduct Hat Race, Head of the Hudson, and Mohawk Fall Classic.
-              </p>
-              <a href="/programs/adult" class="btn-primary mt-2 w-full">
-                Masters Rowing Details <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </article>
+        <p class="mt-5 text-xs text-ink-600">
+          Questions about Masters rowing? Email Masters Coordinator Larry Smith at{' '}
+          <a href={`mailto:${mastersProgram.contact_email}`} class="font-semibold text-maroon-900 hover:underline">
+            {mastersProgram.contact_email}
+          </a>.
+        </p>
       </div>
     </section>
   )}
 
   <!-- WHY CREWLAB (Slide 13 Highlights) -->
-  <section class="border-t border-border bg-surface py-14 sm:py-18">
+  <section id="crewlab" class="scroll-mt-20 border-t border-border bg-surface py-14 sm:py-18">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
         <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">

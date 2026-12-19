@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import JumpToNav from '../components/JumpToNav.astro';
 import { findSyncedAsset, getRegattasAndResults, getSiteAndNews, getSyncedMedia } from '../lib/cms';
 
 const { mohawkFallClassic } = getRegattasAndResults();
@@ -177,33 +178,15 @@ const volunteerRoles = [
         </div>
 
         <!-- Quick Audience Jump Nav -->
-        <div class="mt-10 flex flex-wrap items-center gap-2.5 border-t border-white/15 pt-6 text-xs font-semibold uppercase tracking-wider">
-          <span class="mr-1 text-white/75">Jump to:</span>
-          <a
-            href="#competitors"
-            class="inline-flex min-h-[44px] items-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-white transition-colors hover:bg-white/20"
-          >
-            Visiting Teams &amp; Coaches
-          </a>
-          <a
-            href="#spectators"
-            class="inline-flex min-h-[44px] items-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-white transition-colors hover:bg-white/20"
-          >
-            Spectators &amp; Families
-          </a>
-          <a
-            href="#volunteers"
-            class="inline-flex min-h-[44px] items-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-white transition-colors hover:bg-white/20"
-          >
-            Volunteers
-          </a>
-          <a
-            href="#photos"
-            class="inline-flex min-h-[44px] items-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-white transition-colors hover:bg-white/20"
-          >
-            Photo Archive
-          </a>
-        </div>
+        <JumpToNav
+          class="mt-10"
+          items={[
+            { href: '#competitors', label: 'Visiting Teams & Coaches' },
+            { href: '#spectators', label: 'Spectators & Families' },
+            { href: '#volunteers', label: 'Volunteers' },
+            { href: '#photos', label: 'Photo Archive' },
+          ]}
+        />
       </div>
     </div>
   </section>

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getProgramsAndCoaches, getSiteAndNews } from '../lib/cms';
 import {
   formatSeasonMonthRange,
+  getMastersTierAnchor,
   getProgramStatusBadgeClass,
   hasLiveRegistrationUrl,
 } from '../lib/format';
@@ -247,8 +248,14 @@ const checklistSteps: ChecklistStep[] = program.requires_school_reg
         >
           {tiers.map((tier) => {
             const canRegisterLive = hasLiveRegistrationUrl(program.status, tier.crewlab_url);
+            const rawAnchor = isMastersProgram ? getMastersTierAnchor(tier.tier_name) : undefined;
+            // Avoid colliding with the dedicated #masters-learn-to-row section on /programs/adult
+            const tierAnchorId = rawAnchor === 'masters-learn-to-row' ? 'masters-learn-to-row-tier' : rawAnchor;
             return (
-              <article class="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 shadow-xs transition-shadow hover:shadow-md sm:p-8">
+              <article
+                id={tierAnchorId}
+                class="scroll-mt-24 flex flex-col justify-between rounded-xl border border-border bg-surface p-6 shadow-xs transition-all hover:shadow-md target:border-maroon-900 target:ring-2 target:ring-maroon-900/20 sm:p-8"
+              >
                 <div>
                   <h4 class="font-display text-2xl font-bold uppercase text-ink-900 sm:text-3xl">
                     {tier.tier_name}

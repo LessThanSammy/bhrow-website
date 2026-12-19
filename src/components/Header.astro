@@ -46,16 +46,16 @@ const navItems: NavItem[] = [
     wide: true,
     groups: [
       {
-        heading: 'Start Here',
+        heading: 'Programs Overview',
         links: [
           { label: 'All Programs Overview', href: '/programs', featured: true },
-          { label: 'Learn to Row', href: '/programs/learn-to-row', meta: 'Youth & Masters', primary: true },
         ],
       },
       {
         heading: 'Youth Program · Grades 7–12',
         indented: true,
         links: [
+          { label: 'Youth Learn-to-Row', href: '/programs/learn-to-row', meta: 'Jul–Aug', primary: true },
           { label: 'Winter Indoor Training', href: '/programs/winter', meta: 'Dec–Feb' },
           { label: 'Spring Youth Racing', href: '/programs/spring', meta: 'Mar–Jun' },
           { label: 'Summer Competitive', href: '/programs/summer', meta: 'Jul–Aug' },
@@ -64,7 +64,11 @@ const navItems: NavItem[] = [
       },
       {
         heading: 'Masters · Adults 18+',
-        links: [{ label: 'Masters Rowing', href: '/programs/adult', meta: 'On-Water & Indoor', primary: true }],
+        indented: true,
+        links: [
+          { label: 'Masters Rowing (4 Seasons)', href: '/programs/adult', meta: 'Year-Round', primary: true },
+          { label: 'Masters Learn-to-Row', href: '/programs/adult#masters-learn-to-row', meta: 'Jul–Aug' },
+        ],
       },
     ],
   },
