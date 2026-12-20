@@ -6,6 +6,17 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
+## [0.8.0] — 2026-12-19 *(Beta — Phase 4: Cross-Site Heritage, Founding Values & Conversion Polish)*
+
+### Added
+- **Home (`/`) & Learn-to-Row (`/programs/learn-to-row`):** Highlighted Harry Darling's founding promise (*No Cuts · No Tryouts · Everyone Races*), the Judson Lee Rudgers Scholarship's 20+ rower impact, and parent/past-president community quotes from Brandon Cheely and Martha Flacke.
+- **About (`/about`) & Coaches (`/about/coaches`):** Added Harry Darling's college-visit boathouse quote, credited Patrick Calvin Breslin '05, the Breslin Family, Turner Construction, and Canadian Olympic S&C Coach Ed McNeely, M.Sc., and highlighted BHRA's 30+ year *Coaches From Within* tradition.
+- **Winter Training (`/programs/winter`):** Credited Ed McNeely, M.Sc.'s Olympic-designed facility and highlighted multi-sport BH-BL winter participation (Field Hockey, Lacrosse, Wrestling, Swimming, Football).
+- **Mohawk Fall Classic (`/regatta`):** Added a *25 Years of Autumn Racing on the Mohawk* heritage timeline (2001 Spartan Sweepstakes 12,000m → 2009 3,700m → 2013 Freedom Park/Jumpin' Jack's → 2016 Mohawk Fall Classic → ~200 boats).
+- **Support & Donate (`/support`):** Added Martha Flacke's *"amazing families"* quote, updated scholarship impact (`20+` athletes supported), and added a **Dedicate a Racing Shell** callout linking to `/about/fleet`.
+
+---
+
 ## [0.7.0] — 2026-12-19 *(Beta — Phase 3: Championship Honor Roll & Graduated Alumni Rosters)*
 
 ### Added

@@ -63,6 +63,29 @@ const highlightPhotos =
       }))
     : fallbackHighlightPhotos;
 
+const regattaHeritage = [
+  {
+    year: '2001',
+    title: 'Inaugural Spartan Sweepstakes',
+    detail: 'First raced October 14, 2001 to keep junior crews racing on the Mohawk — an epic 12,000-meter course from the BHRA Boathouse around the Isle of the Cayugas and back.',
+  },
+  {
+    year: '2009',
+    title: '3,700m Format Doubles Entries',
+    detail: 'Shortened to a standard 3,700m head-race distance, immediately doubling regatta entries from 44 boats in 2008 to 88 in 2009.',
+  },
+  {
+    year: '2013',
+    title: "Move to Jumpin' Jack's & Freedom Park",
+    detail: 'Relocated to Scotia’s riverfront parklands to give visiting teams expansive trailer staging and unobstructed 500m shoreline spectator viewing.',
+  },
+  {
+    year: '2016–2017',
+    title: 'Mohawk Fall Classic & ~200 Boats',
+    detail: 'Renamed the Mohawk Fall Classic Regatta in 2016 and surged to nearly 200 racing shells in 2017 — growing into one of Upstate NY’s premier autumn regattas.',
+  },
+];
+
 const volunteerRoles = [
   {
     title: 'Launch & Recovery Docks',
@@ -183,6 +206,7 @@ const volunteerRoles = [
           items={[
             { href: '#competitors', label: 'Visiting Teams & Coaches' },
             { href: '#spectators', label: 'Spectators & Families' },
+            { href: '#heritage', label: 'Regatta Heritage' },
             { href: '#volunteers', label: 'Volunteers' },
             { href: '#photos', label: 'Photo Archive' },
           ]}
@@ -394,6 +418,33 @@ const volunteerRoles = [
           </p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- REGATTA HERITAGE (Since 2001) -->
+  <section id="heritage" class="scroll-mt-24 border-b border-border bg-white py-14 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+          Since October 14, 2001 · By Harry J. Darling &amp; Dan Anderson
+        </p>
+        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          25 Years of Autumn Racing on the Mohawk
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink-700 sm:text-base">
+          What began as a grassroots “juniors-only” 12,000m race launched from our Alplaus Boathouse has grown into a premier Northeast fall head race welcoming Junior, Collegiate, and Masters crews.
+        </p>
+      </div>
+
+      <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {regattaHeritage.map((item) => (
+          <li class="rounded-xl border border-border bg-surface p-5">
+            <span class="font-display text-2xl font-extrabold text-maroon-900 tabular-nums">{item.year}</span>
+            <h3 class="mt-1 font-display text-xl font-bold uppercase text-ink-900">{item.title}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-ink-700">{item.detail}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
