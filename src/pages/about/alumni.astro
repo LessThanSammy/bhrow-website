@@ -214,6 +214,19 @@ const medalBadgeClass = (medal: string) => {
                 “{alum.quote}”
               </blockquote>
             )}
+            {alum.slug === 'stephen-ives' && (
+              <div class="mt-4 pt-3 border-t border-border/70">
+                <a
+                  href="/docs/steve-30th-speech.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 hover:underline"
+                >
+                  <span>Read Full 30th Anniversary Speech: “How Rowing Steered My Life” (PDF)</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            )}
           </article>
         ))}
 

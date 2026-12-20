@@ -6,6 +6,13 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
+## [0.8.1] — 2026-12-19 *(Beta Fix — Link Original 30th Anniversary Program & Speech PDFs)*
+
+### Added
+- **30th Anniversary Original PDFs (`/docs/` & Drive `documents/`):** Added clean copies of `bhra-30th-program.pdf` and all 5 speaker speeches (`harry-30th-speech.pdf`, `martha-30th-speech.pdf`, `steve-30th-speech.pdf`, `brandon-30th-speech.pdf`, `paul-30th-dedication-speech.pdf`) to `public/docs/` and Google Drive `documents/`, linked directly from `/about/history` (`#30th-anniversary`), `/about/alumni` (Dr. Stephen Ives '01), and documented in `00_README_Documents_Guide.md`. *(Per club privacy policy, `BHRA History 2023.pdf` remains held offline until `Current_Athletes_Audit` permissions are completed.)*
+
+---
+
 ## [0.8.0] — 2026-12-19 *(Beta — Phase 4: Cross-Site Heritage, Founding Values & Conversion Polish)*
 
 ### Added

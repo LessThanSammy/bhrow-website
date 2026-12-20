@@ -23,6 +23,12 @@ These exact filenames are already linked across the Registration Checklists, Row
 | Filename in `documents/` | Live Website URL | Where It Is Linked |
 | :--- | :--- | :--- |
 | **`bhra-handbook.pdf`** | `/docs/bhra-handbook.pdf` | Rowers Hub, FAQs, Resources |
+| **`bhra-30th-program.pdf`** | `/docs/bhra-30th-program.pdf` | Club History (`#30th-anniversary`) |
+| **`harry-30th-speech.pdf`** | `/docs/harry-30th-speech.pdf` | Club History (`#30th-anniversary`) |
+| **`martha-30th-speech.pdf`** | `/docs/martha-30th-speech.pdf` | Club History (`#30th-anniversary`) |
+| **`steve-30th-speech.pdf`** | `/docs/steve-30th-speech.pdf` | Club History & Alumni Showcase |
+| **`brandon-30th-speech.pdf`** | `/docs/brandon-30th-speech.pdf` | Club History (`#30th-anniversary`) |
+| **`paul-30th-dedication-speech.pdf`** | `/docs/paul-30th-dedication-speech.pdf` | Club History (Anderson Boat Dedication) |
 
 ### Retired Forms (No Longer Linked)
 
