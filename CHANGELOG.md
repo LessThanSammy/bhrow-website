@@ -6,6 +6,15 @@ All notable updates to the Burnt Hills Rowing Association (BHROW) website are tr
 
 ---
 
+## [0.7.0] — 2026-12-19 *(Beta — Phase 3: Championship Honor Roll & Graduated Alumni Rosters)*
+
+### Added
+- **30-Year Historical Archive (`src/data/history-archive.json`):** Structured 1994–2023 club records from *BHRA History 2023* — 24 NY State Championship crews with full winning lineups, 52 National & International podiums/finals (SRAA Nationals, USRowing Youth & Club Nationals, Royal Canadian Henley, CSSRA, Head of the Charles, Head of the Fish), 27 NYS medal boat classes, 14 Section II Championships, and 30 seasons of graduated alumni rosters (Classes of 1994–2026 only).
+- **Interactive Championship Honor Roll (`/about/alumni`):** Added a 4-stat trophy strip, 3 tabbed views (`NY State Champions`, `National & International`, `NYS Medals & Section II`), and instant search across athletes, boat classes, and years.
+- **Graduated Alumni Rosters Archive & First Legacy Rower Spotlight (`/about/alumni`):** Added a collapsible, searchable 30-season roster directory with instant name highlighting (strictly excluding current high school classes `'27` and `'28`, which remain private in `Current_Athletes_Audit`) and a multi-generational spotlight honoring first legacy rower Isabel Sisson '20 and founding member Emily (Delgado) Sisson '94.
+
+---
+
 ## [0.6.0] — 2026-12-19 *(Beta — Phase 2: Photo-Ready Named Fleet & Shell Review)*
 
 ### Added

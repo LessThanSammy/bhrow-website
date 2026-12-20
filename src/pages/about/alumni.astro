@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CollegiateDestinationsWall from '../../components/CollegiateDestinationsWall.astro';
+import JumpToNav from '../../components/JumpToNav.astro';
+import historyArchive from '../../data/history-archive.json';
 import {
   findSyncedGallery,
   getProgramsAndCoaches,
@@ -20,9 +22,22 @@ const nationalTeam = activeAlumni.filter((a) => isNationalTeam(a.group));
 const alumniStories = activeAlumni.filter((a) => !isNationalTeam(a.group));
 const activeMedalists = medalists.filter((m) => m.active);
 
+const {
+  nysChampions,
+  nationalInternationalResults,
+  nysMedalsByEvent,
+  sectionIIChampions,
+  graduatedRosters,
+} = historyArchive;
+
+const totalNatIntlEntries = nationalInternationalResults.reduce(
+  (sum, group) => sum + group.entries.length,
+  0
+);
+
 const medalBadgeClass = (medal: string) => {
   const m = medal.toLowerCase();
-  if (m.includes('gold') || m.includes('1st')) {
+  if (m.includes('gold') || m.includes('1st') || m.includes('champ')) {
     return 'border-amber-300 bg-amber-50 text-amber-900';
   }
   if (m.includes('silver') || m.includes('2nd')) {
@@ -37,7 +52,7 @@ const medalBadgeClass = (medal: string) => {
 
 <BaseLayout
   title="Alumni & Medalists Showcase"
-  description="Celebrating Burnt Hills Rowing Association's U.S. National Team rower, collegiate alumni, and championship podium highlights on the Mohawk River and beyond."
+  description="Celebrating Burnt Hills Rowing Association's U.S. National Team rower, collegiate alumni, 1994–2023 Championship Honor Roll, and 30 seasons of graduated BHRA alumni rosters."
 >
   <!-- Page Header -->
   <section class="bg-maroon-900 py-14 text-white sm:py-20">
@@ -49,7 +64,7 @@ const medalBadgeClass = (medal: string) => {
         Alumni &amp; Medalists Showcase
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-        From first strokes on the Mohawk River to collegiate shells and the U.S. National Team — celebrating the athletes who have worn Spartan maroon and white.
+        From first strokes on the Mohawk River to collegiate shells, national finals, and the U.S. National Team — celebrating three decades of athletes who have worn Spartan maroon and white.
       </p>
       <div class="mt-7 flex flex-wrap gap-3">
         {siteConfig.show_recruiting_page && (
@@ -68,12 +83,23 @@ const medalBadgeClass = (medal: string) => {
           </a>
         )}
       </div>
+
+      <JumpToNav
+        class="mt-8"
+        items={[
+          { href: '#national-team', label: 'U.S. National Team' },
+          { href: '#alumni-stories', label: 'Alumni Stories' },
+          { href: '#championship-honor-roll', label: 'Championship Honor Roll' },
+          { href: '#collegiate-destinations', label: 'Where Alumni Row' },
+          { href: '#alumni-rosters', label: 'Graduated Rosters (1993–2023)' },
+        ]}
+      />
     </div>
   </section>
 
   <!-- U.S. National Team Spotlight -->
   {nationalTeam.length > 0 && (
-    <section class="bg-white py-16 sm:py-20">
+    <section id="national-team" class="scroll-mt-20 bg-white py-16 sm:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
           From the Mohawk River to the World Stage
@@ -87,53 +113,53 @@ const medalBadgeClass = (medal: string) => {
               athlete.name
             );
             return (
-            <article class="overflow-hidden rounded-2xl border border-maroon-900/20 bg-maroon-900 text-white shadow-lg">
-              <div class="grid gap-8 p-8 sm:p-10 lg:grid-cols-12 lg:items-center">
-                <div class="lg:col-span-7">
-                  <h3 class="font-display text-4xl font-extrabold uppercase text-white sm:text-5xl">
-                    {athlete.name}
-                  </h3>
-                  <div class="mt-3 flex flex-wrap items-center gap-3">
-                    <span class="inline-flex items-center rounded-md bg-gold-400 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-maroon-950">
-                      {athlete.group} · {athlete.college_team}
-                    </span>
-                    {athlete.grad_year && (
-                      <span class="text-sm font-semibold uppercase tracking-wider text-gold-400">
-                        {athlete.grad_year}
+              <article class="overflow-hidden rounded-2xl border border-maroon-900/20 bg-maroon-900 text-white shadow-lg">
+                <div class="grid gap-8 p-8 sm:p-10 lg:grid-cols-12 lg:items-center">
+                  <div class="lg:col-span-7">
+                    <h3 class="font-display text-4xl font-extrabold uppercase text-white sm:text-5xl">
+                      {athlete.name}
+                    </h3>
+                    <div class="mt-3 flex flex-wrap items-center gap-3">
+                      <span class="inline-flex items-center rounded-md bg-gold-400 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-maroon-950">
+                        {athlete.group} · {athlete.college_team}
                       </span>
+                      {athlete.grad_year && (
+                        <span class="text-sm font-semibold uppercase tracking-wider text-gold-400">
+                          Class of {athlete.grad_year}
+                        </span>
+                      )}
+                    </div>
+                    <p class="mt-4 text-base leading-relaxed text-white/90">
+                      {athlete.bio}
+                    </p>
+                  </div>
+
+                  <div class="space-y-4 lg:col-span-5">
+                    {photos[0] && (
+                      <div class="aspect-[4/3] overflow-hidden rounded-xl border border-white/15 bg-maroon-950">
+                        <img
+                          src={photos[0]}
+                          alt={`${athlete.name}, Burnt Hills Rowing Association`}
+                          width="1000"
+                          height="750"
+                          loading="lazy"
+                          class="h-full w-full object-cover"
+                        />
+                      </div>
+                    )}
+                    {athlete.quote && (
+                      <blockquote class="rounded-xl border border-white/15 bg-maroon-950/60 p-6">
+                        <p class="font-display text-2xl font-bold leading-snug text-white">
+                          “{athlete.quote}”
+                        </p>
+                        <footer class="mt-4 text-xs font-semibold uppercase tracking-wider text-gold-400">
+                          — {athlete.name}
+                        </footer>
+                      </blockquote>
                     )}
                   </div>
-                  <p class="mt-4 text-base leading-relaxed text-white/90">
-                    {athlete.bio}
-                  </p>
                 </div>
-
-                <div class="space-y-4 lg:col-span-5">
-                  {photos[0] && (
-                    <div class="aspect-[4/3] overflow-hidden rounded-xl border border-white/15 bg-maroon-950">
-                      <img
-                        src={photos[0]}
-                        alt={`${athlete.name}, Burnt Hills Rowing Association`}
-                        width="1000"
-                        height="750"
-                        loading="lazy"
-                        class="h-full w-full object-cover"
-                      />
-                    </div>
-                  )}
-                  {athlete.quote && (
-                    <blockquote class="rounded-xl border border-white/15 bg-maroon-950/60 p-6">
-                      <p class="font-display text-2xl font-bold leading-snug text-white">
-                        “{athlete.quote}”
-                      </p>
-                      <footer class="mt-4 text-xs font-semibold uppercase tracking-wider text-gold-400">
-                        — {athlete.name}
-                      </footer>
-                    </blockquote>
-                  )}
-                </div>
-              </div>
-            </article>
+              </article>
             );
           })}
         </div>
@@ -141,8 +167,8 @@ const medalBadgeClass = (medal: string) => {
     </section>
   )}
 
-  <!-- Collegiate & Alumni Stories -->
-  <section class="border-t border-border bg-surface py-16 sm:py-20">
+  <!-- Collegiate & Alumni Stories + First Legacy Rower Spotlight -->
+  <section id="alumni-stories" class="scroll-mt-20 border-t border-border bg-surface py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
         <div class="max-w-2xl">
@@ -218,42 +244,42 @@ const medalBadgeClass = (medal: string) => {
           </div>
         </div>
       </div>
+
+      <!-- First Legacy Rower Multi-Generational Spotlight -->
+      <aside class="mt-8 rounded-2xl border border-maroon-900/15 bg-white p-7 shadow-xs sm:p-8">
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div class="max-w-3xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+              A Multi-Generational Boathouse · Milestone
+            </p>
+            <h3 class="mt-1 font-display text-2xl font-extrabold uppercase text-ink-900 sm:text-3xl">
+              BHRA’s First Legacy Rower: From 1993 Founders to the Next Generation
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-700 sm:text-base">
+              In <strong class="text-ink-900">2017</strong>, Burnt Hills celebrated a milestone few youth clubs reach: our first legacy rower, <strong class="text-ink-900">Isabel Sisson ’20</strong>, launched with the Modified program — following in the wake of her mother, <strong class="text-ink-900">Emily (Delgado) Sisson ’94</strong>, one of BHRA’s original 1993 founding rowers who returned to the river with our Masters squad after a 22-year break.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <a href="/programs/adult" class="btn-secondary">
+              Explore Masters Rowing <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </aside>
     </div>
   </section>
 
-  <!-- Where BHRA Alumni Row (Option A Oar-Blade Wall) -->
-  <section id="collegiate-destinations" class="scroll-mt-24 border-t border-border bg-white py-16 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
-          Collegiate Destinations
-        </p>
-        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
-          Where BHRA Alumni Row
-        </h2>
-        <p class="mt-2 text-sm leading-relaxed text-ink-700 sm:text-base">
-          Mirroring the alumni wall inside our Alplaus Boathouse — filter by division, search by school or graduation year, and click any program to visit its rowing website.
-        </p>
-      </div>
-
-      <CollegiateDestinationsWall
-        wallId="alumni-collegiate-wall"
-        contactEmail={siteConfig.email_program_director}
-      />
-    </div>
-  </section>
-
-  <!-- Medalists & Podium Highlights Table (auto-hidden when empty) -->
+  <!-- Recent Season Podiums (CMS-synced from BHROW_Regattas_and_Results when populated) -->
   {activeMedalists.length > 0 && (
-    <section id="medalists" class="bg-white py-16 sm:py-20">
+    <section id="medalists" class="scroll-mt-20 border-t border-border bg-white py-16 sm:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 class="font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
-              Medalists &amp; Podium Highlights
+              Recent Season Podium Highlights
             </h2>
             <p class="mt-2 text-base text-ink-700">
-              Recent championship and regatta podium finishes by Burnt Hills Rowing Association crews.
+              Latest championship and regatta podium finishes by Burnt Hills Rowing Association crews.
             </p>
           </div>
           <a href="/rowers/schedule" class="text-sm font-semibold text-maroon-900 hover:underline">
@@ -301,4 +327,501 @@ const medalBadgeClass = (medal: string) => {
       </div>
     </section>
   )}
+
+  <!-- Interactive Championship Honor Roll (1994–2023) -->
+  <section id="championship-honor-roll" class="scroll-mt-20 border-t border-border bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+            1994 – 2023 Historical Record · BHRA 30th Anniversary Archive
+          </p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-5xl">
+            Championship Honor Roll
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-700 sm:text-base">
+            Three decades of New York State gold medals, national podiums, Royal Canadian Henley finals, and Section II titles earned by Spartan crews.
+          </p>
+        </div>
+        <a href="/rowers/schedule" class="btn-secondary shrink-0">
+          Current Season Schedule &amp; Results <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Trophy Summary Strip -->
+      <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rounded-xl border border-border bg-surface p-5 text-center">
+          <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">NYS Champions</dt>
+          <dd class="mt-1 font-display text-4xl font-extrabold text-maroon-900 tabular-nums">{nysChampions.length}</dd>
+          <p class="mt-1 text-xs text-ink-600">State title crews (1996–2023)</p>
+        </div>
+        <div class="rounded-xl border border-border bg-surface p-5 text-center">
+          <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Section II Titles</dt>
+          <dd class="mt-1 font-display text-4xl font-extrabold text-maroon-900 tabular-nums">{sectionIIChampions.length}</dd>
+          <p class="mt-1 text-xs text-ink-600">2003–2015 championships</p>
+        </div>
+        <div class="rounded-xl border border-border bg-surface p-5 text-center">
+          <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">Nat’l &amp; Int’l</dt>
+          <dd class="mt-1 font-display text-4xl font-extrabold text-maroon-900 tabular-nums">{totalNatIntlEntries}</dd>
+          <p class="mt-1 text-xs text-ink-600">Podiums, wins &amp; finals</p>
+        </div>
+        <div class="rounded-xl border border-border bg-surface p-5 text-center">
+          <dt class="text-xs font-bold uppercase tracking-wider text-ink-600">NYS Medals</dt>
+          <dd class="mt-1 font-display text-4xl font-extrabold text-maroon-900 tabular-nums">60+</dd>
+          <p class="mt-1 text-xs text-ink-600">Across {nysMedalsByEvent.length} boat classes</p>
+        </div>
+      </dl>
+
+      <!-- Tab Navigation + Search -->
+      <div class="mt-8 flex flex-col gap-3 border-b border-border pb-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Championship Honor Roll Views">
+          <button
+            type="button"
+            role="tab"
+            id="tab-nys-champs"
+            data-honor-tab="nys-champs"
+            aria-selected="true"
+            aria-controls="panel-nys-champs"
+            class="honor-tab-btn cursor-pointer rounded-full border border-maroon-900 bg-maroon-900 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors"
+          >
+            NY State Champions ({nysChampions.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-nat-intl"
+            data-honor-tab="nat-intl"
+            aria-selected="false"
+            aria-controls="panel-nat-intl"
+            class="honor-tab-btn cursor-pointer rounded-full border border-border bg-surface px-4 py-2 text-xs font-bold uppercase tracking-wider text-ink-800 transition-colors hover:border-maroon-900/40 hover:bg-maroon-50"
+          >
+            National &amp; International ({totalNatIntlEntries})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-medals-sec2"
+            data-honor-tab="medals-sec2"
+            aria-selected="false"
+            aria-controls="panel-medals-sec2"
+            class="honor-tab-btn cursor-pointer rounded-full border border-border bg-surface px-4 py-2 text-xs font-bold uppercase tracking-wider text-ink-800 transition-colors hover:border-maroon-900/40 hover:bg-maroon-50"
+          >
+            NYS Medals &amp; Section II
+          </button>
+        </div>
+
+        <div class="relative w-full lg:w-72">
+          <label for="honor-search" class="sr-only">Search champions, boat class, or year</label>
+          <input
+            id="honor-search"
+            type="search"
+            placeholder="Search athlete, boat, or year..."
+            class="w-full rounded-lg border border-border bg-surface px-3.5 py-2 text-xs text-ink-900 placeholder:text-ink-500 focus:border-maroon-900 focus:bg-white focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- TAB PANEL 1: NY State Champions (24 crews with full lineups) -->
+      <div id="panel-nys-champs" role="tabpanel" aria-labelledby="tab-nys-champs" data-honor-panel="nys-champs" class="mt-6">
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {nysChampions.map((crew) => {
+            const searchHay = `${crew.year} ${crew.event} ${crew.note} ${crew.lineup.join(' ')}`.toLowerCase();
+            return (
+              <article
+                data-honor-item="nys-champs"
+                data-honor-search={searchHay}
+                class="flex flex-col justify-between rounded-xl border border-border bg-surface p-5 transition-colors hover:border-maroon-900/35"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display text-2xl font-extrabold text-maroon-900 tabular-nums">
+                      {crew.year}
+                    </span>
+                    <span class="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-900">
+                      NYS Gold
+                    </span>
+                  </div>
+                  <h3 class="mt-2 font-display text-xl font-bold uppercase text-ink-900">
+                    {crew.event}
+                  </h3>
+                  {crew.note && (
+                    <p class="mt-1 text-[11px] font-semibold text-maroon-700">
+                      {crew.note}
+                    </p>
+                  )}
+                  <p class="mt-3 border-t border-border/80 pt-3 text-xs leading-relaxed text-ink-700">
+                    {crew.lineup.join(' · ')}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p id="empty-nys-champs" class="mt-6 hidden rounded-xl border border-dashed border-maroon-900/25 bg-surface p-6 text-center text-sm text-ink-600">
+          No NY State Champion crews matched your search.
+        </p>
+      </div>
+
+      <!-- TAB PANEL 2: National & International Regatta Highlights -->
+      <div id="panel-nat-intl" role="tabpanel" aria-labelledby="tab-nat-intl" data-honor-panel="nat-intl" class="mt-6 hidden space-y-6">
+        {nationalInternationalResults.map((group) => (
+          <div data-nat-group class="overflow-hidden rounded-xl border border-border bg-white shadow-xs">
+            <div class="border-b border-border bg-maroon-950 px-5 py-3.5 text-white">
+              <h3 class="font-display text-xl font-bold uppercase tracking-wide text-white">
+                {group.regatta}
+              </h3>
+            </div>
+            <div class="divide-y divide-border">
+              {group.entries.map((entry) => {
+                const searchHay = `${group.regatta} ${group.shortName} ${entry.year} ${entry.event} ${entry.finish} ${entry.venue}`.toLowerCase();
+                return (
+                  <div
+                    data-honor-item="nat-intl"
+                    data-honor-search={searchHay}
+                    class="flex flex-col justify-between gap-2 px-5 py-3.5 sm:flex-row sm:items-center"
+                  >
+                    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span class="font-display text-lg font-extrabold text-maroon-900 tabular-nums">
+                        {entry.year}
+                      </span>
+                      <span class="font-semibold text-ink-900 text-sm">{entry.event}</span>
+                      <span class="text-xs text-ink-600">{entry.venue}</span>
+                    </div>
+                    <span
+                      class:list={[
+                        'inline-flex w-fit shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider',
+                        medalBadgeClass(entry.finish),
+                      ]}
+                    >
+                      {entry.finish}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+        <p id="empty-nat-intl" class="mt-6 hidden rounded-xl border border-dashed border-maroon-900/25 bg-surface p-6 text-center text-sm text-ink-600">
+          No National or International results matched your search.
+        </p>
+      </div>
+
+      <!-- TAB PANEL 3: Complete NYS Medal History + Section II Titles -->
+      <div id="panel-medals-sec2" role="tabpanel" aria-labelledby="tab-medals-sec2" data-honor-panel="medals-sec2" class="mt-6 hidden">
+        <div class="grid gap-8 lg:grid-cols-12">
+          <!-- NYS Medals by Event -->
+          <div class="lg:col-span-7">
+            <h3 class="font-display text-2xl font-extrabold uppercase text-ink-900">
+              NY State Championships Medal History (1996–2023)
+            </h3>
+            <p class="mt-1 text-xs text-ink-600">
+              Delta Lake, Rome NY (1996) &amp; Fish Creek, Saratoga Springs NY (1997–Present)
+            </p>
+            <div class="mt-4 divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+              {nysMedalsByEvent.map((row) => {
+                const searchHay = `${row.event} ${row.medals}`.toLowerCase();
+                return (
+                  <div
+                    data-honor-item="medals-sec2"
+                    data-honor-search={searchHay}
+                    class="bg-white px-5 py-3.5"
+                  >
+                    <p class="font-display text-lg font-bold uppercase text-maroon-900">{row.event}</p>
+                    <p class="mt-0.5 text-xs leading-relaxed text-ink-700 tabular-nums">{row.medals}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <!-- NYS Section II Champions -->
+          <div class="lg:col-span-5">
+            <h3 class="font-display text-2xl font-extrabold uppercase text-ink-900">
+              NYS Section II Champions (2003–2015)
+            </h3>
+            <p class="mt-1 text-xs text-ink-600">
+              Mohawk River, Niskayuna (1999–2012) &amp; Fish Creek (2013–2016; final year held)
+            </p>
+            <div class="mt-4 divide-y divide-border overflow-hidden rounded-xl border border-border bg-white">
+              {sectionIIChampions.map((item) => {
+                const searchHay = `${item.year} ${item.event} section ii`.toLowerCase();
+                return (
+                  <div
+                    data-honor-item="medals-sec2"
+                    data-honor-search={searchHay}
+                    class="flex items-center justify-between gap-3 px-5 py-3"
+                  >
+                    <span class="text-sm font-semibold text-ink-900">{item.event}</span>
+                    <span class="shrink-0 font-display text-lg font-extrabold text-maroon-900 tabular-nums">
+                      {item.year}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+        <p id="empty-medals-sec2" class="mt-6 hidden rounded-xl border border-dashed border-maroon-900/25 bg-surface p-6 text-center text-sm text-ink-600">
+          No NYS medal events or Section II titles matched your search.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where BHRA Alumni Row (Collegiate Oar-Blade Wall) -->
+  <section id="collegiate-destinations" class="scroll-mt-24 border-t border-border bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+          Collegiate Destinations
+        </p>
+        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+          Where BHRA Alumni Row
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-700 sm:text-base">
+          Mirroring the alumni wall inside our Alplaus Boathouse — filter by division, search by school or graduation year, and click any program to visit its rowing website.
+        </p>
+      </div>
+
+      <CollegiateDestinationsWall
+        wallId="alumni-collegiate-wall"
+        contactEmail={siteConfig.email_program_director}
+      />
+    </div>
+  </section>
+
+  <!-- Graduated Alumni Rosters Archive (1993–2023 · Classes ≤ 2026 ONLY) -->
+  <section id="alumni-rosters" class="scroll-mt-20 border-t border-border bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+            30 Seasons of Spartan Crews · Classes of 1994 – {historyArchive.maxPublicGradYear}
+          </p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            Graduated Alumni Rosters (1993–2023)
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-700 sm:text-base">
+            Search three decades of graduated Burnt Hills rowers, coxswains, and team captains from the <em>BHRA 30th Anniversary History Book</em>. Out of respect for youth athlete privacy, current high school classes (2027 and later) are not published here.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative w-full sm:w-64">
+            <label for="roster-search" class="sr-only">Search graduated alumni rosters by name, class year, or season</label>
+            <input
+              id="roster-search"
+              type="search"
+              placeholder="Find an alum, year (e.g. '08), or season..."
+              class="w-full rounded-lg border border-border bg-surface px-3.5 py-2 text-xs text-ink-900 placeholder:text-ink-500 focus:border-maroon-900 focus:bg-white focus:outline-none"
+            />
+          </div>
+          <button
+            type="button"
+            id="roster-toggle-all"
+            class="cursor-pointer rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-maroon-900 transition-colors hover:border-maroon-900/40 hover:bg-maroon-50"
+          >
+            Expand All Seasons
+          </button>
+        </div>
+      </div>
+
+      <p id="roster-match-status" class="mt-4 text-xs font-semibold text-ink-600 tabular-nums">
+        Showing {graduatedRosters.length} seasons (1993–1994 through 2022–2023)
+      </p>
+
+      <div id="roster-seasons-list" class="mt-5 space-y-3">
+        {graduatedRosters.map((seasonObj, idx) => (
+          <details
+            open={idx < 2}
+            data-roster-season={seasonObj.season}
+            data-roster-season-text={`${seasonObj.season} ${seasonObj.captains.join(' ')} ${seasonObj.members.join(' ')}`.toLowerCase()}
+            class="roster-season-details group rounded-xl border border-border bg-surface p-5"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="font-display text-2xl font-extrabold uppercase text-maroon-900 tabular-nums">
+                  {seasonObj.season} Season
+                </h3>
+                <span class="rounded-full bg-maroon-100 px-2.5 py-0.5 text-xs font-bold text-maroon-900 tabular-nums">
+                  {seasonObj.members.length} Graduated {seasonObj.members.length === 1 ? 'Rower' : 'Rowers'}
+                </span>
+                {seasonObj.captains.length > 0 && (
+                  <span class="hidden rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-900 sm:inline-flex">
+                    Captains Listed
+                  </span>
+                )}
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-maroon-900 group-open:hidden">
+                Expand ↓
+              </span>
+              <span class="hidden text-xs font-bold uppercase tracking-wider text-maroon-900 group-open:inline">
+                Collapse ↑
+              </span>
+            </summary>
+
+            <div class="mt-4 border-t border-border pt-4">
+              {seasonObj.note && (
+                <p class="mb-3 rounded-lg bg-white px-3.5 py-2 text-xs italic text-ink-600 border border-border/70">
+                  {seasonObj.note}
+                </p>
+              )}
+
+              {seasonObj.captains.length > 0 && (
+                <div class="mb-4 rounded-lg border border-maroon-900/15 bg-maroon-50/75 px-4 py-2.5">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-maroon-700">
+                    Team Captains
+                  </p>
+                  <p class="mt-0.5 text-sm font-semibold text-maroon-950">
+                    {seasonObj.captains.join(' · ')}
+                  </p>
+                </div>
+              )}
+
+              <ul class="flex flex-wrap gap-1.5">
+                {seasonObj.members.map((member) => (
+                  <li
+                    data-roster-member={member.toLowerCase()}
+                    class="rounded-md border border-border/80 bg-white px-2.5 py-1 text-xs font-medium text-ink-800"
+                  >
+                    {member}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        ))}
+      </div>
+
+      <div id="roster-empty-state" class="mt-6 hidden rounded-xl border border-dashed border-maroon-900/25 bg-surface p-8 text-center">
+        <p class="text-sm font-semibold text-ink-800">No graduated alumni matched your search.</p>
+        <p class="mt-1 text-xs text-ink-600">Try a last name, class year (like ‘08 or ‘17), or season (like 2001).</p>
+      </div>
+
+      <p class="mt-6 text-xs text-ink-600">
+        Spot a spelling correction or missing graduated alumnus from 1993–2026?{' '}
+        <a href="/contact?topic=Website+Feedback" class="font-semibold text-maroon-900 underline hover:text-maroon-700">
+          Let our webmaster know →
+        </a>
+      </p>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  // 1. Championship Honor Roll Tabs & Live Search
+  const honorTabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.honor-tab-btn'));
+  const honorPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-honor-panel]'));
+  const honorSearch = document.getElementById('honor-search') as HTMLInputElement | null;
+
+  let activeHonorTab = 'nys-champs';
+
+  const filterActiveHonorPanel = () => {
+    const q = (honorSearch?.value || '').trim().toLowerCase();
+    const items = Array.from(
+      document.querySelectorAll<HTMLElement>(`[data-honor-item="${activeHonorTab}"]`)
+    );
+    let visible = 0;
+
+    items.forEach((el) => {
+      const hay = el.dataset.honorSearch || '';
+      const show = !q || hay.includes(q);
+      el.classList.toggle('hidden', !show);
+      if (show) visible += 1;
+    });
+
+    if (activeHonorTab === 'nat-intl') {
+      const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-nat-group]'));
+      groups.forEach((grp) => {
+        const hasVisible = grp.querySelector('[data-honor-item="nat-intl"]:not(.hidden)') !== null;
+        grp.classList.toggle('hidden', !hasVisible);
+      });
+    }
+
+    const emptyEl = document.getElementById(`empty-${activeHonorTab}`);
+    if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+  };
+
+  honorTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.honorTab || 'nys-champs';
+      activeHonorTab = target;
+
+      honorTabBtns.forEach((b) => {
+        const sel = b.dataset.honorTab === target;
+        b.setAttribute('aria-selected', String(sel));
+        b.classList.toggle('border-maroon-900', sel);
+        b.classList.toggle('bg-maroon-900', sel);
+        b.classList.toggle('text-white', sel);
+        b.classList.toggle('border-border', !sel);
+        b.classList.toggle('bg-surface', !sel);
+        b.classList.toggle('text-ink-800', !sel);
+      });
+
+      honorPanels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.dataset.honorPanel !== target);
+      });
+
+      filterActiveHonorPanel();
+    });
+  });
+
+  honorSearch?.addEventListener('input', filterActiveHonorPanel);
+
+  // 2. Graduated Alumni Rosters Search & Expand/Collapse All
+  const rosterSearch = document.getElementById('roster-search') as HTMLInputElement | null;
+  const rosterToggleAll = document.getElementById('roster-toggle-all') as HTMLButtonElement | null;
+  const rosterDetails = Array.from(document.querySelectorAll<HTMLDetailsElement>('.roster-season-details'));
+  const rosterStatus = document.getElementById('roster-match-status');
+  const rosterEmpty = document.getElementById('roster-empty-state');
+
+  let rostersAllExpanded = false;
+
+  rosterToggleAll?.addEventListener('click', () => {
+    rostersAllExpanded = !rostersAllExpanded;
+    rosterDetails.forEach((d) => {
+      if (!d.classList.contains('hidden')) {
+        d.open = rostersAllExpanded;
+      }
+    });
+    rosterToggleAll.textContent = rostersAllExpanded ? 'Collapse All Seasons' : 'Expand All Seasons';
+  });
+
+  rosterSearch?.addEventListener('input', () => {
+    const q = rosterSearch.value.trim().toLowerCase();
+    let visibleSeasons = 0;
+
+    rosterDetails.forEach((details, idx) => {
+      const seasonText = details.dataset.rosterSeasonText || '';
+      const seasonMatches = !q || seasonText.includes(q);
+      details.classList.toggle('hidden', !seasonMatches);
+
+      const memberEls = Array.from(details.querySelectorAll<HTMLElement>('[data-roster-member]'));
+      memberEls.forEach((li) => {
+        const mText = li.dataset.rosterMember || '';
+        const isHit = Boolean(q) && mText.includes(q);
+        li.classList.toggle('border-maroon-900', isHit);
+        li.classList.toggle('bg-maroon-50', isHit);
+        li.classList.toggle('font-bold', isHit);
+        li.classList.toggle('text-maroon-950', isHit);
+      });
+
+      if (q) {
+        details.open = seasonMatches;
+      } else {
+        details.open = rostersAllExpanded || idx < 2;
+      }
+
+      if (seasonMatches) visibleSeasons += 1;
+    });
+
+    if (rosterStatus) {
+      rosterStatus.textContent = q
+        ? `Matched ${visibleSeasons} of ${rosterDetails.length} seasons`
+        : `Showing ${rosterDetails.length} seasons (1993–1994 through 2022–2023)`;
+    }
+    if (rosterEmpty) {
+      rosterEmpty.classList.toggle('hidden', visibleSeasons > 0);
+    }
+  });
+</script>
