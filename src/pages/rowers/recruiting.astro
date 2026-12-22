@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CollegiateDestinationsWall from '../../components/CollegiateDestinationsWall.astro';
 import {
   findSyncedGallery,
   getCollegiateDestinations,
@@ -98,10 +97,18 @@ sheetBios.forEach((s, i) => {
   }
 });
 
-// Group profiles by graduation year (descending numeric years first, then general alumni)
+// Keep Recruiting focused on current Juniors/Seniors and recent commits (2024+);
+// full 1997–2026 archive & historical spotlights (Kochem '04, Ives '01) live on /about/alumni.
+const recentProfiles = mergedProfiles.filter((athlete) => {
+  if (athlete.group === 'Junior' || athlete.group === 'Senior') return true;
+  const yr = Number.parseInt((athlete.grad_year || '').trim(), 10);
+  return Number.isFinite(yr) && yr >= 2024;
+});
+
+// Group profiles by graduation year (descending numeric years first, then general)
 const biosByYear = Array.from(
-  mergedProfiles.reduce((map, athlete) => {
-    const key = athlete.grad_year?.trim() || 'BHRA Alumni';
+  recentProfiles.reduce((map, athlete) => {
+    const key = athlete.grad_year?.trim() || 'Current Roster';
     const existing = map.get(key) ?? [];
     existing.push(athlete);
     map.set(key, existing);
@@ -237,41 +244,44 @@ const pathwayPillars = [
     </div>
   </section>
 
-  <!-- WHERE BHRA ALUMNI ROW (Collegiate Blades / University Logos Wall) -->
-  <section id="collegiate-destinations" class="scroll-mt-24 border-t border-border bg-surface py-16 sm:py-20">
+  <!-- COLLEGIATE DESTINATIONS CTA (Full 55-School Wall lives on /about/alumni) -->
+  <section id="collegiate-destinations" class="scroll-mt-24 border-t border-border bg-surface py-14 sm:py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
-          Collegiate Destinations
-        </p>
-        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
-          Where BHRA Alumni Row
-        </h2>
-        <p class="mt-2 text-sm leading-relaxed text-ink-700 sm:text-base">
-          Over 33 years on the Mohawk River, Burnt Hills athletes have gone on to row and cox at collegiate programs across the Northeast and nationwide.
-        </p>
+      <div class="flex flex-col justify-between gap-6 rounded-2xl border border-border bg-white p-7 shadow-xs lg:flex-row lg:items-center lg:p-9">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
+            55+ Collegiate Programs · 1997–2026
+          </p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
+            Where BHRA Alumni Row
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-700 sm:text-base">
+            Over 33 years on the Mohawk River, 110+ Burnt Hills athletes have gone on to row and cox across NCAA Division I, II, III, IRA, and collegiate club boathouses nationwide. Browse the interactive 55-school oar-blade wall and full alumni archive on our Alumni Showcase.
+          </p>
+        </div>
+        <a href="/about/alumni#collegiate-destinations" class="btn-primary shrink-0">
+          Explore Full 55-School Alumni Wall <span aria-hidden="true">→</span>
+        </a>
       </div>
-
-      <CollegiateDestinationsWall
-        wallId="recruiting-collegiate-wall"
-        contactEmail={siteConfig.email_program_director}
-      />
     </div>
   </section>
 
-  <!-- ATHLETES & ALUMNI (Grouped by Graduation Year) -->
+  <!-- RECENT COMMITS & UPPERCLASSMEN (2024–2026) -->
   <section id="athletes-and-alumni" class="scroll-mt-24 border-y border-border bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div class="max-w-3xl">
           <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
-            By Graduating Class · 1997–2026
+            Recent Classes · 2024–2026
           </p>
           <h2 class="mt-1 font-display text-3xl font-extrabold uppercase text-ink-900 sm:text-4xl">
-            Athletes &amp; Alumni
+            Recent Collegiate Commits &amp; Athlete Bios
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
-            Celebrating BHRA rowers and coxswains from their high school careers through collegiate boathouses, alumni leadership, and international competition.
+            Recent BHRA graduating classes continuing to row in college. Looking for earlier classes (1997–2023) or alumni spotlights?{' '}
+            <a href="/about/alumni#alumni-rosters" class="font-semibold text-maroon-900 underline hover:text-maroon-700">
+              View the full Alumni Archive →
+            </a>
           </p>
         </div>
 
@@ -328,7 +338,7 @@ const pathwayPillars = [
                     athlete.name
                   );
                   const isFeatured = Boolean(athlete.bio || athlete.quote || photos[0]);
-                  const searchText = `${athlete.name} ${athlete.grad_year} ${athlete.college_team} ${athlete.division ?? ''} ${athlete.notes ?? ''}`.toLowerCase();
+                  const searchText = `${athlete.name} ${athlete.grad_year} ${athlete.college_team} ${athlete.division ?? ''}`.toLowerCase();
 
                   return (
                     <article
@@ -382,12 +392,6 @@ const pathwayPillars = [
                               {athlete.college_team}
                             </p>
                           )
-                        )}
-
-                        {athlete.notes && !athlete.bio && (
-                          <p class="mt-2 text-xs leading-relaxed text-ink-600">
-                            {athlete.notes}
-                          </p>
                         )}
 
                         {athlete.bio && (

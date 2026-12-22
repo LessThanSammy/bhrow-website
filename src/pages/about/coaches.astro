@@ -46,25 +46,6 @@ const philosophyPillars = [
     body: 'Whether an athlete rows for fitness, high school pride, collegiate rowing, or Masters camaraderie, our coaches support long-term growth in body and character.',
   },
 ];
-
-const clubCommittees = [
-  {
-    name: 'Boathouse Committee',
-    detail: 'Spring & Fall boathouse clean-up days, lawn mowing (club riding mower provided), dock upkeep, and launch maintenance.',
-  },
-  {
-    name: 'Merchandise Committee',
-    detail: 'Coordinate seasonal team uniform orders, spirit wear windows, and Mohawk Fall Classic apparel.',
-  },
-  {
-    name: 'Regatta Committee',
-    detail: 'Help plan and host our signature Mohawk Fall Classic and coordinate away-regatta hospitality & food tents.',
-  },
-  {
-    name: 'Events & Fundraising Committee',
-    detail: 'Organize the annual September Marathon Row celebration, community sponsorships, and family social events.',
-  },
-];
 ---
 
 <BaseLayout
@@ -231,8 +212,8 @@ const clubCommittees = [
               Board Directors
             </h3>
           </div>
-          <a href="#committees" class="text-sm font-semibold text-maroon-900 hover:underline">
-            Explore Club Committees &amp; Volunteering <span aria-hidden="true">↓</span>
+          <a href="/rowers#volunteering" class="text-sm font-semibold text-maroon-900 hover:underline">
+            Explore Club Committees &amp; Volunteering <span aria-hidden="true">→</span>
           </a>
         </div>
 
@@ -257,43 +238,15 @@ const clubCommittees = [
           ))}
         </ul>
 
-        <!-- 5. Official Club Committees & Hands-On Volunteering (Slides 14–15) -->
-        <div id="committees" class="mt-10 scroll-mt-24 border-t border-border pt-8">
-          <div class="max-w-3xl">
-            <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">
-              Membership Is the Lifeblood of BHRA
-            </p>
-            <h3 class="mt-1 font-display text-2xl font-extrabold uppercase text-ink-900 sm:text-3xl">
-              Club Committees &amp; Family Volunteering
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-700">
-              No rowing experience is necessary! Families keep BHRA thriving through Spring &amp; Fall boathouse work parties, regatta food tents, mowing the lawn (club riding mower provided), filling launch gas cans (reimbursed), launch motor upkeep, and joining one of our four committees:
-            </p>
-          </div>
-
-          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {clubCommittees.map((committee) => (
-              <div class="rounded-lg border border-border bg-surface p-5">
-                <h4 class="font-display text-xl font-bold uppercase text-maroon-900">
-                  {committee.name}
-                </h4>
-                <p class="mt-2 text-xs leading-relaxed text-ink-700">
-                  {committee.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
+        <!-- 5. Family Volunteering & Club Committees (canonical section on /rowers#volunteering) -->
         <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
           <p class="text-sm text-ink-700">
-            Interested in joining a committee or volunteering? Email{' '}
-            <a href={`mailto:${siteConfig.email_president}`} class="font-semibold text-maroon-900 hover:underline">
-              {siteConfig.email_president}
-            </a>{' '}
-            or reach out through our online contact form.
+            Parent and family volunteers keep BHRA thriving through our four club committees (Boathouse, Merchandise, Regatta, and Events &amp; Fundraising)—no rowing experience needed.{' '}
+            <a href="/rowers#volunteering" class="font-semibold text-maroon-900 underline hover:text-maroon-700">
+              Explore all 4 committees &amp; volunteer opportunities →
+            </a>
           </p>
-          <a href="/contact?topic=Regatta+Volunteering" class="btn-primary">
+          <a href="/contact?topic=Regatta+Volunteering" class="btn-primary shrink-0">
             Join a Committee or Volunteer
           </a>
         </div>

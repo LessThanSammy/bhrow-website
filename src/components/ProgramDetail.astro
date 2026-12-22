@@ -168,21 +168,23 @@ const checklistSteps: ChecklistStep[] = program.requires_school_reg
         </p>
       </div>
 
-      <!-- Quick Summary Pills -->
-      <div class="mt-8 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-lg border border-white/15 bg-maroon-950/50 px-4 py-3.5">
-          <p class="text-xs font-bold uppercase tracking-wider text-gold-400">Dates</p>
-          <p class="mt-1 text-sm font-medium leading-snug text-white">{program.dates_summary}</p>
+      {/* Quick Summary Pills (shown on multi-tier programs; single-tier pages show these directly in the card below) */}
+      {tiers.length > 1 && (
+        <div class="mt-8 grid gap-4 sm:grid-cols-3">
+          <div class="rounded-lg border border-white/15 bg-maroon-950/50 px-4 py-3.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-gold-400">Dates</p>
+            <p class="mt-1 text-sm font-medium leading-snug text-white">{program.dates_summary}</p>
+          </div>
+          <div class="rounded-lg border border-white/15 bg-maroon-950/50 px-4 py-3.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-gold-400">Schedule</p>
+            <p class="mt-1 text-sm font-medium leading-snug text-white">{program.schedule_summary}</p>
+          </div>
+          <div class="rounded-lg border border-white/15 bg-maroon-950/50 px-4 py-3.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-gold-400">Grades / Age</p>
+            <p class="mt-1 text-sm font-medium leading-snug text-white">{program.grades_or_age}</p>
+          </div>
         </div>
-        <div class="rounded-lg border border-white/15 bg-maroon-950/50 px-4 py-3.5">
-          <p class="text-xs font-bold uppercase tracking-wider text-gold-400">Schedule</p>
-          <p class="mt-1 text-sm font-medium leading-snug text-white">{program.schedule_summary}</p>
-        </div>
-        <div class="rounded-lg border border-white/15 bg-maroon-950/50 px-4 py-3.5">
-          <p class="text-xs font-bold uppercase tracking-wider text-gold-400">Grades / Age</p>
-          <p class="mt-1 text-sm font-medium leading-snug text-white">{program.grades_or_age}</p>
-        </div>
-      </div>
+      )}
     </div>
   </section>
 

@@ -4,7 +4,7 @@
       "name": "US National Team",
       "slug": "us-national-team",
       "division": "National",
-      "division_label": "US National Team \u00b7 3\u00d7 World Championships",
+      "division_label": "US National Team · 3× World Championships",
       "years": [
         "2004"
       ],
@@ -13,7 +13,7 @@
       "crew_url": "https://usrowing.org/race-for-team-usa/olympic-senior/selection-regattas-senior",
       "color_primary": "#B91C1C",
       "color_secondary": "#1E3A8A",
-      "notes": "Matthew Kochem '04 (US National Team 2009\u20132011; 3\u00d7 World Championships, Men's Lightweight 8+)"
+      "notes": "Matthew Kochem '04 (US National Team 2009–2011; 3× World Championships, Men's Lightweight 8+)"
     },
     {
       "name": "Binghamton University",
@@ -930,7 +930,7 @@
       "notes": ""
     },
     {
-      "name": "Owen Le Claire",
+      "name": "Owen LeClair",
       "grad_year": "2025",
       "college_team": "University of New Hampshire",
       "division": "Collegiate Club",
@@ -939,7 +939,7 @@
       "notes": ""
     },
     {
-      "name": "Thomas Hoffman",
+      "name": "Thomas Hoffmann",
       "grad_year": "2025",
       "college_team": "Hobart College",
       "division": "NCAA DIII / Liberty League",
@@ -1173,7 +1173,7 @@
       "notes": ""
     },
     {
-      "name": "Samual Berry",
+      "name": "Samuel Berry",
       "grad_year": "2014",
       "college_team": "Clarkson University",
       "division": "Collegiate Club",
@@ -1238,7 +1238,7 @@
     {
       "name": "Morgan Shaginaw",
       "grad_year": "2012",
-      "college_team": "SUNY Schenectady (SCCC) \u00b7 University at Buffalo (Men)",
+      "college_team": "SUNY Schenectady (SCCC) · University at Buffalo (Men)",
       "division": "NJCAA / Collegiate Club",
       "crew_url": "https://sunysccc.edu/Current-Students/Student-Life-and-Resources/Athletics/index.html",
       "group": "Alumni",
@@ -1463,8 +1463,8 @@
     {
       "name": "Matthew Kochem",
       "grad_year": "2004",
-      "college_team": "US National Team \u00b7 Cornell University",
-      "division": "US National Team \u00b7 3\u00d7 World Championships",
+      "college_team": "US National Team · Cornell University",
+      "division": "US National Team · 3× World Championships",
       "crew_url": "https://usrowing.org/race-for-team-usa/olympic-senior/selection-regattas-senior",
       "group": "National Team",
       "notes": "2009 Poznan, 2010 Karapiro, 2011 Bled (Men's Lightweight 8+); also Cornell University"
@@ -1661,7 +1661,7 @@
     {
       "name": "Stephen Ives",
       "grad_year": "2001",
-      "college_team": "Ithaca College \u00b7 Jacksonville University",
+      "college_team": "Ithaca College · Jacksonville University",
       "division": "NCAA DIII / Liberty League",
       "crew_url": "https://athletics.ithaca.edu/sports/mens-crew",
       "group": "Alumni",
@@ -1749,7 +1749,7 @@
       "notes": ""
     },
     {
-      "name": "Stacia Beiniks",
+      "name": "Stacey Beiniks",
       "grad_year": "2000",
       "college_team": "Michigan State University",
       "division": "NCAA DI / Big Ten",
@@ -1866,7 +1866,7 @@
       "notes": ""
     },
     {
-      "name": "Kate Frank",
+      "name": "Katy Frank",
       "grad_year": "1997",
       "college_team": "University at Buffalo (Women)",
       "division": "Collegiate Club / Historical DI",

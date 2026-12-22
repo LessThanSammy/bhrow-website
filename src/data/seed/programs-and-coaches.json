@@ -25,7 +25,7 @@
       "audience": "Returning",
       "title": "Spring Youth Racing",
       "season_label": "Spring · Scholastic",
-      "status": "Open",
+      "status": "Coming Soon",
       "start_date": "2027-03-02",
       "end_date": "2027-06-01",
       "eligibility_note": "Affiliated with the Burnt Hills-Ballston Lake School District as a scholastic sport for BH-BL students in grades 7–12.",
@@ -261,7 +261,7 @@
       "days_per_week": "3 days/week",
       "price": "$425",
       "crewlab_url": "https://www.crewlab.io/",
-      "notes": "All spring regatta registration fees included (Pittsford, Rockland). Rowers without a Captain's Test can row in boats led by a qualified Captain.",
+      "notes": "All spring regatta registration fees included (see schedule below). Rowers without a Captain's Test can row in boats led by a qualified Captain.",
       "order": 2,
       "active": true
     },
@@ -274,7 +274,7 @@
       "days_per_week": "3 days/week",
       "price": "$425",
       "crewlab_url": "https://www.crewlab.io/",
-      "notes": "All summer & early-fall regatta registration fees included (Towpath, Aqueduct Hat Race, Head of the Hudson, Mohawk Fall Classic).",
+      "notes": "All summer & early-fall regatta registration fees included (see schedule below).",
       "order": 3,
       "active": true
     },
@@ -287,7 +287,7 @@
       "days_per_week": "3 days/week",
       "price": "$200",
       "crewlab_url": "https://www.crewlab.io/",
-      "notes": "Extends the fall season through October with an additional safety launch once sunset reaches 6:30 PM (~Oct 4). Includes October regatta fees (Marathon Row, Head of the Fish, Pull the Plug, and HOCR if bid-qualified).",
+      "notes": "Extends the fall season through October with an additional safety launch once sunset reaches 6:30 PM (~Oct 4). October regatta fees included (see schedule below).",
       "order": 4,
       "active": true
     },

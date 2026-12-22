@@ -12,7 +12,14 @@ const { sponsors } = getSponsorsAndSupport();
 const syncedMedia = getSyncedMedia();
 
 const latestNews = news.filter((n) => n.active).slice(0, 4);
-const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order - b.order);
+const activeSponsors = sponsors
+  .filter(
+    (s) =>
+      s.active &&
+      s.website_url !== '/contact' &&
+      !s.name.toLowerCase().includes('community & local')
+  )
+  .sort((a, b) => a.order - b.order);
 
 const fallbackHeroSlides = [
   {
@@ -150,7 +157,7 @@ const boathousePhoto = syncedMedia.boathouse[0] ?? '/images/boathouse-shell-bay.
     <div class="mx-auto grid max-w-7xl divide-y divide-border px-4 sm:px-6 md:grid-cols-3 md:divide-x md:divide-y-0 lg:px-8">
       <div class="py-5 md:pr-6">
         <p class="font-display text-lg font-bold uppercase tracking-wide text-maroon-900">No Cuts, Tryouts, or Experience Needed</p>
-        <p class="mt-1 text-sm text-ink-700">Since 1993, BHRA has welcomed every build and beginner (7th–12th grade &amp; Masters): no bench, everyone races, and BHROW provides every shell, oar, and life jacket.</p>
+        <p class="mt-1 text-sm text-ink-700">BHRA welcomes every build and beginner: no bench, everyone races, and BHROW provides every shell, oar, and life jacket.</p>
       </div>
       <div class="py-5 md:px-6">
         <p class="font-display text-lg font-bold uppercase tracking-wide text-maroon-900">Safety First on the Water</p>
@@ -245,16 +252,16 @@ const boathousePhoto = syncedMedia.boathouse[0] ?? '/images/boathouse-shell-bay.
             Our Boathouse &amp; Year-Round Indoor Gym on the Mohawk River
           </h2>
           <p class="mt-4 text-base leading-relaxed text-ink-700">
-            Located 10–15 minutes from BH-BL schools at {siteConfig.boathouse_address}, our 3-bay, 12,000 sq ft boathouse sits on a calm, 10-mile stretch of the Mohawk River between Lock 7 and Lock 8 — storing 50+ rowing shells and 150+ oars alongside our heated 4,500 sq ft Patrick C. Breslin Strength Training Facility.
+            Located 10–15 minutes from BH-BL schools at {siteConfig.boathouse_address}, our Alplaus Boathouse sits on a sheltered stretch of the Mohawk River between Lock 7 and Lock 8, paired with the attached Patrick C. Breslin Strength Training Facility for year-round conditioning.
           </p>
           <ul class="mt-6 space-y-3 text-sm text-ink-900">
             <li class="flex items-start gap-3">
               <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-maroon-900" aria-hidden="true"></span>
-              <span><strong>3-Bay Boathouse &amp; 200+ ft Docks:</strong> 50+ shells, 150+ oars, and dock space to launch three full eight-rower boats simultaneously.</span>
+              <span><strong>3-Bay Fleet &amp; 200+ ft Docks:</strong> 50+ racing shells, 150+ oars, and dock space to launch three full eight-rower boats simultaneously.</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-maroon-900" aria-hidden="true"></span>
-              <span><strong>Heated 4,500 sq ft Gym:</strong> 28 Concept2 rowing machines, 8 stationary bikes, 4 Olympic barbell platforms, free weights, and video review all winter.</span>
+              <span><strong>Heated 4,500 sq ft Indoor Gym:</strong> 28 Concept2 rowing machines, 8 stationary bikes, 4 Olympic barbell platforms, free weights, and video review all winter.</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-maroon-900" aria-hidden="true"></span>
@@ -306,8 +313,8 @@ const boathousePhoto = syncedMedia.boathouse[0] ?? '/images/boathouse-shell-bay.
           <p class="mt-1.5 text-xs font-semibold uppercase tracking-widest text-white/85">Uninterrupted River</p>
         </div>
         <div class="p-6 sm:p-8">
-          <p class="font-display text-4xl font-extrabold text-white tabular-nums sm:text-5xl">3-Bay</p>
-          <p class="mt-1.5 text-xs font-semibold uppercase tracking-widest text-white/85">Boathouse &amp; Indoor Gym</p>
+          <p class="font-display text-4xl font-extrabold text-white tabular-nums sm:text-5xl">12,000 sq ft</p>
+          <p class="mt-1.5 text-xs font-semibold uppercase tracking-widest text-white/85">Alplaus Boathouse</p>
         </div>
       </div>
 

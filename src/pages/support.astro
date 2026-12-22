@@ -9,7 +9,14 @@ const { sponsors, fundraisingEvents } = getSponsorsAndSupport();
 const syncedMedia = getSyncedMedia();
 
 const activeEvents = fundraisingEvents.filter((e) => e.active);
-const activeSponsors = sponsors.filter((s) => s.active).sort((a, b) => a.order - b.order);
+const activeSponsors = sponsors
+  .filter(
+    (s) =>
+      s.active &&
+      s.website_url !== '/contact' &&
+      !s.name.toLowerCase().includes('community & local')
+  )
+  .sort((a, b) => a.order - b.order);
 const venmoIsPlaceholder = isPlaceholderValue(siteConfig.venmo_handle);
 ---
 

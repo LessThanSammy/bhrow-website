@@ -52,15 +52,7 @@ const getRegattaThumbs = (regatta: { slug: string; name: string; photo_folder_sl
       height: 1050,
     }));
   }
-  if (syncedMedia.highlights.length >= 3) {
-    return syncedMedia.highlights.slice(0, 3).map((src, idx) => ({
-      src,
-      alt: `Burnt Hills Rowing Association regatta highlight ${idx + 1}`,
-      width: 1400,
-      height: 1050,
-    }));
-  }
-  return bhrowFallbackThumbs;
+  return [];
 };
 ---
 

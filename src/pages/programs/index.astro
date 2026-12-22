@@ -289,58 +289,86 @@ const crewlabClubHighlights = [
           </a>
         </div>
 
-        <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {mastersTiers.map((tier) => {
-            const isFullYear = tier.tier_name.toLowerCase().includes('full year');
-            const isLTR = tier.tier_name.toLowerCase().includes('learn-to-row');
-            const cardHref = `/programs/adult#${getMastersTierAnchor(tier.tier_name)}`;
-            return (
-              <article
-                class:list={[
-                  'flex flex-col justify-between rounded-xl border p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md',
-                  isFullYear
-                    ? 'border-maroon-900/40 bg-maroon-50/70'
-                    : isLTR
-                      ? 'border-gold-500/50 bg-surface'
-                      : 'border-border bg-surface hover:border-maroon-900/30',
-                ]}
-              >
-                <div>
-                  <div class="flex items-start justify-between gap-2">
-                    <h3 class="font-display text-2xl font-bold uppercase leading-tight text-ink-900">
-                      {tier.tier_name}
-                    </h3>
-                    <span class="shrink-0 rounded-md bg-white px-2.5 py-1 text-xs font-bold text-maroon-900 tabular-nums border border-border">
-                      {tier.price}
-                    </span>
-                  </div>
-                  <p class="mt-1.5 text-xs font-bold uppercase tracking-wider text-maroon-700">
-                    {isFullYear ? 'Best Value · All 4 Seasons' : isLTR ? 'New to Rowing · Beginners' : tier.grades}
-                  </p>
-                  <dl class="mt-4 space-y-2 border-t border-border pt-3 text-xs sm:text-sm">
-                    <div class="flex flex-col gap-0.5">
-                      <dt class="font-semibold text-ink-600">Dates</dt>
-                      <dd class="font-medium text-ink-900">{tier.dates}</dd>
-                    </div>
-                    <div class="flex flex-col gap-0.5">
-                      <dt class="font-semibold text-ink-600">Schedule</dt>
-                      <dd class="font-medium text-ink-900">{tier.practice_times}</dd>
-                    </div>
-                  </dl>
-                  {tier.notes && (
-                    <p class="mt-3 text-xs leading-relaxed text-ink-700">
-                      {tier.notes}
-                    </p>
-                  )}
-                </div>
-                <div class="mt-5 border-t border-border pt-3">
-                  <a href={cardHref} class="text-xs font-bold uppercase tracking-wider text-maroon-900 hover:underline">
-                    {isLTR ? 'Masters Learn-to-Row Details' : 'View Season & Register'}
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          <article class="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-maroon-900/35 hover:shadow-md sm:p-8">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <h3 class="font-display text-3xl font-bold uppercase text-ink-900">
+                  <a href="/programs/adult" class="hover:text-maroon-900">
+                    Masters Year-Round Rowing
                   </a>
+                </h3>
+                <span class="shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider badge-open">
+                  4 Seasons + Full Year
+                </span>
+              </div>
+              <p class="mt-1.5 text-xs font-bold uppercase tracking-wider text-maroon-700">
+                Adults 18+ · Experienced Rowers
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-ink-700">
+                Row 10 miles of calm Mohawk River water across Spring, Summer/Early Fall, and October Add-On sessions, plus Winter Indoor training in the Breslin Facility — or bundle all four seasons with the Full Year Premium membership.
+              </p>
+              <dl class="mt-5 space-y-2 border-t border-border pt-4 text-xs sm:text-sm">
+                <div class="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                  <dt class="font-semibold text-ink-600">Seasons</dt>
+                  <dd class="font-medium text-ink-900 sm:text-right">Winter · Spring · Summer/Fall · Oct Add-On</dd>
                 </div>
-              </article>
-            );
-          })}
+                <div class="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                  <dt class="font-semibold text-ink-600">Schedule</dt>
+                  <dd class="font-medium text-ink-900 sm:text-right">Mon/Wed Evenings &amp; Sat Mornings</dd>
+                </div>
+                <div class="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                  <dt class="font-semibold text-ink-600">Dues Range</dt>
+                  <dd class="font-medium text-maroon-900 tabular-nums sm:text-right">$200–$425 / season · $1,100 Full Year</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+              <a href="/programs/adult" class="btn-primary">
+                Explore All Masters Tiers <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="flex flex-col justify-between rounded-xl border border-gold-500/50 bg-surface p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-maroon-900/35 hover:shadow-md sm:p-8">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <h3 class="font-display text-3xl font-bold uppercase text-ink-900">
+                  <a href="/programs/adult#masters-learn-to-row" class="hover:text-maroon-900">
+                    Masters Learn-to-Row
+                  </a>
+                </h3>
+                <span class="shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider badge-soon">
+                  Summer · Beginners
+                </span>
+              </div>
+              <p class="mt-1.5 text-xs font-bold uppercase tracking-wider text-maroon-700">
+                Adults 18+ · Zero Experience Needed
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-ink-700">
+                A welcoming summer introduction to sculling and sweep rowing for adults—covering boat handling, river safety, and foundational technique with a path straight into regular Masters sessions.
+              </p>
+              <dl class="mt-5 space-y-2 border-t border-border pt-4 text-xs sm:text-sm">
+                <div class="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                  <dt class="font-semibold text-ink-600">Format</dt>
+                  <dd class="font-medium text-ink-900 sm:text-right">6 Weeks / 12 Sessions (Jul–Aug)</dd>
+                </div>
+                <div class="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                  <dt class="font-semibold text-ink-600">Schedule</dt>
+                  <dd class="font-medium text-ink-900 sm:text-right">Tue &amp; Thu, 6:00–8:00 PM</dd>
+                </div>
+                <div class="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                  <dt class="font-semibold text-ink-600">Dues</dt>
+                  <dd class="font-medium text-maroon-900 tabular-nums sm:text-right">$150 (includes 2-week Masters trial)</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+              <a href="/programs/adult#masters-learn-to-row" class="btn-secondary">
+                Masters Learn-to-Row Details <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
         </div>
 
         <p class="mt-5 text-xs text-ink-600">

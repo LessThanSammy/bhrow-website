@@ -574,7 +574,9 @@ async function main() {
       const canon = canonicalSchool(rawSchool);
       const division = String(r.division || '').trim();
       const crewUrl = String(r.crew_url || '').trim();
-      const notes = String(r.notes || '').trim();
+      const rawNotes = String(r.notes || '').trim();
+      const isInternalQaNote = /verify spelling|poster typo|listed as .+ on poster/i.test(rawNotes);
+      const notes = isInternalQaNote ? '' : rawNotes;
       const yrNum = Number.parseInt(gradYear, 10) || 0;
       const group = String(r.group || '').trim() || (rawSchool === 'US National Team' ? 'National Team' : yrNum >= 2023 ? 'Collegiate' : 'Alumni');
 
