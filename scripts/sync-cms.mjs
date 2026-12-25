@@ -20,6 +20,14 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const ROOT = process.cwd();
+
+function slugify(str) {
+  return String(str || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 const LIVE_DATA_DIR = path.join(ROOT, 'src', 'data', 'live');
 const SYNCED_IMG_DIR = path.join(ROOT, 'public', 'images', 'synced');
 const DOCS_DIR = path.join(ROOT, 'public', 'docs');
